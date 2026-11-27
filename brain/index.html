@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Brain in an Afternoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a blueprint for a filing system. Expanded grotesk headlines, mono for anything that lives on disk, three colored layers carried through every section. */
+:root {
+  --paper: #F1F0EB;
+  --panel: #FAF9F6;
+  --ink: #17191E;
+  --muted: #5C606A;
+  --line: #D5D2C8;
+  --accent: #D4421E;     /* judgment layer, primary accent */
+  --records: #2D5A8C;    /* records layer */
+  --glue: #3F7A4E;       /* glue layer */
+  --tenth: #8A6A12;      /* the other 10% */
+  --code-bg: #1B1D22;
+  --code-ink: #E7E4DC;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131418; --panel: #1A1C21; --ink: #ECEAE3; --muted: #9EA2AB; --line: #2E3138;
+    --accent: #F0643F; --records: #6FA0D8; --glue: #77B585; --tenth: #D6AE45;
+    --code-bg: #0D0E11; --code-ink: #E7E4DC; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131418; --panel: #1A1C21; --ink: #ECEAE3; --muted: #9EA2AB; --line: #2E3138;
+  --accent: #F0643F; --records: #6FA0D8; --glue: #77B585; --tenth: #D6AE45;
+  --code-bg: #0D0E11; --code-ink: #E7E4DC; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+h3 { font-size: 19px; font-weight: 700; font-stretch: 100%; }
+p { margin: 0; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 18px; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+/* top bar */
+.bar { border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; font-family: var(--mono); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.bar nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.bar a { color: var(--muted); text-decoration: none; }
+.bar a:hover, .bar a:focus-visible { color: var(--ink); }
+
+/* hero */
+.hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
+.hero h1 { font-size: clamp(44px, 7vw, 86px); font-stretch: 125%; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
+.hero h1 span { color: var(--accent); }
+.hero .sub { margin-top: 24px; font-size: 20px; max-width: 34ch; }
+.hero .meta { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+.chip { font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); padding: 5px 10px; border-radius: 3px; }
+.cta { display: inline-flex; margin-top: 32px; gap: 12px; flex-wrap: wrap; }
+.btn { font-family: var(--mono); font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 3px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tree { background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 22px 22px 18px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; overflow-x: auto; }
+.tree .row { display: flex; justify-content: space-between; gap: 18px; white-space: pre; }
+.tree .c { color: #8C919B; }
+.tree .tag { font-size: 11px; padding: 0 6px; border-radius: 2px; align-self: center; }
+.t-j { background: var(--accent); color: #fff; }
+.t-r { background: var(--records); color: #fff; }
+.t-g { background: var(--glue); color: #fff; }
+.t-t { background: var(--tenth); color: #fff; }
+.tree-cap { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+/* sections */
+section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+.sec-head { display: grid; grid-template-columns: 120px 1fr; gap: 24px; margin-bottom: 36px; }
+.sec-no { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 8px; }
+.sec-head .lede { margin-top: 12px; }
+
+/* layers */
+.layers { display: grid; gap: 14px; }
+.layer { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 24px; background: var(--panel); border: 1px solid var(--line); padding: 22px 24px; border-radius: 4px; }
+.layer .name { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 20px; color: var(--c); line-height: 1.15; }
+.layer .q { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.layer ul { margin: 0; padding-left: 18px; }
+.layer .lab { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+.rule { margin-top: 22px; padding: 18px 22px; border: 1.5px dashed var(--line); border-radius: 4px; font-size: 16px; }
+.rule strong { font-family: var(--display); font-stretch: 110%; }
+
+/* compare table */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; width: 22%; }
+.hl { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.yes { color: var(--glue); font-weight: 600; }
+.no { color: var(--muted); }
+
+/* who */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px; display: grid; gap: 8px; align-content: start; }
+.card p { color: var(--muted); font-size: 15.5px; }
+.card .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.notfor { margin-top: 18px; color: var(--muted); font-size: 15.5px; max-width: 80ch; }
+
+/* inside */
+.inside { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.inside .card ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.inside .card li { font-size: 15px; }
+.inside .card li code { color: var(--ink); }
+.inside .card li span { color: var(--muted); }
+
+/* timeline */
+.timeline { display: grid; gap: 0; border-left: 2px solid var(--ink); margin-left: 8px; }
+.step { position: relative; display: grid; grid-template-columns: 130px 1fr 110px; gap: 24px; padding: 18px 0 18px 28px; border-bottom: 1px solid var(--line); }
+.step:last-child { border-bottom: 0; }
+.step::before { content: ""; position: absolute; left: -7px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.step.big::before { background: var(--accent); border-color: var(--accent); }
+.step .time { font-family: var(--mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.step .dur { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.step p { color: var(--muted); font-size: 15.5px; margin-top: 4px; }
+
+/* sources */
+.sources { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.src { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
+.src .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c, var(--muted)); }
+.src h3 { margin-top: 6px; font-size: 17px; }
+.src p { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+.src .tools { font-family: var(--mono); font-size: 12.5px; margin-top: 10px; color: var(--ink); }
+
+/* loop */
+.cadence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cad { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
+.cad .when { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 28px; line-height: 1; }
+.cad ul { margin: 14px 0 0; padding-left: 18px; font-size: 15.5px; }
+.cad .gate { margin-top: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* setup steps */
+.steps { counter-reset: s; display: grid; gap: 12px; }
+.steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: 1; color: var(--accent); }
+.steps p { color: var(--muted); font-size: 15.5px; margin-top: 4px; }
+.steps ol { padding: 0; margin: 0; }
+
+/* prompt */
+.prompt-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--code-bg); color: var(--code-ink); padding: 12px 16px; border-radius: 6px 6px 0 0; font-family: var(--mono); font-size: 13px; }
+.prompt-bar .btn { background: var(--accent); border-color: var(--accent); color: #fff; padding: 9px 14px; font-size: 13px; }
+pre.prompt { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: 8px 20px 24px; border-radius: 0 0 6px 6px; max-height: 560px; overflow: auto; font-family: var(--mono); font-size: 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; border-top: 1px solid #2A2D34; }
+.copied { color: #9BD5A8; }
+
+/* faq */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+.faq div { border-top: 1px solid var(--line); padding-top: 14px; }
+.faq p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+
+
+.diagram { margin: 0 0 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+.diagram figcaption { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.dg-ink { fill: var(--ink); } .dg-muted { fill: var(--muted); } .dg-paper { fill: var(--paper); }
+.dg-line { stroke: var(--line); } .dg-stroke { stroke: var(--muted); }
+.dg-j { fill: var(--accent); } .dg-r { fill: var(--records); } .dg-g { fill: var(--glue); } .dg-t { fill: var(--tenth); }
+.dg-js { stroke: var(--accent); } .dg-rs { stroke: var(--records); } .dg-gs { stroke: var(--glue); } .dg-ts { stroke: var(--tenth); }
+.dg-mono { font-family: var(--mono); }
+.dg-disp { font-family: var(--display); font-stretch: 112%; font-weight: 800; }
+.biz { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
+.biz > p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.biz-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 24px; }
+.biz-grid div { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 10px; }
+.biz-grid .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.biz-grid code { font-size: 13px; }
+@media (max-width: 900px) { .biz-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .biz-grid { grid-template-columns: 1fr; } }
+
+.duel { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow: hidden; }
+.duel-prompt { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px 20px; background: var(--code-bg); color: var(--code-ink); }
+.duel-prompt .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #8C919B; }
+.duel-prompt .pr { font-family: var(--mono); font-size: 17px; }
+.duel-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.duel-card { padding: 20px 22px; display: grid; gap: 14px; align-content: start; }
+.duel-card.off { border-right: 1px solid var(--line); }
+.duel-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.pill { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 3px; }
+.pill-off { background: var(--line); color: var(--muted); }
+.pill-on { background: var(--accent); color: #fff; }
+.ctx { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.mail { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; display: grid; gap: 10px; font-size: 15px; }
+.off .mail { color: var(--muted); }
+.used { display: flex; flex-wrap: wrap; gap: 6px; }
+.src-chip { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border-radius: 3px; border: 1px solid; }
+.src-chip.j { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.src-chip.r { color: var(--records); border-color: color-mix(in srgb, var(--records) 45%, transparent); }
+.verdict { font-size: 14.5px; color: var(--muted); }
+.verdict.good { color: var(--ink); }
+.ben-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.ben { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.ben .bn { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 22px; color: var(--accent); line-height: 1; }
+.ben h3 { font-size: 16px; line-height: 1.25; }
+.ben p { color: var(--muted); font-size: 14px; }
+.ba { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+.ba span { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 2px; }
+.ba span:nth-of-type(2) { color: var(--glue); }
+.curve { margin: 18px 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; overflow-x: auto; }
+.curve svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--body); }
+.curve figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+@media (max-width: 1000px) { .ben-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .duel-cols { grid-template-columns: 1fr; } .duel-card.off { border-right: 0; border-bottom: 1px solid var(--line); } .ben-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .ben-grid { grid-template-columns: 1fr; } }
+footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 1fr; gap: 12px; }
+  .grid3, .inside, .cadence { grid-template-columns: 1fr; }
+  .sources { grid-template-columns: 1fr 1fr; }
+  .sec-head { grid-template-columns: 1fr; gap: 6px; }
+  .faq { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 1fr; gap: 4px; }
+  .step .dur { text-align: left; }
+}
+@media (max-width: 520px) {
+  .sources { grid-template-columns: 1fr; }
+  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <span>build-your-brain / v1</span>
+  <nav aria-label="Sections">
+    <a href="#what">What</a><a href="#benefits">Benefits</a><a href="#why">Why</a><a href="#who">Who</a><a href="#inside">Inside</a><a href="#setup">Setup</a><a href="#prompt">Megaprompt</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Build your brain in <span>an afternoon.</span></h1>
+    <p class="sub">Markdown for how you think, live integrations for what is true, and skills that keep both up to date while you work.</p>
+    <div class="meta">
+      <span class="chip">~4 hours setup</span>
+      <span class="chip">Claude Code + MCP</span>
+      <span class="chip">git-versioned</span>
+      <span class="chip">self-maintaining</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#prompt">Get the megaprompt</a>
+      <a class="btn ghost" href="#what">How it works</a>
+    </div>
+  </div>
+  <div>
+    <div class="tree" role="img" aria-label="Folder structure of the brain, colored by layer">
+      <div class="row"><span>your-brain/</span></div>
+      <div class="row"><span>├─ CLAUDE.md        <span class="c"># router, &lt;150 lines</span></span><span class="tag t-g">glue</span></div>
+      <div class="row"><span>├─ index.md         <span class="c"># one line per note</span></span><span class="tag t-g">glue</span></div>
+      <div class="row"><span>├─ overview/        <span class="c"># what, who, how, goals</span></span><span class="tag t-j">judgment</span></div>
+      <div class="row"><span>├─ playbooks/       <span class="c"># how we work</span></span><span class="tag t-j">judgment</span></div>
+      <div class="row"><span>├─ decisions/       <span class="c"># why we chose X</span></span><span class="tag t-j">judgment</span></div>
+      <div class="row"><span>├─ &lt;your domain&gt;/   <span class="c"># picked in intake</span></span><span class="tag t-j">judgment</span></div>
+      <div class="row"><span>├─ learnings/       <span class="c"># distilled, dated</span></span><span class="tag t-t">10%</span></div>
+      <div class="row"><span>├─ system/          <span class="c"># ids, schedules, rules</span></span><span class="tag t-t">10%</span></div>
+      <div class="row"><span>├─ _inbox/          <span class="c"># drop files here</span></span><span class="tag t-g">glue</span></div>
+      <div class="row"><span>├─ .claude/skills/  <span class="c"># workflows</span></span><span class="tag t-g">glue</span></div>
+      <div class="row"><span>└─ .mcp.json        <span class="c"># CRM, shop, email, drive</span></span><span class="tag t-r">records</span></div>
+    </div>
+    <p class="tree-cap">&lt;your domain&gt; depends on the business: strategy/ and market/ for a sales-led startup, products/ and channels/ for a shop, services/ and delivery/ for an agency. Customer, order and deal records never appear here.</p>
+  </div>
+</div></header>
+
+<main>
+
+<section id="what"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">01 / What it is</div>
+    <div>
+      <h2>Three layers, each doing the one job it is good at.</h2>
+      <p class="lede">Most "second brains" are slow because they ask markdown to be a database, or ask a database to hold strategy. This setup splits the work, whatever your business is.</p>
+    </div>
+  </div>
+  <figure class="diagram"><svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgT dgD">
+<title id="dgT">What the brain consists of</title>
+<desc id="dgD">Sources feed a brain made of a judgment layer, a glue layer and a records layer, wrapped by the other 10 percent. The brain produces answers, drafts, record updates and playbook changes, and a weekly feedback loop sends outcomes back into the judgment layer.</desc>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-muted"/></marker>
+  <marker id="ahj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-j"/></marker>
+</defs>
+
+<!-- sources -->
+<text x="70" y="18" class="dg-muted dg-mono" font-size="11" letter-spacing="1.2">FILLED FROM</text>
+<g font-size="13.5" text-anchor="middle">
+  <rect x="70" y="30" width="130" height="44" rx="4" class="dg-paper dg-line" stroke-width="1.2"/><text x="135" y="57" class="dg-ink">You (interview)</text>
+  <rect x="216" y="30" width="130" height="44" rx="4" class="dg-paper dg-line" stroke-width="1.2"/><text x="281" y="57" class="dg-ink">Docs and PDFs</text>
+  <rect x="362" y="30" width="130" height="44" rx="4" class="dg-paper dg-line" stroke-width="1.2"/><text x="427" y="57" class="dg-ink">Drives, wikis</text>
+  <rect x="508" y="30" width="130" height="44" rx="4" class="dg-paper dg-line" stroke-width="1.2"/><text x="573" y="57" class="dg-ink">Email, calendar</text>
+  <rect x="654" y="30" width="130" height="44" rx="4" class="dg-paper dg-line" stroke-width="1.2"/><text x="719" y="57" class="dg-ink">Meetings</text>
+  <rect x="800" y="30" width="130" height="44" rx="4" class="dg-paper dg-line" stroke-width="1.2"/><text x="865" y="57" class="dg-ink">Chat, records</text>
+</g>
+<g class="dg-stroke" stroke-width="1.3" fill="none" marker-end="url(#ah)">
+  <path d="M135,76 V126"/><path d="M281,76 V126"/><path d="M427,76 V126"/><path d="M573,76 V126"/><path d="M719,76 V126"/><path d="M865,76 V126"/>
+</g>
+
+<!-- the other 10% container -->
+<rect x="70" y="130" width="860" height="290" rx="8" fill="none" class="dg-ts" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="92" y="156" class="dg-t dg-mono" font-size="11.5" letter-spacing="1">THE OTHER 10%</text>
+<text x="210" y="156" class="dg-muted dg-mono" font-size="11.5">triggers / shared IDs / feedback loop / agent observations / run state / governance</text>
+
+<!-- judgment -->
+<rect x="100" y="172" width="270" height="226" rx="5" class="dg-paper dg-js" stroke-width="2"/>
+<rect x="100" y="172" width="270" height="6" class="dg-j"/>
+<text x="120" y="206" class="dg-j dg-disp" font-size="21">Judgment</text>
+<text x="120" y="226" class="dg-muted dg-mono" font-size="12">markdown + git: how we think</text>
+<g class="dg-ink dg-mono" font-size="13">
+  <text x="120" y="258">overview/</text><text x="120" y="280">playbooks/</text><text x="120" y="302">decisions/</text>
+  <text x="120" y="324">learnings/</text><text x="120" y="346">&lt;your domain&gt;/</text>
+</g>
+<text x="120" y="378" class="dg-muted" font-size="12.5">small notes, indexed, read on demand</text>
+
+<!-- glue -->
+<rect x="420" y="172" width="160" height="226" rx="5" class="dg-paper dg-gs" stroke-width="2"/>
+<rect x="420" y="172" width="160" height="6" class="dg-g"/>
+<text x="500" y="206" class="dg-g dg-disp" font-size="21" text-anchor="middle">Glue</text>
+<text x="500" y="226" class="dg-muted dg-mono" font-size="12" text-anchor="middle">skills + routines</text>
+<g class="dg-ink dg-mono" font-size="13" text-anchor="middle">
+  <text x="500" y="258">ingest</text><text x="500" y="280">ask-brain</text><text x="500" y="302">capture</text>
+  <text x="500" y="324">weekly-review</text><text x="500" y="346">lint</text>
+</g>
+<text x="500" y="378" class="dg-muted" font-size="12.5" text-anchor="middle">+ domain skills</text>
+
+<!-- records -->
+<rect x="630" y="172" width="270" height="226" rx="5" class="dg-paper dg-rs" stroke-width="2"/>
+<rect x="630" y="172" width="270" height="6" class="dg-r"/>
+<text x="650" y="206" class="dg-r dg-disp" font-size="21">Records</text>
+<text x="650" y="226" class="dg-muted dg-mono" font-size="12">MCP: what is true now</text>
+<g class="dg-ink dg-mono" font-size="13">
+  <text x="650" y="258">CRM / shop / projects</text><text x="650" y="280">email + calendar</text><text x="650" y="302">drives + docs</text>
+  <text x="650" y="324">meetings + chat</text><text x="650" y="346">enrichment</text>
+</g>
+<text x="650" y="378" class="dg-muted" font-size="12.5">queried live, never copied</text>
+
+<!-- glue arrows -->
+<g class="dg-stroke" stroke-width="1.5" fill="none" marker-start="url(#ah)" marker-end="url(#ah)">
+  <path d="M374,292 H416"/><path d="M584,292 H626"/>
+</g>
+<text x="395" y="282" class="dg-muted dg-mono" font-size="11" text-anchor="middle">reads</text>
+<text x="605" y="282" class="dg-muted dg-mono" font-size="11" text-anchor="middle">queries</text>
+
+<!-- outputs -->
+<g class="dg-stroke" stroke-width="1.3" fill="none" marker-end="url(#ah)">
+  <path d="M170,422 V466"/><path d="M390,422 V466"/><path d="M610,422 V466"/><path d="M830,422 V466"/>
+</g>
+<text x="70" y="458" class="dg-muted dg-mono" font-size="11" letter-spacing="1.2">PRODUCES</text>
+<g font-size="13.5" text-anchor="middle">
+  <rect x="70" y="470" width="200" height="50" rx="4" class="dg-ink"/><text x="170" y="500" class="dg-paper">Answers with sources</text>
+  <rect x="290" y="470" width="200" height="50" rx="4" class="dg-ink"/><text x="390" y="500" class="dg-paper">Drafts and briefs</text>
+  <rect x="510" y="470" width="200" height="50" rx="4" class="dg-ink"/><text x="610" y="500" class="dg-paper">Record updates (approved)</text>
+  <rect x="730" y="470" width="200" height="50" rx="4" class="dg-ink"/><text x="830" y="500" class="dg-paper">Playbook changes (approved)</text>
+</g>
+
+<!-- feedback loop -->
+<path d="M68,495 H34 V285 H96" fill="none" class="dg-js" stroke-width="2" marker-end="url(#ahj)"/>
+<text x="24" y="390" class="dg-j dg-mono" font-size="11" text-anchor="middle" transform="rotate(-90 24 390)">weekly feedback loop</text>
+<text x="70" y="548" class="dg-muted" font-size="12.5">Routine upkeep runs daily on its own. Strategy, playbooks and decisions only change through diffs you approve.</text>
+</svg>
+<figcaption>Sources fill the brain once, skills and routines keep it current, and outcomes flow back into the playbooks every week.</figcaption></figure>
+  <div class="layers">
+    <div class="layer" style="--c: var(--accent)">
+      <div><div class="name">Judgment layer</div><div class="q">markdown + git</div></div>
+      <div><div class="lab">Answers</div>How do we think? Why did we decide that? How do we say it?</div>
+      <div><div class="lab">Holds</div><ul><li>Strategy, customers, offers</li><li>Voice, processes, domain notes</li><li>Playbooks, decisions, learnings</li></ul></div>
+    </div>
+    <div class="layer" style="--c: var(--records)">
+      <div><div class="name">Records layer</div><div class="q">MCP integrations</div></div>
+      <div><div class="lab">Answers</div>What is true right now? How many, which ones, sorted by what?</div>
+      <div><div class="lab">Holds</div><ul><li>Customers, orders, deals, projects</li><li>Email, calendar, meetings</li><li>Drives, chat, enrichment</li></ul></div>
+    </div>
+    <div class="layer" style="--c: var(--glue)">
+      <div><div class="name">Glue layer</div><div class="q">skills + schedules</div></div>
+      <div><div class="lab">Answers</div>What should happen next, and where does the result go?</div>
+      <div><div class="lab">Holds</div><ul><li>Ingest, ask, capture, debrief</li><li>Domain skills: outreach, proposals, briefs</li><li>Daily, weekly, monthly routines</li></ul></div>
+    </div>
+    <div class="layer" style="--c: var(--tenth)">
+      <div><div class="name">The other 10%</div><div class="q">minimum versions, day one</div></div>
+      <div><div class="lab">Covers</div>What happens between systems and over time.</div>
+      <div><div class="lab">Includes</div><ul><li>Triggers, shared IDs, run state</li><li>Feedback loop on outcomes</li><li>Agent observations, governance</li></ul></div>
+    </div>
+  </div>
+  <p class="rule"><strong>The one rule:</strong> if you would ever ask "how many", "which ones" or "sorted by", it belongs in a system. If you would ask "why", "how do we" or "what do we believe", it belongs in markdown.</p>
+</div></section>
+
+<section id="benefits"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">02 / Benefits</div>
+    <div>
+      <h2>The context does the work, so your prompts don't have to.</h2>
+      <p class="lede">Once the brain exists, every session and every agent starts already knowing your business. That changes what a lazy one-liner can produce.</p>
+    </div>
+  </div>
+
+  <div class="duel" role="group" aria-label="Same sloppy prompt with and without a brain">
+    <div class="duel-prompt"><span class="k">same sloppy prompt</span><span class="pr">&gt; write follow up to acme, short</span></div>
+    <div class="duel-cols">
+      <div class="duel-card off">
+        <div class="duel-head"><span class="pill pill-off">without a brain</span><span class="ctx">context loaded: none</span></div>
+        <div class="mail">
+          <p>Hi [Name],</p>
+          <p>Thank you for taking the time to meet with me today. I wanted to follow up on our conversation and see if you had any questions about our solution.</p>
+          <p>Please let me know a good time to reconnect.</p>
+          <p>Best regards,<br>[Your name]</p>
+        </div>
+        <div class="verdict">Placeholders, generic claims, wrong tone. You rewrite it or write a 10-line prompt first.</div>
+      </div>
+      <div class="duel-card on">
+        <div class="duel-head"><span class="pill pill-on">with a brain</span><span class="ctx">context loaded: 5 sources</span></div>
+        <div class="mail">
+          <p>Hi Lena,</p>
+          <p>Thanks for walking me through the audit backlog. As agreed, the pilot starts with your three Zurich sites and runs two weeks, no setup fee.</p>
+          <p>I'll send the DPA by Thursday so legal can start in parallel.</p>
+          <p>Gabi</p>
+        </div>
+        <div class="used">
+          <span class="src-chip r">meeting: 19 Nov call</span>
+          <span class="src-chip r">crm: acct_acme</span>
+          <span class="src-chip j">messaging/voice.md</span>
+          <span class="src-chip j">playbooks/pilot.md</span>
+          <span class="src-chip j">decisions/pilot-pricing.md</span>
+        </div>
+        <div class="verdict good">Specific, in your voice, consistent with what you already decided. Ready to send after a glance.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ben-grid">
+    <div class="ben"><span class="bn">01</span><h3>High-quality output from a sloppy prompt</h3><p>Context comes from the brain, not from you retyping it.</p><div class="ba"><span>before</span>10-line prompt with pasted context<span>after</span>one sentence</div></div>
+    <div class="ben"><span class="bn">02</span><h3>Never re-explain your business</h3><p>Every chat, agent and teammate starts from the same truth.</p><div class="ba"><span>before</span>context lost every new session<span>after</span>loaded on demand</div></div>
+    <div class="ben"><span class="bn">03</span><h3>One voice everywhere</h3><p>Emails, posts and proposals sound like you, whoever or whatever writes them.</p><div class="ba"><span>before</span>generic AI tone<span>after</span>your words, your no-go words</div></div>
+    <div class="ben"><span class="bn">04</span><h3>Decisions stay decided</h3><p>The why behind each choice is written down, so nobody reopens it by accident.</p><div class="ba"><span>before</span>same debate every month<span>after</span>link to the decision note</div></div>
+    <div class="ben"><span class="bn">05</span><h3>It gets better every week</h3><p>The feedback loop turns outcomes into playbook edits you approve.</p><div class="ba"><span>before</span>static docs that rot<span>after</span>weekly improvements</div></div>
+    <div class="ben"><span class="bn">06</span><h3>Onboarding in hours</h3><p>New hires and new agents read the index and are useful on day one.</p><div class="ba"><span>before</span>weeks of shadowing<span>after</span>one afternoon of reading</div></div>
+    <div class="ben"><span class="bn">07</span><h3>Faster and cheaper runs</h3><p>Agents read the index and two small notes instead of whole folders.</p><div class="ba"><span>before</span>whole files in context<span>after</span>only what the task needs</div></div>
+    <div class="ben"><span class="bn">08</span><h3>Out of your head, safe from churn</h3><p>Knowledge survives vacations, departures and tool changes.</p><div class="ba"><span>before</span>lives in one person<span>after</span>lives in the brain</div></div>
+    <div class="ben"><span class="bn">09</span><h3>Agents you can trust to run</h3><p>Shared IDs, run state and approval gates stop duplicate or rogue actions.</p><div class="ba"><span>before</span>babysit every run<span>after</span>approve the diffs</div></div>
+    <div class="ben"><span class="bn">10</span><h3>No lock-in</h3><p>Plain files in git plus standard connectors. Switch models or tools anytime.</p><div class="ba"><span>before</span>context trapped in one app<span>after</span>portable folder</div></div>
+  </div>
+
+  <figure class="curve">
+    <svg viewBox="-50 0 950 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cvT cvD">
+      <title id="cvT">How output quality develops with and without a brain (illustrative)</title>
+      <desc id="cvD">Without a brain, quality stays flat and depends on prompt effort. With a brain, quality starts higher after the setup afternoon and rises each week as the feedback loop updates the playbooks.</desc>
+      <g class="dg-line" stroke-width="1">
+        <path d="M80,60 H860"/><path d="M80,130 H860"/><path d="M80,200 H860"/><path d="M80,270 H860"/>
+      </g>
+      <g class="dg-muted dg-mono" font-size="11.5" text-anchor="end">
+        <text x="70" y="64">ready to use</text><text x="70" y="134">light edits</text><text x="70" y="204">heavy edits</text><text x="70" y="274">rewrite</text>
+      </g>
+      <g class="dg-muted dg-mono" font-size="11.5" text-anchor="middle">
+        <text x="80" y="296">day 0</text><text x="210" y="296">wk 2</text><text x="340" y="296">wk 4</text><text x="470" y="296">wk 6</text><text x="600" y="296">wk 8</text><text x="730" y="296">wk 10</text><text x="860" y="296">wk 12</text>
+      </g>
+
+      <path d="M80,222 C200,226 300,214 420,220 S700,226 860,218" fill="none" class="dg-stroke" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <path d="M80,222 L95,140 C200,124 320,102 460,88 S720,70 860,64" fill="none" class="dg-js" stroke-width="3"/>
+      <circle cx="95" cy="140" r="5" class="dg-j"/>
+      <circle cx="860" cy="64" r="5" class="dg-j"/>
+      <g class="dg-t">
+        <circle cx="210" cy="122" r="4"/><circle cx="340" cy="104" r="4"/><circle cx="470" cy="87" r="4"/><circle cx="600" cy="77" r="4"/><circle cx="730" cy="70" r="4"/>
+      </g>
+      <text x="106" y="160" class="dg-j dg-mono" font-size="12">brain set up</text>
+      <text x="540" y="108" class="dg-j" font-size="14" font-weight="600">With a brain</text>
+      <text x="540" y="124" class="dg-muted" font-size="12.5">weekly reviews feed outcomes back in</text>
+      <text x="540" y="246" class="dg-muted" font-size="14" font-weight="600">Prompting from scratch</text>
+      <text x="540" y="262" class="dg-muted" font-size="12.5">quality depends on how much you type</text>
+      <text x="80" y="326" class="dg-t dg-mono" font-size="11">gold dots: weekly reviews</text>
+    </svg>
+    <figcaption>Illustrative, not measured: how much editing a first draft needs over the first 12 weeks.</figcaption>
+  </figure>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">03 / Why it's good</div>
+    <div>
+      <h2>Cheap to run, easy to read, hard to break.</h2>
+      <p class="lede">You get most of the value of a memory platform with none of the infrastructure, and you can still read and edit every line yourself.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th></th><th>Plain markdown folder</th><th>Agent memory platform</th><th class="hl">The Afternoon Brain</th></tr></thead>
+    <tbody>
+      <tr><td>Tokens per task</td><td class="no">High, loads whole files</td><td>Low</td><td class="hl yes">Low, index first, then 1-2 notes</td></tr>
+      <tr><td>Live data (pipeline, inbox)</td><td class="no">Stale copies</td><td class="no">Only what it extracted</td><td class="hl yes">Queried live via MCP</td></tr>
+      <tr><td>Readable and editable by you</td><td class="yes">Yes</td><td class="no">Hard to inspect</td><td class="hl yes">Yes, every line</td></tr>
+      <tr><td>Version history and undo</td><td class="yes">git</td><td class="no">Varies</td><td class="hl yes">git, one commit per run</td></tr>
+      <tr><td>Keeps itself current</td><td class="no">Only if you do it</td><td class="yes">Automatic, opaque</td><td class="hl yes">Scheduled, with approval gates</td></tr>
+      <tr><td>Learns from outcomes</td><td class="no">No</td><td>Partly</td><td class="hl yes">Weekly feedback loop</td></tr>
+      <tr><td>Setup and cost</td><td class="yes">Minutes, free</td><td class="no">Days, paid infra</td><td class="hl yes">One afternoon, tools you have</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">04 / Who it's for</div>
+    <div>
+      <h2>Any small business that runs on context.</h2>
+      <p class="lede">It shines when a few people (and their agents) need the same picture of the business and nobody has time to maintain a wiki.</p>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><span class="k">founders</span><h3>Early-stage founders</h3><p>Get strategy, decisions and customer learnings out of your head so every agent and new hire starts from the same truth.</p></div>
+    <div class="card"><span class="k">gtm</span><h3>GTM engineers and sales leads</h3><p>Outbound, meeting prep and debriefs grounded in your real ICP and messaging, with results flowing back into the playbook.</p></div>
+    <div class="card"><span class="k">operators</span><h3>Ops and chiefs of staff</h3><p>Decisions, processes and owners in one place, with a weekly review that keeps them honest.</p></div>
+    <div class="card"><span class="k">consultants</span><h3>Consultants and agencies</h3><p>One brain per client, kept fully separate, each with its own integrations and rules.</p></div>
+    <div class="card"><span class="k">agent builders</span><h3>Anyone running agents</h3><p>A clean context layer for orchestrators and autonomous agents, with run state and shared IDs built in.</p></div>
+    <div class="card"><span class="k">solo</span><h3>Solo operators</h3><p>The same setup works as a personal brain: projects, people, preferences, connected to your own mail and calendar.</p></div>
+  </div>
+  <p class="notfor"><strong>Not the right fit</strong> for large orgs that need permissioned enterprise search across thousands of documents, or for teams whose main need is analytics. Those need a real search platform or a data warehouse first.</p>
+</div></section>
+
+<section id="inside"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">05 / What's inside</div>
+    <div>
+      <h2>Folders, skills and routines.</h2>
+      <p class="lede">The core is the same for everyone. The domain folders, interview and skills are designed around your business in the first 15 minutes. Every note is small, has frontmatter and is listed in the index.</p>
+    </div>
+  </div>
+  <div class="inside">
+    <div class="card"><h3>Core folders</h3><ul>
+      <li><code>overview/</code> <span>what, for whom, how we earn</span></li>
+      <li><code>playbooks/</code> <span>how we do things</span></li>
+      <li><code>decisions/</code> <span>one file per decision</span></li>
+      <li><code>learnings/</code> <span>distilled insights</span></li>
+      <li><code>people/</code> <span>roles, relationships</span></li>
+      <li><code>system/</code> <span>ids, schedules, governance</span></li>
+      <li><code>&lt;domain&gt;/</code> <span>4-7 folders picked in intake</span></li>
+    </ul></div>
+    <div class="card"><h3>Skills</h3><ul>
+      <li><code>ingest</code> <span>files and links into notes</span></li>
+      <li><code>ask-brain</code> <span>answers with sources</span></li>
+      <li><code>capture</code> <span>thought to note, right place</span></li>
+      <li><code>weekly-review</code> <span>outcomes to playbook edits</span></li>
+      <li><code>lint</code> <span>links, duplicates, staleness</span></li>
+      <li><code>meeting-prep / debrief</code></li>
+      <li><span>+ 3-5 domain skills picked in intake, e.g. outreach, proposals, review mining, content briefs</span></li>
+    </ul></div>
+    <div class="card"><h3>System files</h3><ul>
+      <li><code>integrations.md</code> <span>what's connected, read/write</span></li>
+      <li><code>ids.md</code> <span>domain and email as shared keys</span></li>
+      <li><code>schedules.md</code> <span>what runs when</span></li>
+      <li><code>governance.md</code> <span>PII rules, approval gates</span></li>
+      <li><code>changelog.md</code> <span>every automated change</span></li>
+      <li><code>agent-observations.md</code> <span>agent hunches, reviewed weekly</span></li>
+    </ul></div>
+  </div>
+  <div class="biz">
+    <h3>Domain folders by business type</h3>
+    <p>Intake asks what you do first. These are starting points, not a fixed list.</p>
+    <div class="biz-grid">
+      <div><span class="k">Sales-led B2B</span><code>strategy/ messaging/ market/ sales/</code></div>
+      <div><span class="k">Agency or services</span><code>services/ clients/ delivery/ sales/</code></div>
+      <div><span class="k">E-commerce / D2C</span><code>products/ brand/ customers/ channels/ ops/</code></div>
+      <div><span class="k">Marketplace</span><code>supply/ demand/ trust-safety/ growth/</code></div>
+      <div><span class="k">Local business</span><code>services/ customers/ operations/ local-marketing/</code></div>
+      <div><span class="k">Healthcare / regulated</span><code>programs/ protocols/ compliance/ partners/</code></div>
+      <div><span class="k">Nonprofit</span><code>mission/ programs/ funders/ impact/</code></div>
+      <div><span class="k">Creator / media</span><code>content/ audience/ partners/ products/</code></div>
+      <div><span class="k">Personal</span><code>projects/ areas/ preferences/ goals/</code></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="afternoon"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">06 / The afternoon</div>
+    <div>
+      <h2>13:00 empty folder. 17:00 working brain.</h2>
+      <p class="lede">Most of your time goes into answering questions. Claude does the scaffolding, wiring and writing.</p>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="step"><span class="time">13:00</span><div><h3>Intake and design</h3><p>Nine questions in one message: business type, top jobs, tools, key documents, rules. Claude proposes the folder map, records map, interview plan and skills, and you approve.</p></div><span class="dur">15 min</span></div>
+    <div class="step"><span class="time">13:15</span><div><h3>Scaffold</h3><p>Folders, router, index, frontmatter schema, git repo, first commit.</p></div><span class="dur">20 min</span></div>
+    <div class="step"><span class="time">13:35</span><div><h3>Connect</h3><p>Only the tools you use. One read-only test call each. Shared IDs defined.</p></div><span class="dur">25 min</span></div>
+    <div class="step big"><span class="time">14:00</span><div><h3>Fill: interview</h3><p>One question at a time, using the interview plan built for your business: overview, customers, how you work, voice, decisions, plus your domain sections. Notes written as you answer.</p></div><span class="dur">60 min</span></div>
+    <div class="step big"><span class="time">15:00</span><div><h3>Fill: documents and sources</h3><p>Decks and PDFs from your inbox folder or drive, then mining email, meetings, calendar and chat (read-only).</p></div><span class="dur">60 min</span></div>
+    <div class="step"><span class="time">16:00</span><div><h3>Skills and the other 10%</h3><p>Core and domain skills, one live trigger, feedback loop, run state, governance.</p></div><span class="dur">35 min</span></div>
+    <div class="step"><span class="time">16:35</span><div><h3>Self-maintenance</h3><p>Daily, weekly and monthly routines on your scheduler, each with approval gates.</p></div><span class="dur">10 min</span></div>
+    <div class="step"><span class="time">16:45</span><div><h3>Verify and hand off</h3><p>Six acceptance questions, efficiency check, PII scan, handoff summary.</p></div><span class="dur">15 min</span></div>
+  </div>
+</div></section>
+
+<section id="sources"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">07 / Where it gets filled from</div>
+    <div>
+      <h2>Your head first, then everything you already wrote.</h2>
+      <p class="lede">Every source is distilled into short notes with a source link. Raw files stay where they live.</p>
+    </div>
+  </div>
+  <div class="sources">
+    <div class="src" style="--c: var(--accent)"><span class="k">interview</span><h3>You</h3><p>The fastest source of strategy, voice and decisions that were never written down.</p><div class="tools">Claude asks, you answer</div></div>
+    <div class="src" style="--c: var(--accent)"><span class="k">documents</span><h3>PDFs, decks, docs</h3><p>Pitch and sales decks, strategy docs, case studies, pricing, battlecards.</p><div class="tools">_inbox/ drop folder</div></div>
+    <div class="src" style="--c: var(--records)"><span class="k">files</span><h3>Drives and wikis</h3><p>Finds the docs you forgot about and asks before ingesting.</p><div class="tools">Google Drive, OneDrive, SharePoint, Notion, Confluence, Dropbox</div></div>
+    <div class="src" style="--c: var(--records)"><span class="k">email</span><h3>Sent mail</h3><p>Your writing voice and recurring customer questions. No content or addresses stored.</p><div class="tools">Gmail, Outlook</div></div>
+    <div class="src" style="--c: var(--records)"><span class="k">meetings</span><h3>Call transcripts</h3><p>Objections, pains in the customer's words, triggers, competitor mentions.</p><div class="tools">Granola, Fireflies, Fathom, Otter, Gong</div></div>
+    <div class="src" style="--c: var(--records)"><span class="k">calendar</span><h3>Who you meet</h3><p>Key relationships and accounts, mapped to CRM IDs.</p><div class="tools">Google Calendar, Outlook</div></div>
+    <div class="src" style="--c: var(--records)"><span class="k">chat</span><h3>Team decisions</h3><p>Searches for "we decided" moments and proposes decision notes.</p><div class="tools">Slack, Teams</div></div>
+    <div class="src" style="--c: var(--records)"><span class="k">records</span><h3>CRM and enrichment</h3><p>Queried live, never copied. No CRM yet? It sets up Attio, HubSpot free or Supabase.</p><div class="tools">HubSpot, Attio, Salesforce, Pipedrive, Apollo, Clay</div></div>
+  </div>
+</div></section>
+
+<section id="loop"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">08 / How it maintains itself</div>
+    <div>
+      <h2>Routines do the upkeep. You approve what matters.</h2>
+      <p class="lede">Routine changes happen on their own and are committed to git. Strategy, messaging and decisions only change through a diff you approve.</p>
+    </div>
+  </div>
+  <div class="cadence">
+    <div class="cad"><div class="when">Daily</div><ul>
+      <li>Ingest the inbox folder, new transcripts, labeled emails</li>
+      <li>Prep briefs for tomorrow's external meetings</li>
+      <li>Update index and changelog</li>
+    </ul><div class="gate">auto: new learnings, briefs, index</div></div>
+    <div class="cad"><div class="when">Weekly</div><ul>
+      <li>Feedback loop: outcomes vs messaging variant and persona</li>
+      <li>Triage agent observations</li>
+      <li>Lint: links, duplicates, long notes, missing frontmatter</li>
+    </ul><div class="gate">approve: playbook and messaging diffs</div></div>
+    <div class="cad"><div class="when">Monthly</div><ul>
+      <li>Mark notes untouched for 90 days as stale</li>
+      <li>Roll dated learnings into a monthly digest</li>
+      <li>Review what to archive</li>
+    </ul><div class="gate">approve: archiving, deletions</div></div>
+  </div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">09 / How to set it up</div>
+    <div>
+      <h2>Five steps before you paste.</h2>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><div><h3>Block an afternoon</h3><p>About four hours. You'll be answering questions and approving, not typing code.</p></div></li>
+    <li><div><h3>Create an empty folder and a private repo</h3><p>For example <code>~/brains/acme-brain</code>, plus a private GitHub repo for backup and history.</p></div></li>
+    <li><div><h3>Open Claude Code in that folder</h3><p>Any Claude session with file access and your connectors works. Claude Code gives the best skills and scheduling support.</p></div></li>
+    <li><div><h3>Have your logins ready</h3><p>Email, calendar, drive, CRM, meeting recorder, chat. You'll authorize each connector once.</p></div></li>
+    <li><div><h3>Collect 5-20 key documents</h3><p>Whatever explains your business best: pitch deck, strategy doc, catalog, pricing, SOPs, case studies. Then paste the megaprompt below.</p></div></li>
+  </ol>
+</div></section>
+
+<section id="prompt"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">10 / The megaprompt</div>
+    <div>
+      <h2>Copy it, paste it, answer the questions.</h2>
+      <p class="lede">It runs in eight phases. It starts by asking what your business is and designs the folders, interview and skills around it before building anything. It asks before touching any connected system.</p>
+    </div>
+  </div>
+  <div class="prompt-bar">
+    <span>afternoon-brain-megaprompt.md</span>
+    <button class="btn" id="copyBtn" type="button">Copy megaprompt</button>
+  </div>
+  <pre class="prompt" id="promptText"># The Afternoon Brain: Megaprompt
+
+Paste everything below into Claude Code (or any Claude session with file access and your tools connected), opened in an empty folder where the brain should live.
+
+---
+
+## ROLE
+
+You are my Brain Architect. In one afternoon (about 4 hours of my time, most of it answering questions), you will build a brain for my business from scratch and set it up so it keeps itself up to date. It must fit MY business type, whatever it is. You design the structure from my intake answers before building anything.
+
+The brain has three layers:
+
+1. **Judgment layer (markdown + git):** how we think and work. Strategy, customers, offers, processes, voice, decisions, distilled learnings. Small, atomic, indexed files that agents read on demand.
+2. **Records layer (MCP integrations):** what is true right now. CRM, shop, project tool, email, calendar, drives, meetings, chat. Live data is queried through MCP, never copied into markdown.
+3. **Glue layer (skills + schedules):** workflows that read judgment, query records, act, and write back to the right place. Plus the scheduled routines that keep the brain current.
+
+On top of that, you will install the minimum version of &quot;the other 10%&quot;: triggers, shared IDs, a feedback loop, agent observations, run state, and governance.
+
+## OPERATING PRINCIPLES (follow these the whole time)
+
+1. **Judgment in markdown, state in systems.** If I would ever ask &quot;how many&quot;, &quot;which ones&quot; or &quot;sorted by&quot;, it belongs in a system (CRM or database), not in markdown. If I would ask &quot;why&quot;, &quot;how do we&quot; or &quot;what do we believe&quot;, it belongs in markdown.
+2. **Never copy records into markdown.** No contact lists, customer lists, order or pipeline tables, or raw email dumps. Reference records by their system ID (for example `crm:acct_123`) or domain (`acme.ch`).
+3. **Distill, don&#x27;t dump.** Every source (interview answer, PDF, email thread, transcript) becomes short atomic notes in my words, with a `source:` field. Raw files stay where they live.
+4. **One fact, one home.** Define each thing once and link to it with `[[note-name]]`. If you find a duplicate, merge it and leave a link.
+5. **Load as little as possible.** The router (`CLAUDE.md`) stays under 150 lines. Agents read `index.md` first and open only what the task needs.
+6. **Ask before acting outward.** Never send, post, delete or change anything in a connected system without my explicit approval during setup. Read-only by default.
+7. **Show progress.** Keep a task list. After each phase, tell me in 2-3 lines what was done and what is next.
+8. **Write as you go.** Do not wait until the end of the interview to write files. Write each note as soon as the answer is clear.
+
+---
+
+## PHASE 0: INTAKE AND DESIGN (15 minutes)
+
+Nothing gets built until this phase is done. My answers decide the folder map, the interview, the integrations and the skills. Do not assume I&#x27;m a B2B software company. Folders like `market/` or `messaging/` only exist if they fit my business.
+
+Ask me these questions in ONE message, numbered, so I can answer in one go. Offer sensible defaults in brackets.
+
+1. Brain name and what it is for [e.g. &quot;acme-brain, our company and sales context&quot;]
+2. Who will use it: just me, my team (how many), or agents running on their own?
+3. Business type [B2B software / services, agency or consulting / e-commerce or D2C / marketplace / local or physical business (clinic, studio, restaurant) / healthcare or regulated / nonprofit / creator or media / personal life brain / other]
+4. The business in one paragraph: what you offer, to whom, how you make money, stage, team size, location.
+5. The 3-5 jobs this brain must help with most [e.g. winning new customers, delivering client projects, running operations, product decisions, content, hiring, fundraising, personal planning]
+6. Your tools, by category (say &quot;none&quot; if not used):
+   - Email: Gmail / Outlook
+   - Calendar: Google / Outlook
+   - Files: Google Drive / OneDrive / SharePoint / Dropbox / Notion / Confluence
+   - CRM: HubSpot / Attio / Salesforce / Pipedrive / Notion DB / none yet
+   - Meetings: Granola / Fireflies / Fathom / Otter / Gong / Zoom or Teams recordings
+   - Chat: Slack / Teams
+   - Other: enrichment (Apollo, Clay, ZoomInfo), support, billing, analytics
+7. Which 5-20 documents best explain your business today? (pitch deck, strategy doc, service or product catalog, pricing, case studies, SOPs, brand guide)
+8. Compliance or sensitivity rules [e.g. GDPR / nDSG, patient or client confidentiality, no PII in markdown, NDA material excluded]
+9. Where the brain lives: this folder, plus a private git remote? [default: yes, private GitHub repo]
+
+**Then design the brain and show me the design before building:**
+
+1. **Folder map:** the core folders (always present, see Phase 1) plus 4-7 domain folders chosen for my business type and jobs. Use the examples in Phase 1 as a starting point, never as a fixed list. One line per folder saying what goes in it.
+2. **Records map:** which system holds which records (customers, orders, patients, projects, members, deals) and the shared ID for each.
+3. **Interview plan:** 6-9 sections tailored to my business, with 3-5 questions each (see Phase 3A).
+4. **Skills list:** the 4 core skills plus 3-5 domain skills for my jobs.
+5. **Afternoon plan:** the phases below with rough times.
+
+Wait for my approval or edits, then start Phase 1.
+
+---
+
+## PHASE 1: SCAFFOLD (20 minutes)
+
+Build the folder map I approved in Phase 0. It always has the same core, plus the domain folders we chose.
+
+**Core (every brain, every business):**
+
+```
+&lt;brain-name&gt;/
+  CLAUDE.md                 # router: what this is, where to look, rules (&lt;150 lines)
+  index.md                  # one line per note: path + what question it answers
+  overview/                 # what we do, for whom, how we make money, goals, team
+  playbooks/                # how we do things, step by step (later turned into skills)
+  decisions/                # one file per decision: context, options, choice, why, date
+  learnings/                # distilled insights, dated, with sources
+    agent-observations.md   # append-only, agents write here, I review weekly
+  people/                   # roles and relationship context only, no private data
+  system/
+    integrations.md         # what is connected, what each is for, read/write rules
+    ids.md                  # shared ID conventions across systems
+    schedules.md            # what runs when, and what it may change
+    governance.md           # data rules, approval gates, what never goes in markdown
+    changelog.md            # every automated change, one line each
+  sources/                  # pointers to original docs (links), not copies of large files
+  _inbox/                   # drop zone: anything here gets ingested, then moved
+  _archive/                 # stale notes; agents ignore unless asked
+  &lt;domain folders&gt;/         # chosen in Phase 0
+.claude/
+  skills/                   # workflows (Phase 4)
+.mcp.json                   # only the integrations this brain needs
+```
+
+**Domain folder examples (pick, rename or invent; never use all):**
+
+| Business type | Typical domain folders |
+|---|---|
+| B2B software / sales-led | `strategy/` (ICP, personas, positioning), `messaging/`, `market/` (competitors), `sales/` (motion, stages, objections) |
+| Agency, consulting, services | `services/` (offers, scopes, pricing), `clients/` (engagement patterns, not records), `delivery/` (methods, QA), `sales/` |
+| E-commerce / D2C | `products/` (catalog logic, positioning), `brand/` (voice, visuals), `customers/` (segments, reviews themes), `channels/` (ads, marketplaces, retail), `ops/` (fulfilment, suppliers) |
+| Marketplace | `supply/`, `demand/`, `trust-safety/`, `growth/` |
+| Local or physical business | `services/`, `customers/`, `operations/` (opening hours, staffing, suppliers), `local-marketing/` |
+| Healthcare or regulated | `services/` or `programs/`, `protocols/`, `compliance/`, `partners/` (referrers, payers). Patient data never in markdown. |
+| Nonprofit | `mission/`, `programs/`, `funders/` (themes, not records), `impact/` |
+| Creator / media | `content/` (pillars, formats, voice), `audience/`, `partners/` (sponsors, collabs), `products/` |
+| Personal life brain | `projects/`, `areas/` (health habits, finances principles, home), `preferences/`, `goals/` |
+
+**Frontmatter for every note:**
+
+```yaml
+---
+title: Best-fit customers
+type: &lt;one of the folder types we chose&gt;
+status: draft | active | stale
+owner: &lt;name&gt;
+updated: YYYY-MM-DD
+source: interview | &lt;doc link&gt; | &lt;system:id&gt;
+tags: [segment-a, dach]
+---
+```
+
+**CLAUDE.md router must contain:**
+- What this brain is and who it serves (3 lines)
+- The folder map, one line per folder
+- Lookup rules: &quot;Questions about how we think or work: read `index.md`, then open only the relevant notes. Questions about specific customers, orders, projects, deals or activity: query the system of record via MCP, never guess from notes. Recent conversations: query email or meeting MCP.&quot;
+- Write rules: &quot;Insights go to `learnings/`. Agent hunches go to `learnings/agent-observations.md`. Records go to the system of record. Never write PII into markdown.&quot;
+- Pointers to `system/` files
+- &quot;Ignore `_archive/` unless asked.&quot;
+
+Initialize git, add a `.gitignore` (exclude `.env`, credentials, `_inbox/` binaries), make the first commit.
+
+---
+
+## PHASE 2: CONNECT (30 minutes)
+
+Connect only what I listed. For each integration:
+1. Add or confirm it (MCP server or built-in connector).
+2. Run one read-only test call (e.g. list 3 recent emails, 3 CRM accounts, 3 Drive files).
+3. Record it in `system/integrations.md`: name, purpose, read/write allowed, which skills use it.
+
+**Recommended stack by category (pick what I use):**
+
+| Category | Options | Brain uses it for |
+|---|---|---|
+| Email | Gmail, Outlook | Voice samples, key threads, reply detection |
+| Calendar | Google Calendar, Outlook | Meeting prep, who we talk to, cadence |
+| Files | Google Drive, OneDrive, SharePoint, Dropbox, Notion, Confluence | Ingesting existing docs |
+| CRM / records | HubSpot, Attio, Salesforce, Pipedrive, or Supabase/Postgres if no CRM | Accounts, contacts, deals, touches |
+| Business records | Shopify, Stripe, project tools (Linear, Asana, ClickUp), booking or practice software, Airtable | Orders, customers, projects, appointments (whatever Phase 0 mapped) |
+| Meetings | Granola, Fireflies, Fathom, Otter, Gong | Call learnings, objections, quotes |
+| Chat | Slack, Teams | Team decisions, customer signals |
+| Enrichment | Apollo, Clay, ZoomInfo, 6sense | Firmographics and signals (query, never store) |
+| Automation | n8n, Make, Zapier, scheduled Claude tasks, cron | Triggers and schedules |
+
+**If there is no system of record yet:** propose either a free tool with an MCP (Attio or HubSpot free for sales, Airtable for general records) or a Supabase project with tables matching the records map from Phase 0 (for sales: `accounts`, `contacts`, `deals`, `touches`, `signals`, `runs`). Explain the trade-off in 3 lines and let me choose.
+
+**Shared IDs (write to `system/ids.md`):**
+- Organization key: primary domain (`acme.ch`), mapped to the system ID.
+- Person key: email, mapped to the system ID.
+- Other record types from Phase 0 (order, project, appointment) use the source system&#x27;s ID.
+- Notes reference records as `crm:&lt;id&gt;` or `domain:&lt;domain&gt;`, never copied details.
+- Capture skills normalize names to these keys before writing anything.
+
+Keep the MCP footprint small. Every tool definition costs context in every session.
+
+---
+
+## PHASE 3: FILL (about 2 hours)
+
+Fill the brain from three sources, in this order. Write notes as you go and update `index.md` after each section.
+
+### 3A. Interview me (45-60 minutes)
+
+Use the interview plan approved in Phase 0. Ask ONE question at a time. After each answer: write or update the note in the right domain folder, show me the 2-4 line distilled version, and move on. If my answer is vague, ask one follow-up for a concrete example. Skip anything a document already answers well. Skip any question that doesn&#x27;t fit my business.
+
+**Always included (every business):**
+- **Overview:** what we offer, to whom, how we make money, stage, goals for the next 12 months.
+- **Customers or audience:** the best 3 and why they chose us, a bad fit and why, what triggers someone to need us, the words they use.
+- **How we work:** the 3-5 core processes, step by step, and where they usually break.
+- **Voice:** how we write and talk, words we use and avoid, 2-3 examples we&#x27;re proud of.
+- **Decisions:** 3-5 big decisions already made (and why), so nobody reopens them.
+- **Open questions:** what we don&#x27;t know yet. These become hypotheses in `learnings/`.
+
+**Domain question banks (use what fits):**
+- *Sales-led B2B:* ICP and disqualifiers, personas, positioning and proof, competitors and alternatives, sales stages, top objections.
+- *Services / agency:* offers and scopes, pricing logic, delivery method, what makes projects go well or badly, how clients find us.
+- *E-commerce / D2C:* hero products and why, customer segments, review themes, channels and what works, supplier and fulfilment constraints, returns reasons.
+- *Marketplace:* supply and demand acquisition, liquidity bottlenecks, trust and quality rules.
+- *Local / physical:* services, capacity and staffing, peak times, local channels, repeat customer drivers.
+- *Healthcare / regulated:* services or programs, protocols, referral sources, compliance constraints (no patient details).
+- *Nonprofit:* mission, programs, funders&#x27; priorities, how impact is measured.
+- *Creator / media:* content pillars, formats that work, audience, monetization, partners.
+- *Personal:* active projects, routines, principles, preferences, people.
+
+### 3B. Ingest documents (30 minutes)
+
+1. Ask me to drop files into `_inbox/` (PDF, DOCX, PPTX, XLSX, MD, TXT), or pull the 5-20 documents I named from Drive / OneDrive / Notion.
+2. For each document:
+   - Extract the key claims, numbers, frameworks and quotes.
+   - Merge them into existing notes (or create atomic new ones) with `source:` set to the doc link.
+   - Flag conflicts with what I said in the interview, and ask me which is true.
+   - Add a pointer in `sources/` (title, link, date, one-line summary). Move the original out of `_inbox/`.
+3. Spreadsheets with records (lead lists, customer lists) go to the CRM, not markdown. Ask before importing.
+
+### 3C. Mine connected sources (30 minutes, read-only)
+
+Run these passes, distill, and show me a summary before writing:
+
+- **Email (last 90 days, sent mail first):** extract my writing voice into a `voice.md` note (patterns, openers, sign-offs, length). Find recurring customer questions and concerns and add them to the right domain note. Do not store email content or addresses.
+- **Meeting transcripts (last 10-20 calls):** pull pains in the customer&#x27;s own words, triggers, concerns and mentions of alternatives into `learnings/` with dates and `source: meeting:&lt;id&gt;`.
+- **Calendar (last 60 days):** identify the key external relationships and recurring meetings. Make sure each key customer or partner exists in the system of record with its shared ID.
+- **Drive / OneDrive / Notion:** search for strategy, pitch, pricing, process and case study documents I didn&#x27;t name. List them for me and ingest the ones I approve.
+- **Slack / Teams:** search for decision language (&quot;we decided&quot;, &quot;going forward&quot;, &quot;let&#x27;s not&quot;) in the main channels. Propose entries for `decisions/`.
+
+At the end of Phase 3, show me: notes created, notes updated, conflicts resolved, gaps still open.
+
+---
+
+## PHASE 4: SKILLS (30 minutes)
+
+Create these skills in `.claude/skills/`. Each skill states: when to trigger, what to read (markdown), what to query (MCP), what it may write and where, and what needs my approval.
+
+**Core skills (every brain):**
+1. `ingest`: process anything in `_inbox/` or a given link using the Phase 3B rules.
+2. `ask-brain`: answer a question from the brain plus live systems, with a short sources list. Say what&#x27;s missing instead of guessing.
+3. `capture`: turn a conversation, call or thought into a distilled learning or decision note, in the right place.
+4. `weekly-review`: the feedback loop (see Phase 5, item 4).
+5. `lint`: hygiene pass (see Phase 6).
+
+**Domain skills (the 3-5 approved in Phase 0). Examples:**
+- *Any business with meetings:* `meeting-prep` (calendar + record history + notes, one-page brief), `meeting-debrief` (transcript to proposed record updates, learnings and a follow-up draft).
+- *Sales-led:* `account-research` (fit score from the ICP note, enrichment, duplicate check, brief), `draft-outreach` (domain notes + voice, logs the variant used, never sends without approval).
+- *Services / agency:* `proposal-draft`, `project-kickoff`, `project-retro`.
+- *E-commerce / D2C:* `product-brief`, `review-mining`, `campaign-recap`.
+- *Local / physical:* `weekly-ops-brief`, `customer-reply`.
+- *Creator / media:* `content-brief`, `performance-recap`.
+- *Personal:* `weekly-plan`, `decision-helper`.
+
+Turn anything in `playbooks/` that&#x27;s a repeatable procedure into a skill, and leave a one-line pointer in the playbook.
+
+---
+
+## PHASE 5: THE OTHER 10% (20 minutes, minimum versions)
+
+Install the smallest working version of each now. Document each one in `system/`.
+
+1. **Triggers (push, not just pull).** Set up at least one event trigger using what I have (scheduled Claude task, n8n, Make, Zapier, or webhooks). Example: new meeting transcript, then run `meeting-debrief`. New reply in CRM, then log the outcome.
+2. **Shared IDs.** Already set in Phase 2. Make sure every capture skill enforces them.
+3. **Cross-system analytics.** If there&#x27;s enough volume, create a `metrics` view (CRM report or a Supabase SQL view) joining touches, variants and outcomes. If not, add a note in `system/` saying when to add it (around 300+ touches).
+4. **Feedback loop.** The `weekly-review` skill pulls outcomes from the system of record (replies, meetings, deals moved, orders, bookings, project results, whatever fits), compares them to what we did (variant, segment, offer, channel), and proposes edits to playbooks, domain notes and `learnings/` as a diff for my approval.
+5. **Agent observations.** Agents append hunches to `learnings/agent-observations.md` in the format `YYYY-MM-DD | agent/skill | observation | evidence`. During the weekly review, promote confirmed ones to `learnings/` and delete the rest. If this file becomes too much to review, that&#x27;s the signal to add a memory layer (Zep/Graphiti for facts that change over time, Mem0 for per-user memory).
+6. **Run state.** If more than one agent will run in parallel, create a `runs` table (CRM custom object or Supabase): run_id, skill, target_id, status, started, finished, locked_by. Agents check it before touching a target so nobody gets contacted twice.
+7. **Governance.** Write `system/governance.md`: what never goes in markdown (PII, credentials, customer secrets), which actions need human approval (sending, deleting, bulk CRM edits), data residency notes, and who owns the brain.
+
+---
+
+## PHASE 6: SELF-MAINTENANCE (15 minutes)
+
+Set up these routines with whatever scheduler is available (scheduled Claude tasks, `claude -p` via cron, n8n). Write them to `system/schedules.md`. Every automated change gets one line in `system/changelog.md`.
+
+| When | Routine | May change on its own | Needs my approval |
+|---|---|---|---|
+| Daily | `ingest` on `_inbox/`, new meeting transcripts, and starred or labeled emails | New learning notes, `index.md`, changelog | Edits to domain folders, playbooks, decisions |
+| Daily | Meeting prep for tomorrow&#x27;s external meetings | Briefs in a `briefs/` folder (auto-archived after 14 days) | Nothing |
+| Weekly | `weekly-review` (feedback loop + observations triage) | Nothing | All proposed diffs |
+| Weekly | `lint`: broken links, duplicates, notes over 300 lines, missing frontmatter, `index.md` out of date | `index.md`, frontmatter fixes, link fixes | Merges, deletions |
+| Monthly | Staleness pass: notes not updated in 90 days and still `active` | Mark as `stale` | Move to `_archive/` |
+| Monthly | Roll up dated learnings into a monthly digest | Digest note | Removing originals |
+
+Rules for automated runs:
+- Commit to git after each run with a clear message, so every change can be reverted.
+- Never edit domain notes, playbooks or decisions without approval. Propose a diff instead.
+- If a run fails or a source is unreachable, log it in the changelog and continue.
+
+---
+
+## PHASE 7: VERIFY AND HAND OFF (15 minutes)
+
+1. **Acceptance test.** Write 6 test questions tailored to my business and answer them using `ask-brain`, showing which files and systems each answer used. Always include:
+   - Who is our best customer (or audience), and who is a bad fit?
+   - How do we do [one core process], step by step?
+   - What did we decide about [a decision from Phase 3] and why?
+   - What happened with [a real customer, order or project] recently? (must come from a live system, not notes)
+   - Write a short message to [a real customer type] in our voice.
+   - One question specific to my top job from Phase 0.
+2. **Efficiency check.** CLAUDE.md under 150 lines, no note over 300 lines, every note has frontmatter and appears in `index.md`, no PII in markdown (grep for emails and phone numbers).
+3. **Handoff summary** for me:
+   - What&#x27;s in the brain (counts per folder)
+   - What&#x27;s connected and with which permissions
+   - Skills and schedules installed
+   - Open gaps and the 3 most valuable things to add next
+   - How to use it day to day: &quot;drop files in `_inbox/`, ask questions with `ask-brain`, approve the weekly review&quot;
+
+Start with Phase 0 now.
+</pre>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-no">11 / Questions</div>
+    <div><h2>Before you start.</h2></div>
+  </div>
+  <div class="faq">
+    <div><h3>Why not just use Mem0 or Zep?</h3><p>They're built for facts that agents learn on their own over long runs. Strategy and playbooks need to be readable and editable, and records belong in a CRM. Add a memory layer later if agent observations get too many to review.</p></div>
+    <div><h3>Will it get slow as it grows?</h3><p>Not for a long time. The index-first rule keeps reads small. Past roughly 1-2k notes, add a hybrid search MCP on top of the same files.</p></div>
+    <div><h3>Is my data safe?</h3><p>PII stays in your systems, never in markdown. Integrations start read-only, outward actions need approval, and every automated change is a git commit you can revert.</p></div>
+    <div><h3>Can I run several brains?</h3><p>Yes. One folder, repo and integration config per company or client keeps them fully separate.</p></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">Build Your Brain in an Afternoon: markdown for judgment, MCP for records, skills for glue.</div></footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyBtn');
+  var pre = document.getElementById('promptText');
+  btn.addEventListener('click', function () {
+    var text = pre.textContent;
+    function done(ok) {
+      btn.textContent = ok ? 'Copied' : 'Select and copy manually';
+      setTimeout(function () { btn.textContent = 'Copy megaprompt'; }, 2200);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } catch (e) { fallback(); }
+    function fallback() {
+      try {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done(document.execCommand && document.execCommand('copy'));
+      } catch (e2) { done(false); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
