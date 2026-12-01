@@ -1128,14 +1128,7 @@
      Titles in Urbanist 500 caps, the key phrase in Mynerve on a neon marker,
      frosted glass cards over soft colour, neon yellow as the one highlight. */
   :root { --glass-fill: rgba(255,255,255,0.34); --glass-border: rgba(255,255,255,0.72); }
-  body::before {
-    inset: -10%; z-index: 0; mix-blend-mode: normal; background-size: auto; filter: blur(24px);
-    background-image:
-      radial-gradient(38% 32% at 88% 6%, rgba(175,196,220,0.85), transparent 70%),
-      radial-gradient(34% 30% at 4% 38%, rgba(243,248,168,0.75), transparent 70%),
-      radial-gradient(40% 34% at 72% 82%, rgba(152,98,58,0.16), transparent 70%),
-      radial-gradient(30% 30% at 18% 96%, rgba(175,196,220,0.55), transparent 70%);
-  }
+  body::before { display: none; }
   nav {
     background: rgba(236,234,228,0.55);
     -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%);
@@ -1155,7 +1148,7 @@
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
   .hero-tagline em, .beyond-lead { font-style: normal; }
-  .secure h2 em, .tier.featured h3 em, footer h2 em { color: var(--accent); background: none; padding: 0; }
+  h2 em { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: 0.005em; background: none; padding: 0; color: inherit; }
   h1 { font-size: clamp(44px, 6.2vw, 88px); }
 
   /* numbers as neon pills */
@@ -1204,11 +1197,11 @@
 <section class="hero">
   <div class="wrap">
     <h1>
-      Your <span class="h1-mark">AI growth engine.</span><br>Built with you, owned by you.
+      Your <span class="h1-mark">AI growth engine,</span><br>built with you and owned by you.
     </h1>
-    <p class="hero-tagline">Always-on operator. 24 hours a day.</p>
+    <p class="hero-tagline">Your automations keep working 24 hours a day.</p>
     <p class="hero-sub">
-      Real AI automations for B2B teams across marketing, sales, and admin. Shipped fast, handed over fully. Your team owns the tools, the methods, and the dashboards from day one.
+      Studio24 builds real AI automations for B2B teams across marketing, sales and admin. Each one ships quickly and is handed over completely, so your team owns the tools, the methods and the dashboards from day one.
     </p>
     <div class="hero-cta">
       <a href="https://calendar.app.google/w853G5TSB7dnGBbA9" class="btn" target="_blank" rel="noopener">Book intro call →</a>
@@ -1225,7 +1218,7 @@
       </div>
       <div class="meta-item">
         <div class="label">Model</div>
-        <div class="val">Project + handover</div>
+        <div class="val">A project, then a full handover</div>
       </div>
       <div class="meta-item">
         <div class="label">Industries</div>
@@ -1239,8 +1232,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>Three things, <em>in this order.</em></h2>
-        <p class="section-sub" style="margin-top: 20px;">Most consultants build and disappear. Most agencies build and lock you in. This studio does neither.</p>
+        <h2>Every project covers three things, in this order.</h2>
+        <p class="section-sub" style="margin-top: 20px;">Most consultants build something and disappear, and most agencies build it and lock you in. Studio24 does neither.</p>
       </div>
     </div>
 
@@ -1248,7 +1241,7 @@
       <div class="pillar">
         <div class="pillar-num">1</div>
         <h3>Build</h3>
-        <p>From kickoff to a working automation, scoped tight and shipped fast.</p>
+        <p>Each project goes from kickoff to a working automation, with a tight scope and fast delivery.</p>
         <ul>
           <li>Discovery workshop</li>
           <li>Requirements interviews</li>
@@ -1259,7 +1252,7 @@
       <div class="pillar">
         <div class="pillar-num">2</div>
         <h3>Hand over</h3>
-        <p>Your team owns it. Documentation, training, and the methods to extend it yourself.</p>
+        <p>Your team owns the result and gets the documentation, training and methods to extend it on its own.</p>
         <ul>
           <li>Runbook &amp; SOPs</li>
           <li>Team training sessions</li>
@@ -1270,7 +1263,7 @@
       <div class="pillar">
         <div class="pillar-num">3</div>
         <h3>Stay (optional)</h3>
-        <p>Optional monitoring, iteration, or fractional ops support for teams that want ongoing presence.</p>
+        <p>Teams that want ongoing support can add monitoring, further iterations or a fractional ops lead.</p>
         <ul>
           <li>Monthly health checks</li>
           <li>New workflow add-ons</li>
@@ -1286,30 +1279,30 @@
   <div class="wrap">
     <div class="about-grid">
       <div class="about-left">
-        <h2>Not just building automations. <em>Running businesses on them.</em></h2>
+        <h2>Studio24 doesn't just build automations, it runs real businesses on them.</h2>
         <div class="about-portrait">
           <div class="portrait-frame">
             <img src="Profile Pic Png.png" alt="Gabi Yoon">
           </div>
         </div>
-        <p class="about-lead">Two businesses built lean, run by one operator with the help of 15+ agents. Studio24 is the same playbook, packaged for your team.</p>
+        <p class="about-lead">Two lean businesses are run by one operator with the help of more than 15 agents, and Studio24 packages that same playbook for your team.</p>
       </div>
       <div class="about-right">
         <div class="about-card">
           <div class="about-card-label">Operator, not theorist</div>
-          <p>9+ years in B2B GTM across in-house roles, agency work, and startup operating seats. Buyer-side and builder-side perspective on every workflow shipped.</p>
+          <p>More than 9 years in B2B go-to-market, across in-house roles, agency work and operating roles at startups, means every workflow is built with both the buyer's and the builder's view in mind.</p>
         </div>
         <div class="about-card">
           <div class="about-card-label">Diverse settings</div>
-          <p>In-house and agency. Pre-seed startups to large multinationals. Tech, retail, distribution, and beyond. The patterns that work translate across all of them.</p>
+          <p>The experience spans in-house and agency work, from pre-seed startups to large multinationals, in tech, retail, distribution and other sectors. The patterns that work carry over across all of them.</p>
         </div>
         <div class="about-card">
           <div class="about-card-label">Bias for lean</div>
-          <p>15+ agents per business, run by a single operator. The same playbook applies to a 20-person SMB or a 200-person mid-market team.</p>
+          <p>Each business runs on more than 15 agents and a single operator, and the same playbook works for a 20-person SMB or a 200-person mid-market team.</p>
         </div>
         <div class="about-card">
           <div class="about-card-label">Multilingual, multi-context</div>
-          <p>Worked across Europe and Asia. Comfortable in regulated environments and fast-moving founder-led teams alike.</p>
+          <p>The work spans Europe and Asia, in regulated environments as well as in fast-moving, founder-led teams.</p>
         </div>
       </div>
     </div>
@@ -1320,8 +1313,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>Tool-agnostic. <em>Stack-fluent.</em></h2>
-        <p class="section-sub" style="margin-top: 20px;">The right tool for the job, not the one that paid for certification. Here's what gets used most often.</p>
+        <h2>Not tied to one tool, and fluent in your stack.</h2>
+        <p class="section-sub" style="margin-top: 20px;">The choice is always the right tool for the job, never the one that paid for a certification. These are the tools used most often.</p>
       </div>
     </div>
 
@@ -1366,7 +1359,7 @@
         </div>
       </div>
     </div>
-    <p class="stack-note">Plus custom Python or TypeScript where the no-code stack runs out of road. For regulated clients: self-hosted alternatives for every layer.</p>
+    <p class="stack-note">Custom Python or TypeScript fills the gaps where the no-code tools run out, and regulated clients get a self-hosted alternative for every layer.</p>
   </div>
 </section>
 
@@ -1374,8 +1367,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>Every project ships with <em>an Agent Ops Center.</em></h2>
-        <p class="section-sub" style="margin-top: 20px;">A single dashboard to view, manage, and update every agent built for your team. No black box. No spreadsheet ops. Your team in control from day one.</p>
+        <h2>Every project ships with an Agent Ops Center.</h2>
+        <p class="section-sub" style="margin-top: 20px;">It is a single dashboard where your team can view, manage and update every agent built for you. Nothing is hidden and nothing runs from a spreadsheet, so your team is in control from day one.</p>
       </div>
     </div>
 
@@ -1462,7 +1455,7 @@
       <div class="ops-feat">
         <div class="ops-feat-num">1</div>
         <h4>See everything in one place</h4>
-        <p>All agents, all runs, all token spend. No more guessing what's running and what isn't.</p>
+        <p>You see every agent, every run and all token spend, so there is no more guessing about what is running.</p>
       </div>
       <div class="ops-feat">
         <div class="ops-feat-num">2</div>
@@ -1472,7 +1465,7 @@
       <div class="ops-feat">
         <div class="ops-feat-num">3</div>
         <h4>Custom dashboards</h4>
-        <p>Pull data from your existing stack (HubSpot, Notion, Airtable, n8n) into one operator view.</p>
+        <p>Your team can pull data from its existing stack (HubSpot, Notion, Airtable, n8n) into one operator view.</p>
       </div>
     </div>
   </div>
@@ -1482,8 +1475,8 @@
   <div class="wrap">
     <div class="section-head section-head-wide">
       <div>
-        <h2 class="h2-oneline">Pick the smallest thing <em>that proves it.</em></h2>
-        <p class="section-sub" style="margin-top: 20px;">Start with a workshop or pilot. Expand when it works. Pricing is scoped to your setup and shared in a short proposal after the intro call.</p>
+        <h2 class="h2-oneline">Pick the smallest thing that proves it.</h2>
+        <p class="section-sub" style="margin-top: 20px;">Start with a workshop or a pilot, and expand once it works. Pricing is scoped to your setup and shared in a short proposal after the intro call.</p>
       </div>
     </div>
 
@@ -1550,7 +1543,7 @@
       </div>
     </div>
 
-    <p class="retainer-note"><strong>Retainers are optional.</strong> Default is your team owns everything after handover. Ongoing support (maintain, evolve, or embed) can be added to any tier and discussed during the intro call.</p>
+    <p class="retainer-note"><strong>Retainers are optional.</strong> By default, your team owns everything after the handover. Ongoing support to maintain, evolve or embed the work can be added to any tier and discussed in the intro call.</p>
   </div>
 </section>
 
@@ -1558,8 +1551,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>30 workflows ready to <em>build for you, or with you.</em></h2>
-        <p class="section-sub" style="margin-top: 20px;">A starting library, not a menu. Most projects combine 3-5 of these into one connected system. Each can be a workshop deliverable, a pilot, or part of a full function stack.</p>
+        <h2>30 workflows that can be built for you or with you.</h2>
+        <p class="section-sub" style="margin-top: 20px;">Think of this as a starting library rather than a menu. Most projects combine 3 to 5 of these into one connected system, and each one can be a workshop deliverable, a pilot or part of a full function stack.</p>
       </div>
     </div>
 
@@ -1621,15 +1614,15 @@
 
     <div class="beyond-wrap">
       <div class="beyond-head">
-        <h3>Beyond repetitive workflows.</h3>
-        <p>The workflows above run continuously. Three more categories often round out a full project.</p>
+        <h3>Projects often go beyond repetitive workflows.</h3>
+        <p>The workflows above run continuously, and three more categories often round out a full project.</p>
       </div>
 
       <div class="beyond-grid">
         <div class="beyond-card">
           <div class="beyond-tag">Always-on</div>
           <h4>Custom dashboards</h4>
-          <p class="beyond-lead">Read-only operator views built on top of your existing tech stack.</p>
+          <p class="beyond-lead">These are read-only operator views built on top of your existing tech stack.</p>
           <ul>
             <li>Pull live data from HubSpot, Notion, Airtable, Slack, ERP, or any tool with an API</li>
             <li>Unified pipeline view, ops dashboard, exec snapshot, custom KPIs</li>
@@ -1641,7 +1634,7 @@
         <div class="beyond-card">
           <div class="beyond-tag">Project-based</div>
           <h4>Project-based agents</h4>
-          <p class="beyond-lead">One-time or low-frequency builds that compress a week of manual work into hours.</p>
+          <p class="beyond-lead">These are one-time or occasional builds that turn a week of manual work into a few hours.</p>
           <ul>
             <li>Bespoke scraping or data collection (e.g. directory builds, market mapping)</li>
             <li>Quarterly research deliverables for your clients</li>
@@ -1653,7 +1646,7 @@
         <div class="beyond-card">
           <div class="beyond-tag">Foundational</div>
           <h4>Build your brain</h4>
-          <p class="beyond-lead">A structured knowledge base your team and your agents can both query.</p>
+          <p class="beyond-lead">This is a structured knowledge base that your team and your agents can both query. <a href="/brain/">Read the guide</a></p>
           <ul>
             <li>Obsidian or GitHub-based second brain, structured for retrieval</li>
             <li>Captures playbooks, SOPs, decisions, and tribal knowledge in one place</li>
@@ -1670,8 +1663,8 @@
   <div class="wrap">
     <div class="universal">
       <div>
-        <h2>Built for revenue growth. <em>And lean teams running thin.</em></h2>
-        <p>Most B2B teams aren't short on ideas - they're short on hours, hands, and budget. Automations close that gap. The same playbook applies whether you're scaling pipeline, cutting admin load, or trying to compete with teams twice your size.</p>
+        <h2>Built for revenue growth and for lean teams that are stretched thin.</h2>
+        <p>Most B2B teams aren't short on ideas, they're short on hours, people and budget, and automations close that gap. The same playbook applies whether you're scaling pipeline, cutting admin load or competing with teams twice your size.</p>
         <a href="#contact" class="btn">Find your fit →</a>
       </div>
       <ul class="universal-list">
@@ -1708,7 +1701,7 @@
   <div class="wrap">
     <div class="secure">
       <div>
-        <h2>Healthcare, legal, finance. <em>Same rigor. On your terms.</em></h2>
+        <h2>Healthcare, legal and finance get the same rigor, on your terms.</h2>
         <p>For regulated and data-sensitive firms, automations can run locally or in your private cloud, with guardrails designed around your compliance posture. Nothing leaves your perimeter unless you decide it should.</p>
         <a href="#contact" class="btn" style="background: var(--accent); color: var(--ink);">Discuss your setup →</a>
       </div>
@@ -1727,7 +1720,7 @@
         </li>
         <li>
           <strong>No black box</strong>
-          Open models or self-hosted options. You see every prompt and decision.
+          Open models or self-hosted options mean you see every prompt and every decision.
         </li>
       </ul>
     </div>
@@ -1738,8 +1731,8 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>How a project actually <em>runs.</em></h2>
-        <p class="section-sub" style="margin-top: 20px;">Predictable rhythm. Clear handoffs. No surprises in week six.</p>
+        <h2>How a project actually runs.</h2>
+        <p class="section-sub" style="margin-top: 20px;">Projects follow a predictable rhythm with clear handoffs, so there are no surprises in week six.</p>
       </div>
     </div>
 
@@ -1747,32 +1740,32 @@
       <div class="step">
         <div class="step-num">1</div>
         <h4>Intro call</h4>
-        <p>30-min scoping conversation. Honest read on fit, tier, and whether automation is even the right answer.</p>
+        <p>A 30-minute scoping conversation gives you an honest read on fit, on the right tier and on whether automation is the right answer at all.</p>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <h4>Kickoff</h4>
-        <p>Workshop to map the workflow, agree on outcomes, set the success metric.</p>
+        <p>A workshop maps the workflow, agrees on the outcomes and sets the success metric.</p>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <h4>Requirements</h4>
-        <p>Interviews with operators and stakeholders. Edge cases surfaced before code.</p>
+        <p>Interviews with operators and stakeholders bring the edge cases to the surface before any code is written.</p>
       </div>
       <div class="step">
         <div class="step-num">4</div>
         <h4>Build &amp; ship</h4>
-        <p>Iterative build with weekly demos. Deploy to your environment.</p>
+        <p>The build happens in iterations with weekly demos and is then deployed to your environment.</p>
       </div>
       <div class="step">
         <div class="step-num">5</div>
         <h4>Testing &amp; QA</h4>
-        <p>Structured testing across edge cases, guardrail checks, and review with your team.</p>
+        <p>Structured testing covers the edge cases and the guardrails, followed by a review with your team.</p>
       </div>
       <div class="step">
         <div class="step-num">6</div>
         <h4>Iterations</h4>
-        <p>Refine prompts, logic, and tools based on real-world runs before final handover.</p>
+        <p>Prompts, logic and tools are refined on real-world runs before the final handover.</p>
       </div>
     </div>
   </div>
@@ -1780,8 +1773,8 @@
 
 <section class="cta-section" id="contact">
   <div class="wrap">
-    <h2>30 minutes. <em>No deck, no pitch.</em></h2>
-    <p>Share what's broken or slow. Get an honest read on whether automation is the right move and which tier fits. If it's not a fit, the answer will be straight.</p>
+    <h2>A 30-minute call, with no deck and no pitch.</h2>
+    <p>Share what's broken or slow and you'll get an honest read on whether automation is the right move and which tier fits. If it isn't a fit, you'll hear that plainly.</p>
     <a href="https://calendar.app.google/w853G5TSB7dnGBbA9" class="btn" target="_blank" rel="noopener" style="font-size: 16px; padding: 16px 32px;">Book an intro call →</a>
   </div>
 </section>

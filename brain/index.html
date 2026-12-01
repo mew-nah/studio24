@@ -44,15 +44,6 @@ body {
   margin: 0; background: var(--daylight); color: var(--ink);
   font-family: var(--body); font-size: 17px; line-height: 1.6;
 }
-body::before {
-  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(38% 32% at 88% 6%, rgba(175,196,220,0.85), transparent 70%),
-    radial-gradient(34% 30% at 4% 38%, rgba(243,248,168,0.75), transparent 70%),
-    radial-gradient(40% 34% at 72% 82%, rgba(152,98,58,0.16), transparent 70%),
-    radial-gradient(30% 30% at 18% 96%, rgba(175,196,220,0.55), transparent 70%);
-  filter: blur(24px);
-}
 a { color: var(--ink); text-decoration-color: var(--neon); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 500; text-transform: uppercase; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
@@ -352,7 +343,7 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
       <span class="skel" style="width:52%"></span>
       <span class="skel" style="width:60%"></span>
     </div>
-    <p class="tree-cap">A first look at the folder map. The full structure, every layer and how they connect are in the guide.</p>
+    <p class="tree-cap">This is a first look at the folder map, and the guide shows the full structure, every layer and how they connect.</p>
   </div>
 </div></header>
 
@@ -377,7 +368,7 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
           <p>Please let me know a good time to reconnect.</p>
           <p>Best regards,<br>[Your name]</p>
         </div>
-        <div class="verdict">Placeholders, generic claims, wrong tone. You rewrite it or write a 10-line prompt first.</div>
+        <div class="verdict">It is full of placeholders and generic claims in the wrong tone, so you either rewrite it or write a 10-line prompt first.</div>
       </div>
       <div class="duel-card on">
         <div class="duel-head"><span class="pill pill-on">with a brain</span><span class="ctx">context loaded: 5 sources</span></div>
@@ -394,7 +385,7 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
           <span class="src-chip j">playbooks/pilot.md</span>
           <span class="src-chip j">decisions/pilot-pricing.md</span>
         </div>
-        <div class="verdict good">Specific, in your voice, consistent with what you already decided. Ready to send after a glance.</div>
+        <div class="verdict good">It is specific, in your voice and consistent with what you already decided, so it is ready to send after a quick look.</div>
       </div>
     </div>
   </div>
@@ -440,13 +431,13 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
       <text x="540" y="262" class="dg-muted" font-size="12.5">quality depends on how much you type</text>
       <text x="80" y="326" class="dg-t dg-mono" font-size="11">dots: weekly reviews</text>
     </svg>
-    <figcaption>Illustrative, not measured: how much editing a first draft needs over the first 12 weeks.</figcaption>
+    <figcaption>This is an illustration, not a measurement, of how much editing a first draft needs over the first 12 weeks.</figcaption>
   </figure>
 </div></section>
 
 <section class="request" id="request" aria-labelledby="requestTitle"><div class="wrap">
   <div class="access-card">
-    <h2 id="requestTitle">Get the <span class="hand">full guide.</span></h2>
+    <h2 id="requestTitle">Get the full guide.</h2>
     <p>The three layers, the afternoon hour by hour, where the knowledge comes from, how it maintains itself, and the megaprompt to copy. Leave your email and the guide comes to your inbox.</p>
     <form id="reqForm" novalidate>
       <input type="hidden" name="access_key" value="ba8959de-4a66-4f9d-935d-1673d2bb7b76">
