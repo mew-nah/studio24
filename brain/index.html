@@ -3,232 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build Your Brain in an Afternoon</title>
+<title>Build Your Brain in an Afternoon | Studio24</title>
+<meta name="description" content="Markdown for how you think, live integrations for what is true, and skills that keep both up to date. Set up in one afternoon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600&family=Mynerve&family=Inter+Tight:wght@400;500;600&family=Departure+Mono&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('s24-brain-access')!=='1')document.documentElement.classList.add('gated')}catch(e){document.documentElement.classList.add('gated')}</script>
 <style>
-/* Layout idea: a blueprint for a filing system. Expanded grotesk headlines, mono for anything that lives on disk, three colored layers carried through every section. */
+/* Studio24 Daylight: warm daylight background, frosted glass panels, ink text, neon yellow as the one highlight.
+   Titles in Urbanist 500 caps, the key phrase in Mynerve, body in Inter Tight, anything on disk in Departure Mono. */
 :root {
-  --paper: #F1F0EB;
-  --panel: #FAF9F6;
-  --ink: #17191E;
-  --muted: #5C606A;
-  --line: #D5D2C8;
-  --accent: #D4421E;     /* judgment layer, primary accent */
-  --records: #2D5A8C;    /* records layer */
-  --glue: #3F7A4E;       /* glue layer */
-  --tenth: #8A6A12;      /* the other 10% */
-  --code-bg: #1B1D22;
-  --code-ink: #E7E4DC;
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --daylight: #eceae4; --card: #dfdcd4; --stone: #bfb7aa;
+  --ink: #1a1714; --ink-soft: #3a3531; --ink-mute: #6b655e; --line: #c9c3b8;
+  --caramel: #98623a; --sky: #afc4dc; --sea: #305666;
+  --neon: #eaf527; --neon-soft: #f3f8a8;
+
+  --paper: var(--daylight);
+  --panel: rgba(255,255,255,0.34);
+  --muted: var(--ink-mute);
+  --accent: var(--caramel);   /* judgment layer */
+  --records: var(--sea);      /* records layer */
+  --glue: #4f6f94;            /* glue layer, a deeper sky so it reads as text */
+  --tenth: #69730f;           /* the other 10%, a deeper neon so it reads as text */
+  --code-bg: #1a1714; --code-ink: #eceae4;
+
+  --display: "Urbanist", system-ui, sans-serif;
+  --hand: "Mynerve", cursive;
+  --body: "Inter Tight", system-ui, sans-serif;
+  --mono: "Departure Mono", "Courier New", monospace;
+
+  --glass-fill: rgba(255,255,255,0.34);
+  --glass-border: rgba(255,255,255,0.72);
+  --glass-blur: 28px;
+  --r-card: 20px; --r-pill: 100px;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #131418; --panel: #1A1C21; --ink: #ECEAE3; --muted: #9EA2AB; --line: #2E3138;
-    --accent: #F0643F; --records: #6FA0D8; --glue: #77B585; --tenth: #D6AE45;
-    --code-bg: #0D0E11; --code-ink: #E7E4DC; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #131418; --panel: #1A1C21; --ink: #ECEAE3; --muted: #9EA2AB; --line: #2E3138;
-  --accent: #F0643F; --records: #6FA0D8; --glue: #77B585; --tenth: #D6AE45;
-  --code-bg: #0D0E11; --code-ink: #E7E4DC; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; background: var(--daylight); color: var(--ink);
   font-family: var(--body); font-size: 17px; line-height: 1.6;
 }
-a { color: var(--accent); }
+body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 88% 6%, rgba(175,196,220,0.85), transparent 70%),
+    radial-gradient(34% 30% at 4% 38%, rgba(243,248,168,0.75), transparent 70%),
+    radial-gradient(40% 34% at 72% 82%, rgba(152,98,58,0.16), transparent 70%),
+    radial-gradient(30% 30% at 18% 96%, rgba(175,196,220,0.55), transparent 70%);
+  filter: blur(24px);
+}
+a { color: var(--ink); text-decoration-color: var(--neon); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(28px, 4vw, 40px); font-stretch: 112%; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
-h3 { font-size: 19px; font-weight: 700; font-stretch: 100%; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; text-transform: uppercase; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+h2 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.08; }
+h3 { font-size: 17px; line-height: 1.25; letter-spacing: 0.03em; }
 p { margin: 0; }
-.lede { max-width: 62ch; color: var(--muted); font-size: 18px; }
-code, .mono { font-family: var(--mono); font-size: 0.88em; }
+.lede { max-width: 62ch; color: var(--ink-soft); font-size: 18px; }
+code, .mono { font-family: var(--mono); font-size: 0.84em; }
+.hand {
+  font-family: var(--hand); font-weight: 400; text-transform: none; letter-spacing: 0;
+  display: inline-block; transform: rotate(-1deg); padding: 0 0.12em;
+  background: linear-gradient(transparent 52%, var(--neon) 52%, var(--neon) 90%, transparent 90%);
+}
+
+/* frosted glass panels */
+.layer, .card, .src, .cad, .ben, .biz, .duel, .tbl-wrap, .diagram, .curve, .steps li, .chip, .access-card, .bar {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 12px 32px rgba(26,23,20,0.05);
+}
 
 /* top bar */
-.bar { border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; font-family: var(--mono); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-.bar nav { display: flex; gap: 18px; flex-wrap: wrap; }
-.bar a { color: var(--muted); text-decoration: none; }
-.bar a:hover, .bar a:focus-visible { color: var(--ink); }
+.bar { position: sticky; top: 0; z-index: 20; border-width: 0 0 1px; border-color: rgba(201,195,184,0.6); box-shadow: none; }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 15px; color: var(--ink); text-decoration: none; }
+.bar nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+.bar nav a { color: var(--ink-soft); text-decoration: none; }
+.bar nav a:hover, .bar nav a:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--neon); text-decoration-thickness: 3px; }
 
 /* hero */
-.hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
+.hero { padding: 72px 0 56px; }
 .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; }
-.hero h1 { font-size: clamp(44px, 7vw, 86px); font-stretch: 125%; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; }
-.hero h1 span { color: var(--accent); }
-.hero .sub { margin-top: 24px; font-size: 20px; max-width: 34ch; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 78px); line-height: 1.02; }
+.hero h1 .hand { font-size: 1.08em; }
+.hero .sub { margin-top: 24px; font-size: 20px; max-width: 34ch; color: var(--ink-soft); }
 .hero .meta { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
-.chip { font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); padding: 5px 10px; border-radius: 3px; }
+.chip { font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: var(--r-pill); }
 .cta { display: inline-flex; margin-top: 32px; gap: 12px; flex-wrap: wrap; }
-.btn { font-family: var(--mono); font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 3px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; }
+.btn {
+  font-family: var(--body); font-size: 15px; font-weight: 600; padding: 13px 22px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink); background: var(--ink); color: var(--daylight); text-decoration: none; cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.2,0.7,0.2,1);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.neon { background: var(--neon); border-color: var(--neon); color: var(--ink); }
 .btn.ghost { background: transparent; color: var(--ink); }
-.btn:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-.tree { background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 22px 22px 18px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; overflow-x: auto; }
+.tree { background: var(--code-bg); color: var(--code-ink); border-radius: var(--r-card); padding: 22px 22px 18px; font-family: var(--mono); font-size: 13px; line-height: 1.8; overflow-x: auto; box-shadow: 0 18px 40px rgba(26,23,20,0.18); }
 .tree .row { display: flex; justify-content: space-between; gap: 18px; white-space: pre; }
-.tree .c { color: #8C919B; }
-.tree .tag { font-size: 11px; padding: 0 6px; border-radius: 2px; align-self: center; }
-.t-j { background: var(--accent); color: #fff; }
-.t-r { background: var(--records); color: #fff; }
-.t-g { background: var(--glue); color: #fff; }
-.t-t { background: var(--tenth); color: #fff; }
-.tree-cap { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tree .c { color: #9a948c; }
+.tree .tag { font-size: 10.5px; padding: 0 8px; border-radius: var(--r-pill); align-self: center; }
+.t-j { background: var(--caramel); color: #fff; }
+.t-r { background: var(--sea); color: #fff; }
+.t-g { background: var(--sky); color: var(--ink); }
+.t-t { background: var(--neon); color: var(--ink); }
+.tree-cap { margin-top: 12px; font-size: 13.5px; color: var(--ink-mute); }
 
 /* sections */
-section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-.sec-head { display: grid; grid-template-columns: 120px 1fr; gap: 24px; margin-bottom: 36px; }
-.sec-no { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 8px; }
-.sec-head .lede { margin-top: 12px; }
+section { padding: 80px 0; }
+.sec-head { max-width: 820px; margin-bottom: 36px; }
+.sec-head .lede { margin-top: 14px; }
 
 /* layers */
 .layers { display: grid; gap: 14px; }
-.layer { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 24px; background: var(--panel); border: 1px solid var(--line); padding: 22px 24px; border-radius: 4px; }
-.layer .name { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 20px; color: var(--c); line-height: 1.15; }
-.layer .q { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-.layer ul { margin: 0; padding-left: 18px; }
-.layer .lab { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
-.rule { margin-top: 22px; padding: 18px 22px; border: 1.5px dashed var(--line); border-radius: 4px; font-size: 16px; }
-.rule strong { font-family: var(--display); font-stretch: 110%; }
+.layer { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 24px; padding: 24px 26px; border-radius: var(--r-card); }
+.layer .name { font-family: var(--display); font-weight: 500; text-transform: uppercase; font-size: 20px; color: var(--c); line-height: 1.15; }
+.layer .q { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); margin-top: 6px; }
+.layer .lab { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute); margin-bottom: 6px; }
+.layer ul, .cad ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.layer li, .cad li { position: relative; padding-left: 20px; }
+.layer li::before, .cad li::before {
+  content: ""; position: absolute; left: 2px; top: 0.6em; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--neon); box-shadow: 0 0 0 1px rgba(26,23,20,0.28);
+}
+.rule { margin-top: 22px; padding: 20px 24px; border-radius: var(--r-card); background: var(--neon-soft); font-size: 16px; }
+.rule strong { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
 
 /* compare table */
-.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.tbl-wrap { overflow-x: auto; border-radius: var(--r-card); }
 table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
-th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(201,195,184,0.7); vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mute); font-weight: 400; }
 tr:last-child td { border-bottom: 0; }
 td:first-child { font-weight: 600; width: 22%; }
-.hl { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.yes { color: var(--glue); font-weight: 600; }
-.no { color: var(--muted); }
+.hl { background: rgba(234,245,39,0.24); }
+th.hl { color: var(--ink); }
+.yes { color: var(--sea); font-weight: 600; }
+.no { color: var(--ink-mute); }
 
 /* who */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px; display: grid; gap: 8px; align-content: start; }
-.card p { color: var(--muted); font-size: 15.5px; }
-.card .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-.notfor { margin-top: 18px; color: var(--muted); font-size: 15.5px; max-width: 80ch; }
+.card { border-radius: var(--r-card); padding: 24px; display: grid; gap: 8px; align-content: start; }
+.card p { color: var(--ink-soft); font-size: 15.5px; }
+.card .k { font-family: var(--mono); font-size: 11.5px; color: var(--caramel); }
+.notfor { margin-top: 18px; color: var(--ink-soft); font-size: 15.5px; max-width: 80ch; }
 
 /* inside */
 .inside { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .inside .card ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
 .inside .card li { font-size: 15px; }
 .inside .card li code { color: var(--ink); }
-.inside .card li span { color: var(--muted); }
+.inside .card li span { color: var(--ink-mute); }
 
 /* timeline */
 .timeline { display: grid; gap: 0; border-left: 2px solid var(--ink); margin-left: 8px; }
-.step { position: relative; display: grid; grid-template-columns: 130px 1fr 110px; gap: 24px; padding: 18px 0 18px 28px; border-bottom: 1px solid var(--line); }
+.step { position: relative; display: grid; grid-template-columns: 130px 1fr 110px; gap: 24px; padding: 20px 0 20px 28px; border-bottom: 1px solid rgba(201,195,184,0.7); }
 .step:last-child { border-bottom: 0; }
-.step::before { content: ""; position: absolute; left: -7px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
-.step.big::before { background: var(--accent); border-color: var(--accent); }
-.step .time { font-family: var(--mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.step .dur { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-.step p { color: var(--muted); font-size: 15.5px; margin-top: 4px; }
+.step::before { content: ""; position: absolute; left: -8px; top: 27px; width: 14px; height: 14px; border-radius: 50%; background: var(--daylight); border: 2px solid var(--ink); }
+.step.big::before { background: var(--neon); }
+.step .time { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.step .dur { font-family: var(--mono); font-size: 12.5px; color: var(--ink-mute); text-align: right; }
+.step p { color: var(--ink-soft); font-size: 15.5px; margin-top: 6px; }
 
 /* sources */
 .sources { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.src { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
-.src .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c, var(--muted)); }
-.src h3 { margin-top: 6px; font-size: 17px; }
-.src p { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
-.src .tools { font-family: var(--mono); font-size: 12.5px; margin-top: 10px; color: var(--ink); }
+.src { border-radius: var(--r-card); padding: 20px; }
+.src .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c, var(--ink-mute)); }
+.src h3 { margin-top: 8px; font-size: 16px; }
+.src p { color: var(--ink-soft); font-size: 14.5px; margin-top: 6px; }
+.src .tools { font-family: var(--mono); font-size: 12px; margin-top: 10px; color: var(--ink); }
 
 /* loop */
 .cadence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.cad { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
-.cad .when { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 28px; line-height: 1; }
-.cad ul { margin: 14px 0 0; padding-left: 18px; font-size: 15.5px; }
-.cad .gate { margin-top: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.cad { border-radius: var(--r-card); padding: 24px; }
+.cad .when { font-family: var(--display); font-weight: 500; text-transform: uppercase; font-size: 28px; line-height: 1; }
+.cad ul { margin-top: 14px; font-size: 15.5px; }
+.cad .gate { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--ink-mute); border-top: 1px solid rgba(201,195,184,0.7); padding-top: 10px; }
 
-/* setup steps */
-.steps { counter-reset: s; display: grid; gap: 12px; }
-.steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
-.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 30px; line-height: 1; color: var(--accent); }
-.steps p { color: var(--muted); font-size: 15.5px; margin-top: 4px; }
-.steps ol { padding: 0; margin: 0; }
+/* setup steps: neon number pills */
+.steps { counter-reset: s; display: grid; gap: 12px; padding: 0; margin: 0; }
+.steps li { list-style: none; counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 14px; border-radius: var(--r-card); padding: 20px 22px; }
+.steps li::before {
+  content: counter(s); width: 36px; height: 36px; border-radius: var(--r-pill); display: grid; place-items: center;
+  background: var(--neon); color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 16px;
+}
+.steps p { color: var(--ink-soft); font-size: 15.5px; margin-top: 4px; }
 
 /* prompt */
-.prompt-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--code-bg); color: var(--code-ink); padding: 12px 16px; border-radius: 6px 6px 0 0; font-family: var(--mono); font-size: 13px; }
-.prompt-bar .btn { background: var(--accent); border-color: var(--accent); color: #fff; padding: 9px 14px; font-size: 13px; }
-pre.prompt { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: 8px 20px 24px; border-radius: 0 0 6px 6px; max-height: 560px; overflow: auto; font-family: var(--mono); font-size: 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; border-top: 1px solid #2A2D34; }
-.copied { color: #9BD5A8; }
+.prompt-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--code-bg); color: var(--code-ink); padding: 12px 16px 12px 22px; border-radius: var(--r-card) var(--r-card) 0 0; font-family: var(--mono); font-size: 13px; }
+.prompt-bar .btn { background: var(--neon); border-color: var(--neon); color: var(--ink); padding: 9px 16px; font-size: 13.5px; }
+pre.prompt { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: 8px 22px 26px; border-radius: 0 0 var(--r-card) var(--r-card); max-height: 560px; overflow: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; border-top: 1px solid #2f2a26; }
+.copied { color: var(--neon); }
 
 /* faq */
-.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
-.faq div { border-top: 1px solid var(--line); padding-top: 14px; }
-.faq p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; }
+.faq div { border-top: 1px solid var(--line); padding-top: 16px; }
+.faq p { color: var(--ink-soft); font-size: 15.5px; margin-top: 8px; }
 
-
-.diagram { margin: 0 0 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; overflow-x: auto; }
+/* diagrams */
+.diagram { margin: 0 0 28px; border-radius: var(--r-card); padding: 20px; overflow-x: auto; }
 .diagram svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
-.diagram figcaption { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
-.dg-ink { fill: var(--ink); } .dg-muted { fill: var(--muted); } .dg-paper { fill: var(--paper); }
-.dg-line { stroke: var(--line); } .dg-stroke { stroke: var(--muted); }
+.diagram figcaption, .curve figcaption { margin-top: 10px; font-size: 13.5px; color: var(--ink-mute); }
+.dg-ink { fill: var(--ink); } .dg-muted { fill: var(--ink-mute); } .dg-paper { fill: var(--daylight); }
+.dg-line { stroke: var(--line); } .dg-stroke { stroke: var(--ink-mute); }
 .dg-j { fill: var(--accent); } .dg-r { fill: var(--records); } .dg-g { fill: var(--glue); } .dg-t { fill: var(--tenth); }
 .dg-js { stroke: var(--accent); } .dg-rs { stroke: var(--records); } .dg-gs { stroke: var(--glue); } .dg-ts { stroke: var(--tenth); }
 .dg-mono { font-family: var(--mono); }
-.dg-disp { font-family: var(--display); font-stretch: 112%; font-weight: 800; }
-.biz { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
-.biz > p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.dg-disp { font-family: var(--display); font-weight: 600; text-transform: uppercase; }
+.biz { margin-top: 14px; border-radius: var(--r-card); padding: 24px; }
+.biz > p { color: var(--ink-soft); font-size: 15px; margin-top: 6px; }
 .biz-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 24px; }
-.biz-grid div { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 10px; }
-.biz-grid .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
-.biz-grid code { font-size: 13px; }
+.biz-grid div { display: grid; gap: 2px; border-top: 1px solid rgba(201,195,184,0.7); padding-top: 10px; }
+.biz-grid .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--caramel); }
+.biz-grid code { font-size: 12.5px; }
 @media (max-width: 900px) { .biz-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .biz-grid { grid-template-columns: 1fr; } }
 
-.duel { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow: hidden; }
-.duel-prompt { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px 20px; background: var(--code-bg); color: var(--code-ink); }
-.duel-prompt .k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #8C919B; }
-.duel-prompt .pr { font-family: var(--mono); font-size: 17px; }
+/* with and without a brain */
+.duel { border-radius: var(--r-card); overflow: hidden; }
+.duel-prompt { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px 22px; background: var(--code-bg); color: var(--code-ink); }
+.duel-prompt .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #9a948c; }
+.duel-prompt .pr { font-family: var(--mono); font-size: 16px; }
 .duel-cols { display: grid; grid-template-columns: 1fr 1fr; }
-.duel-card { padding: 20px 22px; display: grid; gap: 14px; align-content: start; }
-.duel-card.off { border-right: 1px solid var(--line); }
+.duel-card { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
+.duel-card.off { border-right: 1px solid rgba(201,195,184,0.7); }
 .duel-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
-.pill { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 3px; }
-.pill-off { background: var(--line); color: var(--muted); }
-.pill-on { background: var(--accent); color: #fff; }
-.ctx { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.mail { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; display: grid; gap: 10px; font-size: 15px; }
-.off .mail { color: var(--muted); }
+.pill { font-family: var(--body); font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: var(--r-pill); }
+.pill-off { background: var(--card); color: var(--ink-mute); }
+.pill-on { background: var(--neon); color: var(--ink); }
+.ctx { font-family: var(--mono); font-size: 11.5px; color: var(--ink-mute); }
+.mail { background: rgba(255,255,255,0.6); border: 1px solid rgba(201,195,184,0.6); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; font-size: 15px; }
+.off .mail { color: var(--ink-mute); }
 .used { display: flex; flex-wrap: wrap; gap: 6px; }
-.src-chip { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border-radius: 3px; border: 1px solid; }
-.src-chip.j { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.src-chip.r { color: var(--records); border-color: color-mix(in srgb, var(--records) 45%, transparent); }
-.verdict { font-size: 14.5px; color: var(--muted); }
+.src-chip { font-family: var(--mono); font-size: 11px; padding: 3px 10px; border-radius: var(--r-pill); border: 1px solid; }
+.src-chip.j { color: var(--caramel); border-color: rgba(152,98,58,0.45); }
+.src-chip.r { color: var(--sea); border-color: rgba(48,86,102,0.45); }
+.verdict { font-size: 14.5px; color: var(--ink-mute); }
 .verdict.good { color: var(--ink); }
 .ben-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.ben { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 16px; display: grid; gap: 8px; align-content: start; }
-.ben .bn { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 22px; color: var(--accent); line-height: 1; }
-.ben h3 { font-size: 16px; line-height: 1.25; }
-.ben p { color: var(--muted); font-size: 14px; }
-.ba { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
-.ba span { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 2px; }
-.ba span:nth-of-type(2) { color: var(--glue); }
-.curve { margin: 18px 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; overflow-x: auto; }
+.ben { border-radius: var(--r-card); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.ben .bn {
+  justify-self: start; min-width: 32px; height: 32px; padding: 0 10px; border-radius: var(--r-pill); display: grid; place-items: center;
+  background: var(--neon); color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 15px;
+}
+.ben h3 { font-size: 15px; line-height: 1.25; }
+.ben p { color: var(--ink-soft); font-size: 14px; }
+.ba { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12.5px; border-top: 1px solid rgba(201,195,184,0.7); padding-top: 8px; margin-top: 2px; }
+.ba span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mute); padding-top: 2px; }
+.ba span:nth-of-type(2) { color: var(--sea); }
+.curve { margin: 18px 0 0; border-radius: var(--r-card); padding: 20px; overflow-x: auto; }
 .curve svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--body); }
-.curve figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 @media (max-width: 1000px) { .ben-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 760px) { .duel-cols { grid-template-columns: 1fr; } .duel-card.off { border-right: 0; border-bottom: 1px solid var(--line); } .ben-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .duel-cols { grid-template-columns: 1fr; } .duel-card.off { border-right: 0; border-bottom: 1px solid rgba(201,195,184,0.7); } .ben-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .ben-grid { grid-template-columns: 1fr; } }
-footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+footer { padding: 40px 0 64px; font-size: 13.5px; color: var(--ink-mute); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* preview and site access */
+.access { display: none; }
+html.gated #locked {
+  max-height: 620px; overflow: hidden; pointer-events: none; user-select: none;
+  -webkit-mask-image: linear-gradient(#000 10%, transparent 92%); mask-image: linear-gradient(#000 10%, transparent 92%);
+}
+html.gated .access { display: block; position: relative; z-index: 5; margin-top: -240px; padding: 0 0 104px; }
+.access-card { max-width: 660px; margin: 0 auto; border-radius: var(--r-card); padding: 44px 36px 40px; text-align: center; display: grid; gap: 16px; justify-items: center; background: rgba(255,255,255,0.5); }
+.access-card h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.access-card p { color: var(--ink-soft); max-width: 46ch; }
+.access-card .btn { margin-top: 6px; font-size: 16px; padding: 15px 28px; }
 
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .layer { grid-template-columns: 1fr; gap: 12px; }
   .grid3, .inside, .cadence { grid-template-columns: 1fr; }
   .sources { grid-template-columns: 1fr 1fr; }
-  .sec-head { grid-template-columns: 1fr; gap: 6px; }
   .faq { grid-template-columns: 1fr; }
   .step { grid-template-columns: 1fr; gap: 4px; }
   .step .dur { text-align: left; }
@@ -237,14 +290,16 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
   .sources { grid-template-columns: 1fr; }
   body { font-size: 16px; }
   .wrap { padding: 0 18px; }
+  section { padding: 60px 0; }
+  .bar nav { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="bar"><div class="wrap">
-  <span>build-your-brain / v1</span>
+  <a class="brand" href="/">Studio24</a>
   <nav aria-label="Sections">
     <a href="#what">What</a><a href="#benefits">Benefits</a><a href="#why">Why</a><a href="#who">Who</a><a href="#inside">Inside</a><a href="#setup">Setup</a><a href="#prompt">Megaprompt</a>
   </nav>
@@ -252,7 +307,7 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Build your brain in <span>an afternoon.</span></h1>
+    <h1>Build your brain in <span class="hand">an afternoon.</span></h1>
     <p class="sub">Markdown for how you think, live integrations for what is true, and skills that keep both up to date while you work.</p>
     <div class="meta">
       <span class="chip">~4 hours setup</span>
@@ -261,7 +316,7 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
       <span class="chip">self-maintaining</span>
     </div>
     <div class="cta">
-      <a class="btn" href="#prompt">Get the megaprompt</a>
+      <a class="btn neon" href="#prompt">Get the megaprompt</a>
       <a class="btn ghost" href="#what">How it works</a>
     </div>
   </div>
@@ -288,7 +343,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="what"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">01 / What it is</div>
     <div>
       <h2>Three layers, each doing the one job it is good at.</h2>
       <p class="lede">Most "second brains" are slow because they ask markdown to be a database, or ask a database to hold strategy. This setup splits the work, whatever your business is.</p>
@@ -404,9 +458,9 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
   <p class="rule"><strong>The one rule:</strong> if you would ever ask "how many", "which ones" or "sorted by", it belongs in a system. If you would ask "why", "how do we" or "what do we believe", it belongs in markdown.</p>
 </div></section>
 
+<div id="locked">
 <section id="benefits"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">02 / Benefits</div>
     <div>
       <h2>The context does the work, so your prompts don't have to.</h2>
       <p class="lede">Once the brain exists, every session and every agent starts already knowing your business. That changes what a lazy one-liner can produce.</p>
@@ -447,15 +501,15 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
   </div>
 
   <div class="ben-grid">
-    <div class="ben"><span class="bn">01</span><h3>High-quality output from a sloppy prompt</h3><p>Context comes from the brain, not from you retyping it.</p><div class="ba"><span>before</span>10-line prompt with pasted context<span>after</span>one sentence</div></div>
-    <div class="ben"><span class="bn">02</span><h3>Never re-explain your business</h3><p>Every chat, agent and teammate starts from the same truth.</p><div class="ba"><span>before</span>context lost every new session<span>after</span>loaded on demand</div></div>
-    <div class="ben"><span class="bn">03</span><h3>One voice everywhere</h3><p>Emails, posts and proposals sound like you, whoever or whatever writes them.</p><div class="ba"><span>before</span>generic AI tone<span>after</span>your words, your no-go words</div></div>
-    <div class="ben"><span class="bn">04</span><h3>Decisions stay decided</h3><p>The why behind each choice is written down, so nobody reopens it by accident.</p><div class="ba"><span>before</span>same debate every month<span>after</span>link to the decision note</div></div>
-    <div class="ben"><span class="bn">05</span><h3>It gets better every week</h3><p>The feedback loop turns outcomes into playbook edits you approve.</p><div class="ba"><span>before</span>static docs that rot<span>after</span>weekly improvements</div></div>
-    <div class="ben"><span class="bn">06</span><h3>Onboarding in hours</h3><p>New hires and new agents read the index and are useful on day one.</p><div class="ba"><span>before</span>weeks of shadowing<span>after</span>one afternoon of reading</div></div>
-    <div class="ben"><span class="bn">07</span><h3>Faster and cheaper runs</h3><p>Agents read the index and two small notes instead of whole folders.</p><div class="ba"><span>before</span>whole files in context<span>after</span>only what the task needs</div></div>
-    <div class="ben"><span class="bn">08</span><h3>Out of your head, safe from churn</h3><p>Knowledge survives vacations, departures and tool changes.</p><div class="ba"><span>before</span>lives in one person<span>after</span>lives in the brain</div></div>
-    <div class="ben"><span class="bn">09</span><h3>Agents you can trust to run</h3><p>Shared IDs, run state and approval gates stop duplicate or rogue actions.</p><div class="ba"><span>before</span>babysit every run<span>after</span>approve the diffs</div></div>
+    <div class="ben"><span class="bn">1</span><h3>High-quality output from a sloppy prompt</h3><p>Context comes from the brain, not from you retyping it.</p><div class="ba"><span>before</span>10-line prompt with pasted context<span>after</span>one sentence</div></div>
+    <div class="ben"><span class="bn">2</span><h3>Never re-explain your business</h3><p>Every chat, agent and teammate starts from the same truth.</p><div class="ba"><span>before</span>context lost every new session<span>after</span>loaded on demand</div></div>
+    <div class="ben"><span class="bn">3</span><h3>One voice everywhere</h3><p>Emails, posts and proposals sound like you, whoever or whatever writes them.</p><div class="ba"><span>before</span>generic AI tone<span>after</span>your words, your no-go words</div></div>
+    <div class="ben"><span class="bn">4</span><h3>Decisions stay decided</h3><p>The why behind each choice is written down, so nobody reopens it by accident.</p><div class="ba"><span>before</span>same debate every month<span>after</span>link to the decision note</div></div>
+    <div class="ben"><span class="bn">5</span><h3>It gets better every week</h3><p>The feedback loop turns outcomes into playbook edits you approve.</p><div class="ba"><span>before</span>static docs that rot<span>after</span>weekly improvements</div></div>
+    <div class="ben"><span class="bn">6</span><h3>Onboarding in hours</h3><p>New hires and new agents read the index and are useful on day one.</p><div class="ba"><span>before</span>weeks of shadowing<span>after</span>one afternoon of reading</div></div>
+    <div class="ben"><span class="bn">7</span><h3>Faster and cheaper runs</h3><p>Agents read the index and two small notes instead of whole folders.</p><div class="ba"><span>before</span>whole files in context<span>after</span>only what the task needs</div></div>
+    <div class="ben"><span class="bn">8</span><h3>Out of your head, safe from churn</h3><p>Knowledge survives vacations, departures and tool changes.</p><div class="ba"><span>before</span>lives in one person<span>after</span>lives in the brain</div></div>
+    <div class="ben"><span class="bn">9</span><h3>Agents you can trust to run</h3><p>Shared IDs, run state and approval gates stop duplicate or rogue actions.</p><div class="ba"><span>before</span>babysit every run<span>after</span>approve the diffs</div></div>
     <div class="ben"><span class="bn">10</span><h3>No lock-in</h3><p>Plain files in git plus standard connectors. Switch models or tools anytime.</p><div class="ba"><span>before</span>context trapped in one app<span>after</span>portable folder</div></div>
   </div>
 
@@ -485,7 +539,7 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
       <text x="540" y="124" class="dg-muted" font-size="12.5">weekly reviews feed outcomes back in</text>
       <text x="540" y="246" class="dg-muted" font-size="14" font-weight="600">Prompting from scratch</text>
       <text x="540" y="262" class="dg-muted" font-size="12.5">quality depends on how much you type</text>
-      <text x="80" y="326" class="dg-t dg-mono" font-size="11">gold dots: weekly reviews</text>
+      <text x="80" y="326" class="dg-t dg-mono" font-size="11">dots: weekly reviews</text>
     </svg>
     <figcaption>Illustrative, not measured: how much editing a first draft needs over the first 12 weeks.</figcaption>
   </figure>
@@ -493,7 +547,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="why"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">03 / Why it's good</div>
     <div>
       <h2>Cheap to run, easy to read, hard to break.</h2>
       <p class="lede">You get most of the value of a memory platform with none of the infrastructure, and you can still read and edit every line yourself.</p>
@@ -517,7 +570,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="who"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">04 / Who it's for</div>
     <div>
       <h2>Any small business that runs on context.</h2>
       <p class="lede">It shines when a few people (and their agents) need the same picture of the business and nobody has time to maintain a wiki.</p>
@@ -536,7 +588,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="inside"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">05 / What's inside</div>
     <div>
       <h2>Folders, skills and routines.</h2>
       <p class="lede">The core is the same for everyone. The domain folders, interview and skills are designed around your business in the first 15 minutes. Every note is small, has frontmatter and is listed in the index.</p>
@@ -589,7 +640,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="afternoon"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">06 / The afternoon</div>
     <div>
       <h2>13:00 empty folder. 17:00 working brain.</h2>
       <p class="lede">Most of your time goes into answering questions. Claude does the scaffolding, wiring and writing.</p>
@@ -609,7 +659,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="sources"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">07 / Where it gets filled from</div>
     <div>
       <h2>Your head first, then everything you already wrote.</h2>
       <p class="lede">Every source is distilled into short notes with a source link. Raw files stay where they live.</p>
@@ -629,7 +678,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="loop"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">08 / How it maintains itself</div>
     <div>
       <h2>Routines do the upkeep. You approve what matters.</h2>
       <p class="lede">Routine changes happen on their own and are committed to git. Strategy, messaging and decisions only change through a diff you approve.</p>
@@ -656,7 +704,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="setup"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">09 / How to set it up</div>
     <div>
       <h2>Five steps before you paste.</h2>
     </div>
@@ -672,7 +719,6 @@ footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 12.5px; colo
 
 <section id="prompt"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">10 / The megaprompt</div>
     <div>
       <h2>Copy it, paste it, answer the questions.</h2>
       <p class="lede">It runs in eight phases. It starts by asking what your business is and designs the folders, interview and skills around it before building anything. It asks before touching any connected system.</p>
@@ -985,7 +1031,6 @@ Start with Phase 0 now.
 
 <section id="faq"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-no">11 / Questions</div>
     <div><h2>Before you start.</h2></div>
   </div>
   <div class="faq">
@@ -996,10 +1041,50 @@ Start with Phase 0 now.
   </div>
 </div></section>
 
+</div>
+
+<section class="access" id="access" aria-labelledby="accessTitle"><div class="wrap">
+  <div class="access-card">
+    <h2 id="accessTitle">See the <span class="hand">whole playbook.</span></h2>
+    <p>The benefits, the afternoon hour by hour, where the knowledge comes from, how it maintains itself, and the full megaprompt to copy.</p>
+    <button class="btn neon" id="accessBtn" type="button">Request site access</button>
+  </div>
+</div></section>
+
 </main>
 
-<footer><div class="wrap">Build Your Brain in an Afternoon: markdown for judgment, MCP for records, skills for glue.</div></footer>
+<footer><div class="wrap"><span>Build Your Brain in an Afternoon: markdown for judgment, MCP for records, skills for glue.</span><a href="/">studio24.ai</a></div></footer>
 
+<script>
+(function () {
+  var root = document.documentElement, locked = document.getElementById('locked');
+  var access = document.getElementById('access'), btn = document.getElementById('accessBtn');
+  function isGated() { return root.classList.contains('gated'); }
+  function sync() {
+    if (isGated()) { locked.setAttribute('aria-hidden', 'true'); locked.inert = true; }
+    else { locked.removeAttribute('aria-hidden'); locked.inert = false; }
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    root.classList.remove('gated');
+    try { localStorage.setItem('s24-brain-access', '1'); } catch (e) {}
+    sync();
+    var first = document.getElementById('benefits');
+    first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (isGated() && t && locked.contains(t)) { e.preventDefault(); access.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  });
+  if (isGated() && location.hash) {
+    var t = document.getElementById(location.hash.slice(1));
+    if (t && locked.contains(t)) setTimeout(function () { access.scrollIntoView({ block: 'center' }); }, 0);
+  }
+})();
+</script>
 <script>
 (function () {
   var btn = document.getElementById('copyBtn');
