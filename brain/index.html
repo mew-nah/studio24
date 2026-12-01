@@ -307,6 +307,7 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
 }
 .access-card input[type=email]:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
 .access-card .btn { margin-top: 0; }
+.access-card form[hidden] { display: none; }
 .access-card .btn[disabled] { opacity: 0.6; cursor: wait; }
 .form-msg { min-height: 1.6em; font-size: 15px; color: var(--ink-soft); }
 .form-msg.err { color: #8a2a12; }
@@ -448,7 +449,7 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
     <h2 id="requestTitle">Get the <span class="hand">full guide.</span></h2>
     <p>The three layers, the afternoon hour by hour, where the knowledge comes from, how it maintains itself, and the megaprompt to copy. Leave your email and the guide comes to your inbox.</p>
     <form id="reqForm" novalidate>
-      <input type="hidden" name="access_key" value="__WEB3FORMS_KEY__">
+      <input type="hidden" name="access_key" value="ba8959de-4a66-4f9d-935d-1673d2bb7b76">
       <input type="hidden" name="subject" value="Build Your Brain guide request">
       <input type="hidden" name="from_name" value="studio24.ai/brain">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
