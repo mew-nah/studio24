@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..900&family=Inter:wght@300..700&family=Mynerve&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261210h">
+<link rel="stylesheet" href="/assets/site.css?v=20261210i">
 <style>
 /* Brain page, in the main site design (2026-12-10): shared shell from /assets/site.css.
    Titles in Urbanist 450 sentence case, body in Inter. Code and folder trees use the system monospace font, so no extra font loads. */
@@ -448,6 +448,15 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
 
 /* the time-saved graph sits on the page, without a box (Gabi 2026-12-10) */
 .curve { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; margin-top: 56px !important; }
+
+/* phones: no folder tags, and a compact graph that fits the screen (Gabi 2026-12-10) */
+.curve .curve-m { display: none; }
+@media (max-width: 640px) {
+  .curve .curve-d { display: none; }
+  .curve .curve-m { display: block; min-width: 0; width: 100%; }
+  .curve { overflow: visible; }
+  .tree-mini .tag { display: none; }
+}
 </style>
 </head>
 <body>
@@ -461,7 +470,7 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
       <div class="card-links">
         <a href="/resources/" aria-current="page">Resources</a>
         <a href="/services/">Services</a>
-        <a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" class="btn" target="_blank" rel="noopener">Book intro call</a>
+        <a href="/contact/" class="btn">Contact me</a>
       </div>
     </nav>
     <div class="card-cols brain-cols">
@@ -683,7 +692,22 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
   </div>
 
   <figure class="curve">
-    <svg viewBox="-50 20 990 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cvT cvD">
+    <svg class="curve-m" viewBox="0 30 360 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Time saved each week over 12 weeks. Prompting from scratch saves no time. Claude or ChatGPT memory and projects save a little. A brain saves the most, and keeps improving.">
+      <path d="M16.0,246 C74.9,246 108.5,150 180.0,110 S301.9,74 344.0,68 L344.0,246 Z" fill="rgba(234,245,39,0.38)"/>
+      <path d="M16,246 H344.0" fill="none" stroke="var(--ink-mute)" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+      <path d="M16.0,246 C74.9,246 95.9,198 163.2,188 S293.5,182 344.0,181" fill="none" stroke="var(--stone)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16.0,246 C74.9,246 108.5,150 180.0,110 S301.9,74 344.0,68" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="16" cy="246" r="4.5" fill="var(--ink)"/>
+      <text x="16" y="88" font-family="Mynerve, cursive" font-size="21" fill="var(--ink)">Time you get back</text>
+      <g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M178,82 C198,86 210,108 212,140"/><path d="M205,130 L212,141 L218,130"/></g>
+      <g fill="var(--ink-mute)" font-size="13"><text x="16" y="270">day 1</text><text x="180.0" y="270" text-anchor="middle">week 6</text><text x="344.0" y="270" text-anchor="end">week 12</text></g>
+      <g font-size="14">
+        <path d="M16,304 h22" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><text x="48" y="309" fill="var(--ink)" font-weight="600">With a brain</text>
+        <path d="M16,332 h22" stroke="var(--stone)" stroke-width="2.5" stroke-linecap="round"/><text x="48" y="337" fill="var(--ink-soft)">Claude or ChatGPT memory and projects</text>
+        <path d="M16,360 h22" stroke="var(--ink-mute)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/><text x="48" y="365" fill="var(--ink-soft)">Prompting from scratch</text>
+      </g>
+    </svg>
+    <svg class="curve-d" viewBox="-50 20 990 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cvT cvD">
       <title id="cvT">Time saved each week, in three setups</title>
       <desc id="cvD">Prompting from scratch saves no time. Claude or ChatGPT memory and projects save a little, and level off early. A brain saves more time every week over the first weeks, and keeps improving slowly after that.</desc>
       <g stroke="var(--line)" stroke-width="1"><path d="M80,60 H860"/><path d="M80,153 H860"/></g>
@@ -762,7 +786,7 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
       <div>
         <h5>Contact</h5>
         <a href="#">LinkedIn</a>
-        <a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" target="_blank" rel="noopener">Book intro call</a>
+        <a href="/contact/">Contact me</a>
       </div>
     </div>
     <div class="foot-bottom">

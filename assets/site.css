@@ -1212,7 +1212,8 @@
   @media (max-width: 900px) {
     .card-wrap { padding: 12px; }
     .card-nav { padding: 16px 20px; }
-    .card-links a:not(.btn) { display: none; }
+    .card-links { gap: 14px; font-size: 13.5px; }
+    .card-links .btn { padding: 9px 13px; font-size: 13.5px; }
     .card-cols { grid-template-columns: minmax(0, 1fr); padding: 4px 20px 28px; gap: 20px; }
     .card-cols .hero-photo { height: auto; width: min(100%, 360px); }
     .card-copy { order: 1; } .hero-media { order: 2; }
