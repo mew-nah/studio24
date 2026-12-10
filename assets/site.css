@@ -11,7 +11,7 @@
     --serif: 'Urbanist', system-ui, sans-serif;
     --hand: 'Mynerve', cursive;
     --sans: 'Inter', system-ui, sans-serif;
-    --mono: 'Departure Mono', 'Courier New', monospace;
+    --mono: 'Inter', system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
