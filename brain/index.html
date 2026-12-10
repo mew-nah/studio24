@@ -431,6 +431,10 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
 /* the one-line verdict under each chat, much smaller (Gabi 2026-12-10) */
 .flow .verdict { font-size: 12.5px; line-height: 1.5; color: var(--ink-mute); }
 .flow .verdict.good { color: var(--ink-soft); }
+
+/* more room between the scenarios and the numbered benefits (Gabi 2026-12-10) */
+.scn + .ben-grid { margin-top: 112px; }
+@media (max-width: 760px) { .scn + .ben-grid { margin-top: 72px; } }
 </style>
 </head>
 <body>
