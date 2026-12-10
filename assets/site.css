@@ -1483,3 +1483,6 @@
     background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(234,245,39,0.55), rgba(234,245,39,0.18) 40%, rgba(234,245,39,0) 70%); }
   .find-box:hover::before { opacity: 1; }
   @media (hover: none) { .find-box::before { display: none; } }
+
+  /* find box glow: tighter, and it trails the cursor (Gabi 2026-12-10) */
+  .find-box::before { background: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), rgba(234,245,39,0.75), rgba(234,245,39,0.25) 45%, rgba(234,245,39,0) 72%); }
