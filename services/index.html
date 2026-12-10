@@ -47,14 +47,78 @@
 .svc-secure h2 { margin: 0; font-size: clamp(22px, 2vw, 28px); }
 .svc-secure p { margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; max-width: 62ch; }
 .svc-secure .btn { flex: none; }
-#opscenter .ops-mockup { margin-top: 0; }
-#opscenter .ops-mockup { box-shadow: 0 1px 2px rgba(28,29,34,0.06); border: 1px solid var(--line); }
 .svc-wf[hidden] { display: none; }
 .svc-head h2 .h2-soft { display: block; }
 .svc-head { max-width: 920px; }
 .page-head p { max-width: 60ch; }
 @media (max-width: 1000px) { .svc-offers { grid-template-columns: 1fr 1fr; } .svc-steps { grid-template-columns: 1fr 1fr; padding: 36px; } .svc-steps-head { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .svc { padding-top: 64px; } .svc-offers, .svc-steps, .svc-wf { grid-template-columns: 1fr; } .svc-steps { padding: 28px 22px; gap: 28px; } .svc-secure { flex-direction: column; align-items: flex-start; padding: 28px 22px; } }
+
+/* Services v2: tiers, previews, seven workflow tabs (Gabi 2026-12-10) */
+.svc-slim { display: flex; align-items: center; gap: 20px; background: #f8f9f9; border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; margin-bottom: 12px; }
+.svc-slim h3 { margin: 0; font-family: var(--serif); font-weight: 450; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+.svc-slim p { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+.svc-slim .find-icon { width: 40px; height: 40px; margin: 0; flex: none; }
+.svc-addon { margin: 12px 0 0; }
+.svc-opt { font-family: var(--sans); font-size: 11.5px; line-height: 1; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 100px; padding: 4px 9px; }
+.svc-inc { list-style: none; margin: 10px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 7px; }
+.svc-inc li { position: relative; padding-left: 20px; font-size: 14.5px; color: var(--ink); }
+.svc-inc li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 2px; background: var(--ink); }
+.svc-offer:last-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+.svc-offer:last-child h3, .svc-offer:last-child .bn, .svc-offer:last-child .svc-inc li { color: #fff; }
+.svc-offer:last-child p { color: rgba(255,255,255,0.72); }
+.svc-offer:last-child .bn i::before, .svc-offer:last-child .svc-inc li::before { background: var(--accent); }
+.svc-offer:last-child .svc-inc { border-color: rgba(255,255,255,0.16); }
+.mock { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(28,29,34,0.06); max-width: 1040px; margin: 0 auto; text-align: left; }
+.mock-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; background: var(--bg-warm); border-bottom: 1px solid var(--line); }
+.mock-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--stone); }
+.mock-bar b { font-weight: 400; font-size: 12.5px; color: var(--ink-mute); margin-left: 10px; }
+.cp, .ai { display: grid; grid-template-columns: 190px 1fr; min-height: 380px; }
+.cp-side, .ai-side { border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; background: #fbfbfc; }
+.cp-side a, .ai-side a { font-size: 14px; color: var(--ink-soft); padding: 8px 10px; border-radius: 8px; }
+.cp-side a.on, .ai-side a.on { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.cp-logo { font-family: var(--serif); font-weight: 600; font-size: 15px; padding: 2px 10px 14px; }
+.cp-main { padding: 22px 26px; }
+.cp-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.cp-top h4 { margin: 0; font-family: var(--serif); font-weight: 450; font-size: 22px; }
+.cp-search { flex: 0 1 300px; font-size: 13.5px; color: var(--ink-mute); border: 1px solid var(--line); border-radius: 100px; padding: 9px 16px; }
+.cp-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+.cp-card { background: var(--bg-warm); border-radius: 14px; padding: 16px 18px; }
+.cp-card h5 { margin: 0 0 10px; font-size: 12.5px; font-weight: 500; color: var(--ink-mute); }
+.cp-wide { grid-column: 1 / -1; }
+.cp-brief ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.cp-brief li { padding-left: 18px; position: relative; }
+.cp-brief li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 2px; background: var(--ink); }
+.cp-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cp-tools span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13px; text-align: center; }
+.cp-row { display: grid; grid-template-columns: 190px 1fr; gap: 12px; font-size: 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.cp-row:first-of-type { border-top: 0; }
+.cp-row b { font-weight: 500; }
+.ai-new { font-size: 14px; font-weight: 500; padding: 9px 12px; border-radius: 10px; background: var(--ink); color: #fff; margin-bottom: 12px; }
+.ai-main { display: flex; flex-direction: column; padding: 16px 24px 20px; }
+.ai-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ai-pick { position: relative; }
+.ai-btn { font: inherit; font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid transparent; border-radius: 10px; padding: 6px 10px; cursor: pointer; }
+.ai-btn:hover, .ai-btn[aria-expanded="true"] { border-color: var(--line); background: var(--bg-warm); }
+.ai-list { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; width: 260px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(28,29,34,0.10); }
+.ai-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.ai-list li span { font-size: 12px; color: var(--ink-mute); }
+.ai-list li:hover, .ai-list li:focus { background: var(--bg-warm); outline: none; }
+.ai-list li[aria-selected="true"] { background: var(--accent); }
+.ai-list li[aria-selected="true"] span { color: var(--ink-soft); }
+.ai-brain { font-size: 12.5px; color: var(--ink-soft); background: var(--bg-warm); border-radius: 100px; padding: 5px 12px; }
+.ai-chat { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 0; }
+.ai-msg { font-size: 15px; line-height: 1.6; max-width: 62ch; }
+.ai-you { align-self: flex-end; background: var(--bg-warm); border-radius: 14px; padding: 10px 14px; }
+.ai-by { display: block; font-size: 12.5px; color: var(--ink-mute); margin-bottom: 6px; }
+.ai-by b { font-weight: 500; color: var(--ink-soft); }
+.ai-input { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 12px 16px; font-size: 14px; color: var(--ink-mute); }
+.ai-input span { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.svc-secure3 .svc-steps-head h2 { max-width: 10em; }
+.svc-secure3 .svc-steps-head p { margin: 12px 0 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+@media (max-width: 1000px) { .svc-offers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .cp, .ai { grid-template-columns: 1fr; } .cp-side, .ai-side { display: none; } .cp-grid { grid-template-columns: 1fr; } .cp-row { grid-template-columns: 1fr; gap: 2px; } .cp-top { flex-direction: column; align-items: flex-start; } .cp-search { width: 100%; flex: none; } .ai-main { padding: 14px 16px 16px; } }
+@media (max-width: 640px) { .svc-offers { grid-template-columns: 1fr; } .svc-slim { align-items: flex-start; } }
 </style>
 </head>
 <body>
@@ -80,13 +144,21 @@
 
 <section class="svc" id="offers"><div class="wrap">
   <div class="svc-head">
-    <h2>Pick the smallest thing that proves it. <span class="h2-soft">Then grow from there.</span></h2>
+    <h2>From your first brain to a company AI workspace. <span class="h2-soft">Each tier includes everything before it.</span></h2>
+  </div>
+  <div class="svc-slim">
+    <span class="bn" style="--h:0"><i aria-hidden="true"></i>0</span>
+    <div><h3>Foundations <span class="svc-opt">Optional</span></h3><p>Learn about AI before you build: where to start, the key terms and what is worth automating in your business.</p></div>
   </div>
   <div class="svc-offers">
-    <div class="svc-offer"><span class="bn" style="--h:0"><i aria-hidden="true"></i>1</span><h3>Team Build Day</h3><p class="svc-meta">1 to 2 days, on-site or remote</p><p>Your team builds one or two working automations in a hands-on day and leaves with the skills to build more.</p></div>
-    <div class="svc-offer"><span class="bn" style="--h:1"><i aria-hidden="true"></i>2</span><h3>Pilot Sprint</h3><p class="svc-meta">2 to 3 weeks, fixed price</p><p>One workflow is scoped, built, tested and handed over, so you can see the value before you commit to more.</p></div>
-    <div class="svc-offer"><span class="bn" style="--h:2"><i aria-hidden="true"></i>3</span><h3>Function Stack</h3><p class="svc-meta">6 to 8 weeks, 30 days of support</p><p>Three to five connected workflows automate a whole function, such as marketing, sales or admin.</p></div>
-    <div class="svc-offer"><span class="bn" style="--h:3"><i aria-hidden="true"></i>4</span><h3>Operator Platform</h3><p class="svc-meta">10 to 14 weeks, 60 days of support</p><p>Marketing, sales and admin work as one system, with guardrails, training for every team and the option to run on your own servers.</p></div>
+    <div class="svc-offer"><span class="bn" style="--h:1"><i aria-hidden="true"></i>1</span><h3>Starter</h3><p>A beginner-friendly start, built together with your team in a hands-on session.</p><ul class="svc-inc"><li>Local brain</li><li>Workflows</li></ul></div>
+    <div class="svc-offer"><span class="bn" style="--h:2"><i aria-hidden="true"></i>2</span><h3>Automations</h3><p>Recurring work runs on a schedule, so nobody has to start it.</p><ul class="svc-inc"><li>Local brain</li><li>Workflows</li><li>Scheduled runs</li></ul></div>
+    <div class="svc-offer"><span class="bn" style="--h:3"><i aria-hidden="true"></i>3</span><h3>Team workspace</h3><p>Your whole team works from one brain and sees everything in the Cockpit Center.</p><ul class="svc-inc"><li>Shared and local brain</li><li>Workflows and scheduled runs</li><li>Agent workspace</li><li>Cockpit Center</li></ul></div>
+    <div class="svc-offer"><span class="bn" style="--h:4"><i aria-hidden="true"></i>4</span><h3>Company workspace</h3><p>An agentic workspace on a governed brain, with your own company AI that works with any model.</p><ul class="svc-inc"><li>Governed brain</li><li>Agentic workspace</li><li>Workflows and scheduled runs</li><li>Cockpit Center</li><li>Custom company AI, local or in the cloud</li></ul></div>
+  </div>
+  <div class="svc-slim svc-addon">
+    <span class="find-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+    <div><h3>Add-on: build your own custom AI tool</h3><p>A guided course in which your team learns to build and run its own AI tool, so you are never dependent on anyone for changes.</p></div>
   </div>
   <p class="svc-note">Pricing depends on your setup and comes in a short proposal after the intro call.</p>
 </div></section>
@@ -100,113 +172,98 @@
   </div>
 </div></section>
 
-<section class="svc" id="opscenter"><div class="wrap">
+<section class="svc" id="cockpit"><div class="wrap">
   <div class="svc-head">
-    <h2>Every project comes with an Agent Ops Center. <span class="h2-soft">One place for every agent.</span></h2>
-    <p>Your team can see every run, pause an agent or change its prompt without writing code.</p>
+    <h2>The Cockpit Center. <span class="h2-soft">Tools, brain and routines in one place.</span></h2>
+    <p>It comes with the Team and Company workspaces, on your own address.</p>
   </div>
-    <div class="ops-mockup">
-      <div class="ops-chrome">
-        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-        <span class="ops-url">ops.yourcompany.ch</span>
-      </div>
-      <div class="ops-body">
-        <div class="ops-sidebar">
-          <div class="ops-sidebar-label">Workspace</div>
-          <div class="ops-nav">
-            <div class="ops-nav-item active">◆ Agents</div>
-            <div class="ops-nav-item">↗ Runs</div>
-            <div class="ops-nav-item">⊟ Token usage</div>
-            <div class="ops-nav-item">⚙ Settings</div>
-            <div class="ops-nav-item">⊕ Add new</div>
+  <div class="mock" role="img" aria-label="Preview of the Cockpit Center: a company hub with a search bar for the brain, today's brief, quick links to tools and this week's scheduled routines.">
+    <div class="mock-bar"><span></span><span></span><span></span><b>ops.yourcompany.ch</b></div>
+    <div class="cp">
+      <aside class="cp-side">
+        <div class="cp-logo">Your company</div>
+        <a class="on">Home</a><a>Brain</a><a>Workflows</a><a>Company AI</a><a>Team</a>
+      </aside>
+      <div class="cp-main">
+        <div class="cp-top"><h4>Good morning, Lena</h4><div class="cp-search">Ask the brain anything</div></div>
+        <div class="cp-grid">
+          <div class="cp-card cp-brief"><h5>Today</h5>
+            <ul><li>Acme pilot review at 10:00. The prep notes are ready.</li><li>Two proposals are waiting for your approval.</li><li>The weekly report went out to the team at 8:00.</li></ul>
           </div>
-        </div>
-        <div class="ops-main">
-          <div class="ops-header">
-            <div>
-              <div class="ops-title">Your agents <span class="ops-count">12 active</span></div>
-              <div class="ops-sub">Last 30 days: 4,218 runs, 99.2% success</div>
-            </div>
-            <button class="ops-btn">+ Deploy agent</button>
+          <div class="cp-card"><h5>Your tools</h5>
+            <div class="cp-tools"><span>CRM</span><span>Inbox</span><span>Drive</span><span>Calendar</span><span>Brain</span><span>Company AI</span></div>
           </div>
-          <div class="ops-table">
-            <div class="ops-row ops-row-head">
-              <span>Agent</span>
-              <span>Function</span>
-              <span>Status</span>
-              <span>Runs (30d)</span>
-              <span>Last run</span>
-            </div>
-            <div class="ops-row">
-              <span class="ops-agent">⬢ Lead Triage</span>
-              <span class="ops-fn">Sales</span>
-              <span class="ops-status ok">● Healthy</span>
-              <span>847</span>
-              <span class="ops-time">2 min ago</span>
-            </div>
-            <div class="ops-row">
-              <span class="ops-agent">⬢ Inbox Drafter</span>
-              <span class="ops-fn">Admin</span>
-              <span class="ops-status ok">● Healthy</span>
-              <span>1,204</span>
-              <span class="ops-time">just now</span>
-            </div>
-            <div class="ops-row">
-              <span class="ops-agent">⬢ Proposal Builder</span>
-              <span class="ops-fn">Sales</span>
-              <span class="ops-status ok">● Healthy</span>
-              <span>89</span>
-              <span class="ops-time">14 min ago</span>
-            </div>
-            <div class="ops-row">
-              <span class="ops-agent">⬢ Content Engine</span>
-              <span class="ops-fn">Marketing</span>
-              <span class="ops-status warn">● Review</span>
-              <span>312</span>
-              <span class="ops-time">1 h ago</span>
-            </div>
-            <div class="ops-row">
-              <span class="ops-agent">⬢ Invoice Intake</span>
-              <span class="ops-fn">Admin</span>
-              <span class="ops-status ok">● Healthy</span>
-              <span>638</span>
-              <span class="ops-time">5 min ago</span>
-            </div>
-            <div class="ops-row">
-              <span class="ops-agent">⬢ Daily News Brief</span>
-              <span class="ops-fn">Marketing</span>
-              <span class="ops-status ok">● Healthy</span>
-              <span>30</span>
-              <span class="ops-time">Today, 8:00</span>
-            </div>
+          <div class="cp-card cp-wide"><h5>This week</h5>
+            <div class="cp-row"><b>Monday, 8:00</b><span>Weekly report to the team</span></div>
+            <div class="cp-row"><b>Every day, 7:30</b><span>Industry news brief</span></div>
+            <div class="cp-row"><b>After every sales call</b><span>Follow-up draft for approval</span></div>
+            <div class="cp-row"><b>Friday, 16:00</b><span>Brain review: new decisions and playbook edits</span></div>
           </div>
         </div>
       </div>
     </div>
+  </div>
+</div></section>
 
+<section class="svc" id="company-ai"><div class="wrap">
+  <div class="svc-head">
+    <h2>Your own company AI. <span class="h2-soft">Any model, connected to your brain.</span></h2>
+    <p>Part of the Company workspace. Pick a model for each task, including models that run on your own machines.</p>
+  </div>
+  <div class="mock">
+    <div class="mock-bar"><span></span><span></span><span></span><b>ai.yourcompany.ch</b></div>
+    <div class="ai">
+      <aside class="ai-side">
+        <div class="ai-new">New chat</div>
+        <a class="on">Acme pilot terms</a><a>Q3 board summary</a><a>Onboarding checklist</a><a>Tender answers</a>
+      </aside>
+      <div class="ai-main">
+        <div class="ai-top">
+          <div class="ai-pick">
+            <button type="button" class="ai-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ai-cur">Claude</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="ai-list" role="listbox" aria-label="Choose a model" hidden><li role="option" aria-selected="true" data-m="Claude"><b>Claude</b><span>Cloud</span></li><li role="option" aria-selected="false" data-m="GPT"><b>GPT</b><span>Cloud</span></li><li role="option" aria-selected="false" data-m="Gemini"><b>Gemini</b><span>Cloud</span></li><li role="option" aria-selected="false" data-m="Mistral"><b>Mistral</b><span>Hosted in the EU</span></li><li role="option" aria-selected="false" data-m="Llama"><b>Llama</b><span>Runs locally</span></li><li role="option" aria-selected="false" data-m="Qwen"><b>Qwen</b><span>Runs locally</span></li></ul>
+          </div>
+          <span class="ai-brain">Connected to your brain</span>
+        </div>
+        <div class="ai-chat">
+          <div class="ai-msg ai-you">What did we agree with Acme on the pilot?</div>
+          <div class="ai-msg ai-bot"><span class="ai-by">Answered by <b class="ai-cur">Claude</b>, from decisions/pilot-pricing and the 19 Nov meeting notes</span>The pilot covers Acme's three Zurich sites, runs for two weeks and has no setup fee. The DPA is due on Thursday so their legal team can start in parallel.</div>
+        </div>
+        <div class="ai-input">Ask anything about your company<span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="svc-note">Click the model name to switch models.</p>
 </div></section>
 
 <section class="svc" id="workflows"><div class="wrap">
   <div class="svc-head">
-    <h2>30 workflows to start from. <span class="h2-soft">Most projects combine three to five.</span></h2>
+    <h2>70 workflows to start from. <span class="h2-soft">Most projects combine three to five.</span></h2>
   </div>
   <div class="svc-tabs"><div class="scn-tablist" role="tablist" aria-label="Workflows by function">
     <button role="tab" id="wft-0" aria-controls="wfp-0" aria-selected="true" tabindex="0">Marketing</button>
     <button role="tab" id="wft-1" aria-controls="wfp-1" aria-selected="false" tabindex="-1">Sales</button>
-    <button role="tab" id="wft-2" aria-controls="wfp-2" aria-selected="false" tabindex="-1">Admin and ops</button>
+    <button role="tab" id="wft-2" aria-controls="wfp-2" aria-selected="false" tabindex="-1">Admin</button>
+    <button role="tab" id="wft-3" aria-controls="wfp-3" aria-selected="false" tabindex="-1">Ops</button>
+    <button role="tab" id="wft-4" aria-controls="wfp-4" aria-selected="false" tabindex="-1">Product and UX</button>
+    <button role="tab" id="wft-5" aria-controls="wfp-5" aria-selected="false" tabindex="-1">Research</button>
+    <button role="tab" id="wft-6" aria-controls="wfp-6" aria-selected="false" tabindex="-1">Analytics</button>
   </div></div>
   <ul class="svc-wf" role="tabpanel" id="wfp-0" aria-labelledby="wft-0"><li>Content engine</li><li>SEO agent</li><li>Newsletter pipeline</li><li>Competitive intel</li><li>Ad creative generator</li><li>Webinar and event ops</li><li>Brand voice checker</li><li>Repurposing agent</li><li>Customer review miner</li><li>Inbound lead scorer</li></ul>
-  <ul class="svc-wf" role="tabpanel" id="wfp-1" aria-labelledby="wft-1" hidden><li>Prospect research</li><li>Cold outreach sequences</li><li>Meeting prep brief</li><li>Meeting debrief</li><li>Proposal builder</li><li>Pipeline hygiene</li><li>Deal coach</li><li>Inbox triage</li><li>RFP and security questionnaires</li><li>Win and loss analysis</li></ul>
-  <ul class="svc-wf" role="tabpanel" id="wfp-2" aria-labelledby="wft-2" hidden><li>Inbox drafter</li><li>Invoice and receipt intake</li><li>Document Q&amp;A</li><li>Onboarding orchestrator</li><li>Scheduling agent</li><li>Daily news brief</li><li>Internal helpdesk</li><li>Compliance and policy checks</li><li>Vendor and supplier emails</li><li>Meeting notes router</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-1" aria-labelledby="wft-1" hidden><li>Prospect research</li><li>Cold outreach sequences</li><li>Meeting prep brief</li><li>Meeting debrief</li><li>Proposal builder</li><li>Pipeline hygiene</li><li>Deal coach</li><li>Sales inbox triage</li><li>RFP and security questionnaires</li><li>Win and loss analysis</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-2" aria-labelledby="wft-2" hidden><li>Inbox drafter</li><li>Invoice and receipt intake</li><li>Expense reports</li><li>Scheduling agent</li><li>Contract Q&amp;A</li><li>Travel booking</li><li>Meeting notes router</li><li>Internal helpdesk</li><li>New-hire paperwork</li><li>Vendor and supplier emails</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-3" aria-labelledby="wft-3" hidden><li>Onboarding orchestrator</li><li>Order intake</li><li>Supplier quote comparison</li><li>Inventory alerts</li><li>Ticket triage</li><li>SOP writer</li><li>Compliance and policy checks</li><li>Status reports</li><li>Handover checklists</li><li>Quality checks</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-4" aria-labelledby="wft-4" hidden><li>User interview synthesis</li><li>Feedback tagging</li><li>Feature request triage</li><li>Product requirement drafts</li><li>User story writer</li><li>Release notes</li><li>UX copy review</li><li>Usability test summaries</li><li>Design checks against guidelines</li><li>Competitor feature tracking</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-5" aria-labelledby="wft-5" hidden><li>Market mapping</li><li>Daily news brief</li><li>Desk research reports</li><li>Company profiles</li><li>Trend monitoring</li><li>Survey analysis</li><li>Paper and patent scans</li><li>Regulation watch</li><li>Expert and source finder</li><li>Literature summaries</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-6" aria-labelledby="wft-6" hidden><li>Weekly KPI report</li><li>Dashboard builder</li><li>Anomaly alerts</li><li>Pipeline forecast</li><li>Campaign performance summary</li><li>Churn and cohort analysis</li><li>Data cleaning</li><li>Spreadsheet Q&amp;A</li><li>Board report drafts</li><li>Ad spend tracking</li></ul>
 </div></section>
 
 <section class="svc" id="secure"><div class="wrap">
-  <div class="svc-secure">
-    <div>
-      <h2>Working with sensitive data?</h2>
-      <p>Automations can run on your own servers or in your private cloud, with access rules, audit logs and human approval steps, in line with GDPR and the Swiss FADP.</p>
-    </div>
-    <a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" class="btn btn-ghost" target="_blank" rel="noopener">Discuss your setup</a>
+  <div class="svc-steps svc-secure3">
+    <div class="svc-steps-head"><h2>Working with sensitive data?</h2><p>Every setup follows GDPR and the Swiss FADP. Choose where your models run.</p><a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" class="btn btn-ghost" target="_blank" rel="noopener">Discuss your setup</a></div>
+    <div class="find-item"><span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5M12 3.5C9.7 5.9 8.6 8.7 8.6 12s1.1 6.1 3.4 8.5"/></svg></span><h3>Regional inference</h3><p>Models run in data centres in Switzerland or the EU, so your data stays in the region.</p></div>
+    <div class="find-item"><span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Local AI</h3><p>Open models run on your own machines or servers, so nothing leaves your building.</p></div>
+    <div class="find-item"><span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/><path d="M10 13.5l1.5 1.5 3-3"/></svg></span><h3>Private cloud</h3><p>Models run inside your own cloud account, for example on AWS Bedrock, under your existing contracts.</p></div>
   </div>
 </div></section>
 
@@ -237,6 +294,24 @@
     });
   });
 })();
+
+(function () {
+  var btn = document.querySelector('.ai-btn'), list = document.querySelector('.ai-list');
+  if (!btn) return;
+  function close() { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); var open = list.hidden; list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  [].forEach.call(list.querySelectorAll('li'), function (li) {
+    li.tabIndex = 0;
+    function choose() {
+      [].forEach.call(list.querySelectorAll('li'), function (o) { o.setAttribute('aria-selected', o === li ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('.ai-cur'), function (c) { c.textContent = li.getAttribute('data-m'); });
+      close(); btn.focus();
+    }
+    li.addEventListener('click', choose);
+    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } if (e.key === 'Escape') { close(); btn.focus(); } });
+  });
+  document.addEventListener('click', close);
+})();
 </script>
 
 <footer>
@@ -250,10 +325,10 @@
       </div>
       <div>
         <h5>Services</h5>
-        <a href="/services/#offers">Team Build Day</a>
-        <a href="/services/#offers">Pilot Sprint</a>
-        <a href="/services/#offers">Function Stack</a>
-        <a href="/services/#offers">Operator Platform</a>
+        <a href="/services/#offers">Starter</a>
+        <a href="/services/#offers">Automations</a>
+        <a href="/services/#offers">Team workspace</a>
+        <a href="/services/#offers">Company workspace</a>
         <a href="/services/#how">Retainer add-on</a>
       </div>
       <div>
