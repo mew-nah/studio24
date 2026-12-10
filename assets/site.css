@@ -1354,3 +1354,5 @@
   }
   /* narrower hero subtext with even line breaks (Gabi 2026-12-10) */
   .card-copy p { max-width: 38ch; text-wrap: pretty; }
+  /* the short headline sits on two balanced lines next to the photo (Gabi 2026-12-10) */
+  .card-copy h1 { max-width: 12em; text-wrap: balance; }
