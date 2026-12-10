@@ -1326,3 +1326,6 @@
   }
   .why-paper:focus, .why-paper:focus-visible, dialog.why:focus { outline: none; }
   .why-paper .sig { display: block; width: max-content; }
+
+  /* 'Read my why' on a neon highlighter mark; the handwriting stays ink so it can be read (Gabi 2026-12-10) */
+  .note-mark { padding: 0 6px 2px; background: linear-gradient(transparent 18%, var(--accent) 18%, var(--accent) 88%, transparent 88%); border-radius: 3px; }
