@@ -1230,3 +1230,8 @@
   .link-card .go { margin-top: 8px; font-weight: 500; font-size: 14.5px; }
   .link-card .kind { font-size: 13px; color: var(--ink-mute); }
   @media (max-width: 760px) { .link-cards { grid-template-columns: 1fr; } .page-head { padding: 20px 20px 40px; } }
+
+  /* the key words of the hero headline at double weight (450 to 900), Gabi 2026-12-10 */
+  .card-copy h1 .h1-strong { font-weight: 900; }
+  /* no divider line straight after the hero card, Gabi 2026-12-10 */
+  .card-wrap + .section, .card-wrap + section { border-top: none; }
