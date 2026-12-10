@@ -1305,3 +1305,9 @@
 
   /* the letter's title stays small, like a typed heading (Gabi 2026-12-10) */
   .why-paper h2 { font-size: 17px; line-height: 1.3; margin: 0 0 20px; text-transform: none; }
+
+  /* hover: the flap lifts and the letter peeks out a little; no neon seal (Gabi 2026-12-10) */
+  .env-seal { display: none; }
+  .note:hover .env-flap, .note:focus-visible .env-flap { transform: rotateX(155deg); z-index: 0; }
+  .note:hover .env-letter, .note:focus-visible .env-letter { transform: translateY(-30%); z-index: 1; }
+  .note.opening .env-letter { transform: translateY(-62%); }
