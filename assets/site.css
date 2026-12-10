@@ -1424,3 +1424,12 @@
   .profile-row .profile-label { font-weight: 600; color: var(--ink); font-size: 14px; padding-top: 0.75em; }
   .profile-row .profile-lead { text-indent: 0; }
   @media (max-width: 860px) { .profile-row { grid-template-columns: 1fr; gap: 10px; } .profile-row .profile-label { padding-top: 0; } .profile-row .profile-lead { padding-top: 0; } }
+
+  /* Education and Work under the profile: two columns, each a bold label with a list (Gabi 2026-12-10) */
+  .profile-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
+  .profile-col { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: start; }
+  .profile-col .profile-label { font-weight: 600; color: var(--ink); font-size: 14px; }
+  .profile-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .profile-col ul li { padding: 0; border: 0; }
+  .profile-col ul li::before { content: none; }
+  @media (max-width: 860px) { .profile-cols { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; } .profile-col { grid-template-columns: 1fr; gap: 8px; } }
