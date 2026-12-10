@@ -1346,3 +1346,9 @@
     .note { top: calc(80% - 120px); }
     .note:hover .note-tag, .note:focus-visible .note-tag { transform: translateX(-118px) rotate(-5deg); }
   }
+  /* only a corner of the envelope shows until you hover (Gabi 2026-12-10) */
+  @media (min-width: 901px) {
+    .env { right: -214px; }
+    .note:hover .env, .note:focus-visible .env { transform: translateX(-160px) rotate(-3deg); }
+    .note:hover .note-tag, .note:focus-visible .note-tag { transform: translateX(-160px) rotate(-5deg); }
+  }
