@@ -1400,3 +1400,8 @@
     20% { background: rgba(255,255,255,0.55); height: 3px; }
     100% { background: rgba(255,255,255,0.55); height: 3px; }
   }
+
+  /* still ticks, the same size as the small marks on the hero clock: 10px long, 2px thick (Gabi 2026-12-10) */
+  .me-list li::before, .tier ul li::before { animation: none; width: 10px; height: 2px; border-radius: 1px; background: var(--ink); top: 0.68em; left: 4px; }
+  .tier ul li::before { top: 0.72em; }
+  .tier.featured ul li::before { background: rgba(255,255,255,0.75); }
