@@ -7,10 +7,10 @@
 <meta name="description" content="Markdown for how you think, live integrations for what is true, and skills that keep both up to date. Set up in one afternoon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600&family=Mynerve&family=Inter+Tight:wght@400;500;600&family=Departure+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..600&family=Inter:wght@300..700&family=Departure+Mono&display=swap" rel="stylesheet">
 <style>
 /* Studio24 Daylight: warm daylight background, frosted glass panels, ink text, neon yellow as the one highlight.
-   Titles in Urbanist 500 caps, the key phrase in Mynerve, body in Inter Tight, anything on disk in Departure Mono. */
+   Titles in Urbanist 450 sentence case, body in Inter, anything on disk in Departure Mono. */
 :root {
   --daylight: #ffffff; --card: #eff1f2; --stone: #c9ccd0;
   --ink: #1c1d22; --ink-soft: #44464d; --ink-mute: #84868c; --line: #e1e3e6;
@@ -28,7 +28,7 @@
 
   --display: "Urbanist", system-ui, sans-serif;
   --hand: "Mynerve", cursive;
-  --body: "Inter Tight", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
   --mono: "Departure Mono", "Courier New", monospace;
 
   --glass-fill: #f2f3f4;
@@ -310,6 +310,13 @@ html.gated .access { display: block; position: relative; z-index: 5; margin-top:
 .bar { background: rgba(255,255,255,0.92); }
 .access-card { background: #f2f3f4; }
 .access-card input[type=email] { background: #ffffff; }
+/* Type (2026-12-10): titles in Urbanist 450, sentence case; body in Inter 350; Mynerve never in titles, only small stickers. */
+body { font-weight: 350; }
+h1, h2, h3, .layer .name, .cad .when, .rule strong, .dg-disp { font-weight: 450; text-transform: none; letter-spacing: 0.005em; }
+.hero h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.04; }
+h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.06; }
+h3 { font-size: 18px; letter-spacing: 0.005em; }
+.hand, .hero h1 .hand { font-family: inherit; font-weight: inherit; font-size: inherit; text-transform: none; transform: none; display: inline; padding: 0; background: none; }
 </style>
 </head>
 <body>

@@ -6,7 +6,7 @@
 <title>Studio24 - AI automation for B2B teams</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600&family=Mynerve&family=Departure+Mono&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..600&family=Inter:wght@300..700&family=Departure+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
@@ -19,7 +19,7 @@
     --accent-soft: #f3f8a8;
     --serif: 'Urbanist', system-ui, sans-serif;
     --hand: 'Mynerve', cursive;
-    --sans: 'Inter Tight', system-ui, sans-serif;
+    --sans: 'Inter', system-ui, sans-serif;
     --mono: 'Departure Mono', 'Courier New', monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1124,9 +1124,8 @@
     .section { padding: 64px 0; }
     h2.h2-oneline { white-space: normal; }
   }
-  /* ---------- Studio24 Daylight (December 2026) ----------
-     Titles in Urbanist 500 caps, the key phrase in Mynerve on a neon marker,
-     frosted glass cards over soft colour, neon yellow as the one highlight. */
+  /* ---------- Studio24 White studio (December 2026) ----------
+     White background, mist cards, blue-black ink, neon yellow as the one highlight. */
   :root { --glass-fill: #f2f3f4; --glass-border: #e1e3e6; }
   body::before { display: none; }
   nav {
@@ -1136,20 +1135,20 @@
   }
   .logo-text { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 17px; }
 
-  h1, h2, .pillar h3, .tier h3, .beyond-head h3, .beyond-card h4, .step h4, .ops-feat h4, .wf-label {
-    font-weight: 500; text-transform: uppercase; letter-spacing: 0.005em;
+  /* Type (2026-12-10): titles in Urbanist 450, sentence case; body in Inter 350; Mynerve never in titles, only small stickers. */
+  body { font-weight: 350; }
+  h1, h2, h3, h4, .pillar h3, .tier h3, .beyond-head h3, .beyond-card h4, .step h4, .ops-feat h4, .wf-label, .hero-tagline {
+    font-family: var(--serif); font-weight: 450; text-transform: none; letter-spacing: 0.005em; font-style: normal;
   }
-  h1 { line-height: 1.04; }
-  h2 { line-height: 1.06; }
+  h1 { line-height: 1.04; font-size: clamp(38px, 5vw, 64px); }
+  h2 { line-height: 1.06; font-size: clamp(28px, 3.2vw, 40px); }
+  h2.h2-oneline { font-size: clamp(28px, 3.2vw, 40px); }
+  .pillar h3, .tier h3 { font-size: 26px; }
   h1 em, h2 em, .h1-mark {
-    font-family: var(--hand); font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0;
-    color: var(--ink); border-radius: 0; padding: 0 0.12em;
-    background: linear-gradient(transparent 52%, var(--accent) 52%, var(--accent) 90%, transparent 90%);
-    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    font-family: inherit; font-style: normal; font-weight: inherit; text-transform: none; letter-spacing: inherit;
+    color: inherit; background: none; padding: 0; border-radius: 0;
   }
   .hero-tagline em, .beyond-lead { font-style: normal; }
-  h2 em { font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: 0.005em; background: none; padding: 0; color: inherit; }
-  h1 { font-size: clamp(44px, 6.2vw, 88px); }
 
   /* numbers as neon pills */
   .pillar-num, .step-num, .ops-feat-num {
