@@ -1438,3 +1438,21 @@
   .profile-cols { grid-template-columns: 1fr; gap: 28px; }
   .profile-col ul a { color: inherit; text-decoration: underline; text-decoration-color: var(--stone); text-underline-offset: 3px; }
   .profile-col ul a:hover { text-decoration-color: var(--ink); }
+
+  /* no lines between sections (Gabi 2026-12-10) */
+  .section, .cta-section { border-top: none; }
+
+  /* What you can find on Studio24: one light box, heading on the left, Resources and Services beside it (Gabi 2026-12-10) */
+  .find-box { display: grid; grid-template-columns: 1.15fr 1fr 1fr; background: #f8f9f9; border: 1px solid var(--line); border-radius: 18px; padding: 52px 56px; }
+  .find-head h2 { margin: 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; max-width: 11em; }
+  .find-item { display: flex; flex-direction: column; padding: 0 0 0 36px; margin-left: 36px; border-left: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .find-icon { width: 52px; height: 52px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(28,29,34,0.06); display: grid; place-items: center; color: var(--ink-soft); margin-bottom: 44px; }
+  .find-item h3 { margin: 0 0 10px; font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+  .find-item p { margin: 0 0 24px; font-size: 14.5px; line-height: 1.55; color: var(--ink-mute); }
+  .find-go { margin-top: auto; font-size: 14px; color: var(--ink); }
+  .find-item:hover .find-go { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) {
+    .find-box { grid-template-columns: 1fr; padding: 32px 24px; }
+    .find-item { margin: 28px 0 0; padding: 28px 0 0; border-left: none; border-top: 1px solid var(--line); }
+    .find-icon { margin-bottom: 20px; }
+  }
