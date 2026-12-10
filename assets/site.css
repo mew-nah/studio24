@@ -1418,3 +1418,9 @@
     .profile-lead .profile-label { top: 0; }
     .profile-lists { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
   }
+
+  /* Profile: a bold label in its own column on the left, the paragraph beside it (Gabi 2026-12-10) */
+  .profile-row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: start; }
+  .profile-row .profile-label { font-weight: 600; color: var(--ink); font-size: 14px; padding-top: 0.75em; }
+  .profile-row .profile-lead { text-indent: 0; }
+  @media (max-width: 860px) { .profile-row { grid-template-columns: 1fr; gap: 10px; } .profile-row .profile-label { padding-top: 0; } .profile-row .profile-lead { padding-top: 0; } }
