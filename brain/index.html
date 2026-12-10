@@ -445,6 +445,9 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
 .ben .bn { background: none; min-width: 0; height: auto; padding: 0; border-radius: 0; justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 500; font-size: 15px; color: var(--ink); }
 .ben .bn i { position: relative; width: 26px; height: 26px; flex: none; }
 .ben .bn i::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 9px; margin-left: -1px; border-radius: 1px; background: var(--ink); transform-origin: 1px 13px; transform: rotate(calc(var(--h) * 30deg)); }
+
+/* the time-saved graph sits on the page, without a box (Gabi 2026-12-10) */
+.curve { background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; margin-top: 56px !important; }
 </style>
 </head>
 <body>
