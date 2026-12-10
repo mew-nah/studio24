@@ -440,6 +440,11 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
 .ben-grid { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .ben-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .ben-grid { grid-template-columns: 1fr; } }
+
+/* benefit numbers as clock hour marks: 1 is the vertical mark at the top, each next one moves on by an hour (Gabi 2026-12-10) */
+.ben .bn { background: none; min-width: 0; height: auto; padding: 0; border-radius: 0; justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 500; font-size: 15px; color: var(--ink); }
+.ben .bn i { position: relative; width: 26px; height: 26px; flex: none; }
+.ben .bn i::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 9px; margin-left: -1px; border-radius: 1px; background: var(--ink); transform-origin: 1px 13px; transform: rotate(calc(var(--h) * 30deg)); }
 </style>
 </head>
 <body>
@@ -663,15 +668,15 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
   </div>
 
   <div class="ben-grid">
-    <div class="ben"><span class="bn">1</span><h3>High-quality output from a sloppy prompt</h3><p>Context comes from the brain, not from you retyping it.</p><div class="ba"><span>before</span>10-line prompt with pasted context<span>after</span>one sentence</div></div>
-    <div class="ben"><span class="bn">2</span><h3>Never re-explain your business</h3><p>Every chat, agent and teammate starts from the same truth.</p><div class="ba"><span>before</span>context lost every new session<span>after</span>loaded on demand</div></div>
-    <div class="ben"><span class="bn">3</span><h3>Follows your brand and guidelines</h3><p>Emails, posts and decks follow your brand, tone and company guidelines, whoever or whatever writes them.</p><div class="ba"><span>before</span>generic AI tone<span>after</span>your brand, your rules</div></div>
-    <div class="ben"><span class="bn">4</span><h3>Decisions stay decided</h3><p>The why behind each choice is written down, so nobody reopens it by accident.</p><div class="ba"><span>before</span>same debate every month<span>after</span>link to the decision note</div></div>
-    <div class="ben"><span class="bn">5</span><h3>It gets better every week</h3><p>The feedback loop turns outcomes into playbook edits you approve.</p><div class="ba"><span>before</span>static docs that rot<span>after</span>weekly improvements</div></div>
-    <div class="ben"><span class="bn">6</span><h3>Onboarding in hours</h3><p>New hires and new agents read the index and are useful on day one.</p><div class="ba"><span>before</span>weeks of shadowing<span>after</span>one afternoon of reading</div></div>
-    <div class="ben"><span class="bn">7</span><h3>People forget. Your brain doesn't.</h3><p>What you know stays, even through holidays, departures and tool changes.</p><div class="ba"><span>before</span>lives in one person<span>after</span>lives in the brain</div></div>
-    <div class="ben"><span class="bn">8</span><h3>Share it with your team</h3><p>Everyone works from the same brain, so teammates and their agents get the same context you do.</p><div class="ba"><span>before</span>stuck in one person's chats<span>after</span>one brain for the whole team</div></div>
-    <div class="ben"><span class="bn">9</span><h3>No lock-in</h3><p>Plain files in git plus standard connectors. Switch models or tools anytime.</p><div class="ba"><span>before</span>context trapped in one app<span>after</span>portable folder</div></div>
+    <div class="ben"><span class="bn" style="--h:0"><i aria-hidden="true"></i>1</span><h3>High-quality output from a sloppy prompt</h3><p>Context comes from the brain, not from you retyping it.</p><div class="ba"><span>before</span>10-line prompt with pasted context<span>after</span>one sentence</div></div>
+    <div class="ben"><span class="bn" style="--h:1"><i aria-hidden="true"></i>2</span><h3>Never re-explain your business</h3><p>Every chat, agent and teammate starts from the same truth.</p><div class="ba"><span>before</span>context lost every new session<span>after</span>loaded on demand</div></div>
+    <div class="ben"><span class="bn" style="--h:2"><i aria-hidden="true"></i>3</span><h3>Follows your brand and guidelines</h3><p>Emails, posts and decks follow your brand, tone and company guidelines, whoever or whatever writes them.</p><div class="ba"><span>before</span>generic AI tone<span>after</span>your brand, your rules</div></div>
+    <div class="ben"><span class="bn" style="--h:3"><i aria-hidden="true"></i>4</span><h3>Decisions stay decided</h3><p>The why behind each choice is written down, so nobody reopens it by accident.</p><div class="ba"><span>before</span>same debate every month<span>after</span>link to the decision note</div></div>
+    <div class="ben"><span class="bn" style="--h:4"><i aria-hidden="true"></i>5</span><h3>It gets better every week</h3><p>The feedback loop turns outcomes into playbook edits you approve.</p><div class="ba"><span>before</span>static docs that rot<span>after</span>weekly improvements</div></div>
+    <div class="ben"><span class="bn" style="--h:5"><i aria-hidden="true"></i>6</span><h3>Onboarding in hours</h3><p>New hires and new agents read the index and are useful on day one.</p><div class="ba"><span>before</span>weeks of shadowing<span>after</span>one afternoon of reading</div></div>
+    <div class="ben"><span class="bn" style="--h:6"><i aria-hidden="true"></i>7</span><h3>People forget. Your brain doesn't.</h3><p>What you know stays, even through holidays, departures and tool changes.</p><div class="ba"><span>before</span>lives in one person<span>after</span>lives in the brain</div></div>
+    <div class="ben"><span class="bn" style="--h:7"><i aria-hidden="true"></i>8</span><h3>Share it with your team</h3><p>Everyone works from the same brain, so teammates and their agents get the same context you do.</p><div class="ba"><span>before</span>stuck in one person's chats<span>after</span>one brain for the whole team</div></div>
+    <div class="ben"><span class="bn" style="--h:8"><i aria-hidden="true"></i>9</span><h3>No lock-in</h3><p>Plain files in git plus standard connectors. Switch models or tools anytime.</p><div class="ba"><span>before</span>context trapped in one app<span>after</span>portable folder</div></div>
   </div>
 
   <figure class="curve">
