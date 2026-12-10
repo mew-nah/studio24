@@ -1385,3 +1385,18 @@
     100% { background: rgba(255,255,255,0.55); width: 3px; }
   }
   @media (prefers-reduced-motion: reduce) { .me-list li::before, .tier ul li::before { animation: none; } }
+
+  /* all hour ticks lie flat (Gabi 2026-12-10) */
+  .me-list li::before, .tier ul li::before { transform: none; width: 14px; height: 3px; top: 0.62em; left: 2px; animation-name: hourTickFlat; }
+  .tier ul li::before { width: 11px; top: 0.7em; }
+  .tier.featured ul li::before { animation-name: hourTickFlatLight; }
+  @keyframes hourTickFlat {
+    0% { background: var(--ink); height: 4px; }
+    20% { background: var(--ink-mute); height: 3px; }
+    100% { background: var(--ink-mute); height: 3px; }
+  }
+  @keyframes hourTickFlatLight {
+    0% { background: var(--accent); height: 4px; }
+    20% { background: rgba(255,255,255,0.55); height: 3px; }
+    100% { background: rgba(255,255,255,0.55); height: 3px; }
+  }
