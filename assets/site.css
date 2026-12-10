@@ -1456,3 +1456,6 @@
     .find-item { margin: 28px 0 0; padding: 28px 0 0; border-left: none; border-top: 1px solid var(--line); }
     .find-icon { margin-bottom: 20px; }
   }
+  /* no vertical dividers inside the find box (Gabi 2026-12-10) */
+  .find-item { border-left: none; padding-left: 0; margin-left: 48px; }
+  @media (max-width: 860px) { .find-item { margin-left: 0; border-top: none; padding-top: 0; } }
