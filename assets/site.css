@@ -1341,3 +1341,8 @@
   @media (min-width: 901px) { .note { top: calc(70% - 120px); } }
   /* tucked further behind the edge until you hover (Gabi 2026-12-10) */
   @media (min-width: 901px) { .env { right: -168px; } .note:hover .env, .note:focus-visible .env { transform: translateX(-118px) rotate(-3deg); } }
+  /* lower still, and the label slides out together with the envelope (Gabi 2026-12-10) */
+  @media (min-width: 901px) {
+    .note { top: calc(80% - 120px); }
+    .note:hover .note-tag, .note:focus-visible .note-tag { transform: translateX(-118px) rotate(-5deg); }
+  }
