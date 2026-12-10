@@ -1238,22 +1238,11 @@
 
   /* ---------- the crumpled note on the hero (2026-12-10) ---------- */
   .note { position: absolute; z-index: 6; right: 0; top: 46%; width: 300px; height: 260px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--ink); }
-  .note-paper { position: absolute; right: -150px; top: 0; width: 230px; height: 290px; padding: 26px 22px; display: block; text-align: left;
-    background-color: #ffffff; background-image: linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.018' numOctaves='4' seed='7'/><feDiffuseLighting lighting-color='white' surfaceScale='3.2'><feDistantLight azimuth='225' elevation='52'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>"); background-size: cover;
-    clip-path: polygon(2% 1%, 24% 3%, 51% 0%, 78% 2%, 99% 0%, 98% 26%, 100% 52%, 97% 77%, 99% 99%, 74% 97%, 49% 100%, 23% 97%, 1% 99%, 3% 73%, 0% 49%, 2% 24%);
-    filter: drop-shadow(0 12px 22px rgba(28,29,34,0.22)) drop-shadow(0 1px 2px rgba(28,29,34,0.18));
-    transform: rotate(-7deg); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .note:hover .note-paper, .note:focus-visible .note-paper { transform: translateX(-110px) rotate(-3deg); }
-  .note-title { display: block; font-family: var(--serif); font-weight: 500; font-size: 15px; line-height: 1.2; margin-bottom: 14px; }
-  .note-lines { display: grid; gap: 9px; }
-  .note-lines i { display: block; height: 5px; border-radius: 3px; background: rgba(28,29,34,0.13); }
-  .note-lines i:nth-child(3n) { width: 78%; } .note-lines i:nth-child(4n) { width: 88%; } .note-lines i:last-child { width: 45%; }
   .note-tag { position: absolute; right: 70px; top: -48px; font-family: 'Mynerve', cursive; font-size: 20px; white-space: nowrap; transform: rotate(-5deg); transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .note-tag svg { position: absolute; left: 62%; top: 26px; width: 58px; height: 40px; overflow: visible; }
   .note-tag path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .note:hover .note-tag, .note:focus-visible .note-tag { transform: translateX(-60px) rotate(-5deg); }
   .note:focus-visible { outline: none; }
-  .note:focus-visible .note-paper { outline: 2px solid var(--ink); outline-offset: 4px; }
 
   /* the full text, on a sheet of the same paper */
   dialog.why { margin: auto; border: 0; padding: 0; background: transparent; max-width: min(680px, 92vw); width: 100%; max-height: 90vh; overflow: visible; }
@@ -1278,8 +1267,38 @@
   .why-close { position: absolute; right: 18px; top: 16px; font: inherit; font-size: 13.5px; padding: 7px 14px; border-radius: 100px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
   @media (max-width: 900px) {
     .note { top: auto; bottom: 16px; width: 200px; height: 170px; }
-    .note-paper { right: -116px; width: 170px; height: 210px; padding: 20px 16px; }
+    .env { right: -96px; width: 180px; height: 120px; }
     .note-tag { font-size: 17px; right: 58px; top: 64px; }
     .note-tag svg { left: 64%; top: 22px; width: 44px; }
     .why-paper { padding: 40px 26px 32px; }
   }
+
+  /* ---------- the envelope (replaces the crumpled note, 2026-12-10) ---------- */
+  .env { position: absolute; right: -132px; top: 40px; width: 240px; height: 158px; display: block; transform: rotate(-7deg);
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); filter: drop-shadow(0 12px 22px rgba(28,29,34,0.20)) drop-shadow(0 1px 2px rgba(28,29,34,0.16)); }
+  .env::before { content: ""; position: absolute; inset: 0; background: #ffffff; border-radius: 4px; }
+  .note:hover .env, .note:focus-visible .env { transform: translateX(-104px) rotate(-3deg); }
+  .note:focus-visible .env { outline: 2px solid var(--ink); outline-offset: 6px; }
+  .env-letter { position: absolute; left: 8%; right: 8%; top: 8%; height: 84%; background: #ffffff; border-radius: 2px; padding: 16px 14px; display: grid; gap: 7px; align-content: start;
+    box-shadow: 0 1px 3px rgba(28,29,34,0.18); transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 220ms; }
+  .env-letter i { display: block; height: 3px; border-radius: 2px; background: rgba(28,29,34,0.18); }
+  .env-letter i:nth-child(2n) { width: 80%; }
+  .env-pocket { position: absolute; inset: 0; background: #fafafa; border-radius: 4px;
+    clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%); box-shadow: inset 0 0 0 1px rgba(28,29,34,0.06); }
+  .env-flap { position: absolute; left: 0; right: 0; top: 0; height: 60%; background: #f4f4f3; transform-origin: 50% 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .env-seal { position: absolute; left: 50%; top: 52%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 1px 2px rgba(28,29,34,0.25); transition: opacity 200ms ease; }
+  .note.opening .env { transform: translateX(-150px) rotate(0deg); }
+  .note.opening .env-flap { transform: rotateX(180deg); z-index: 0; }
+  .note.opening .env-seal { opacity: 0; }
+  .note.opening .env-letter { transform: translateY(-62%); z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { .env, .env-flap, .env-letter { transition: none; } }
+
+  /* the letter itself, typed on a typewriter */
+  .why-paper h2 { font-family: 'Special Elite', 'Courier Prime', monospace; font-weight: 400; letter-spacing: 0; }
+  .why-paper p { font-family: 'Courier Prime', 'Courier New', monospace; font-size: 15.5px; line-height: 1.75; color: #2b2c31; }
+  .why-paper .pull { font-family: 'Special Elite', 'Courier Prime', monospace; font-weight: 400; font-size: 22px; }
+  .why-paper .sig { font-family: 'Mynerve', cursive; }
+  .note-tag { transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease; }
+  .note.opening .note-tag { opacity: 0; }
