@@ -1405,3 +1405,16 @@
   .me-list li::before, .tier ul li::before { animation: none; width: 10px; height: 2px; border-radius: 1px; background: var(--ink); top: 0.68em; left: 4px; }
   .tier ul li::before { top: 0.72em; }
   .tier.featured ul li::before { background: rgba(255,255,255,0.75); }
+
+  /* profile: large text with a small label, short lists below (2026-12-10) */
+  .profile-lead { position: relative; margin: 0; max-width: 30em; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.7vw, 40px); line-height: 1.18; letter-spacing: 0; color: var(--ink); text-indent: 18%; text-wrap: pretty; }
+  .profile-label { font-family: var(--sans); font-weight: 400; font-size: 13px; line-height: 1.4; color: var(--ink-soft); letter-spacing: 0; text-transform: none; }
+  .profile-lead .profile-label { position: absolute; left: 0; top: 0.55em; text-indent: 0; }
+  .profile-lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; }
+  .profile-list { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: start; }
+  .profile-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  @media (max-width: 860px) {
+    .profile-lead { text-indent: 0; padding-top: 28px; }
+    .profile-lead .profile-label { top: 0; }
+    .profile-lists { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+  }
