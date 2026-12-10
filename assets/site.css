@@ -1329,3 +1329,11 @@
 
   /* 'Read my why' on a neon highlighter mark; the handwriting stays ink so it can be read (Gabi 2026-12-10) */
   .note-mark { padding: 0 6px 2px; background: linear-gradient(transparent 18%, var(--accent) 18%, var(--accent) 88%, transparent 88%); border-radius: 3px; }
+
+  /* who I am: a short list under the hero (2026-12-10) */
+  .me-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+  .me-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .me-list li { position: relative; padding: 0 0 14px 26px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.55; color: var(--ink); }
+  .me-list li:last-child { border-bottom: 0; }
+  .me-list li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px rgba(28,29,34,0.3); }
+  @media (max-width: 860px) { .me-grid { grid-template-columns: 1fr; gap: 20px; } }
