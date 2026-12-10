@@ -1356,3 +1356,32 @@
   .card-copy p { max-width: 38ch; text-wrap: pretty; }
   /* the short headline sits on two balanced lines next to the photo (Gabi 2026-12-10) */
   .card-copy h1 { max-width: 12em; text-wrap: balance; }
+
+  /* bullets as clock hour ticks instead of dots (Gabi 2026-12-10):
+     each tick is turned one hour further, and the current hour moves down the list */
+  .me-list li { padding-left: 30px; }
+  .me-list li::before, .tier ul li::before {
+    width: 3px; height: 14px; border-radius: 2px; box-shadow: none; background: var(--ink-mute);
+    left: 6px; top: 0.35em; transform-origin: 50% 50%; transform: rotate(var(--hour, 0deg));
+    animation: hourTick 5s steps(1, end) infinite; animation-delay: var(--tick-delay, 0s);
+  }
+  .tier ul li::before { left: 4px; top: 0.55em; height: 11px; }
+  .me-list li:nth-child(1), .tier ul li:nth-child(1) { --hour: 0deg; --tick-delay: 0s; }
+  .me-list li:nth-child(2), .tier ul li:nth-child(2) { --hour: 30deg; --tick-delay: 1s; }
+  .me-list li:nth-child(3), .tier ul li:nth-child(3) { --hour: 60deg; --tick-delay: 2s; }
+  .me-list li:nth-child(4), .tier ul li:nth-child(4) { --hour: 90deg; --tick-delay: 3s; }
+  .me-list li:nth-child(5), .tier ul li:nth-child(5) { --hour: 120deg; --tick-delay: 4s; }
+  .me-list li:nth-child(6), .tier ul li:nth-child(6) { --hour: 150deg; --tick-delay: 4.5s; }
+  .tier.featured ul li::before { background: rgba(255,255,255,0.55); }
+  @keyframes hourTick {
+    0% { background: var(--ink); width: 4px; }
+    20% { background: var(--ink-mute); width: 3px; }
+    100% { background: var(--ink-mute); width: 3px; }
+  }
+  .tier.featured ul li::before { animation-name: hourTickLight; }
+  @keyframes hourTickLight {
+    0% { background: var(--accent); width: 4px; }
+    20% { background: rgba(255,255,255,0.55); width: 3px; }
+    100% { background: rgba(255,255,255,0.55); width: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .me-list li::before, .tier ul li::before { animation: none; } }
