@@ -9,6 +9,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..900&family=Inter:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20261210h">
+<style>
+/* Services, simplified in the site style (Gabi 2026-12-10) */
+.svc { padding: 96px 0 0; }
+.svc-close { padding-bottom: 112px; text-align: center; }
+.svc-head { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+.svc-head h2 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.12; text-wrap: balance; }
+.svc-head p { margin: 14px auto 0; color: var(--ink-soft); font-size: 17px; line-height: 1.6; max-width: 52ch; }
+.h2-soft { color: #9a9ca2; }
+.page-head h1 { text-wrap: balance; max-width: 14em; }
+.page-head h1 .h1-strong { font-weight: 900; }
+.svc-offers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.svc-offer { background: var(--bg-warm); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.svc-offer h3 { margin: 10px 0 0; font-family: var(--serif); font-weight: 450; font-size: 22px; line-height: 1.2; }
+.svc-offer p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+.svc-offer .svc-meta { color: var(--ink-mute); font-size: 13.5px; margin-bottom: 6px; }
+.svc-note { text-align: center; color: var(--ink-mute); font-size: 14px; margin: 22px 0 0; }
+.bn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 500; font-size: 15px; color: var(--ink); }
+.bn i { position: relative; width: 26px; height: 26px; flex: none; }
+.bn i::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 9px; margin-left: -1px; border-radius: 1px; background: var(--ink); transform-origin: 1px 13px; transform: rotate(calc(var(--h) * 30deg)); }
+.svc-steps { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1fr; gap: 40px; background: #f8f9f9; border: 1px solid var(--line); border-radius: 18px; padding: 48px 52px; }
+.svc-steps-head h2 { margin: 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; max-width: 9em; }
+.svc-steps .find-item { margin: 0; padding: 0; border: 0; }
+.svc-steps .find-icon { margin-bottom: 28px; }
+.svc-steps h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 450; font-size: 20px; }
+.svc-steps p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+.svc-tabs { text-align: center; margin-bottom: 28px; }
+.scn-tablist { display: inline-flex; gap: 4px; padding: 5px; background: #fff; border: 1px solid var(--line); border-radius: 12px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.scn-tablist::-webkit-scrollbar { display: none; }
+.scn-tablist button { font: inherit; font-size: 14px; color: var(--ink-soft); background: none; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; white-space: nowrap; }
+.scn-tablist button:hover { color: var(--ink); background: var(--bg-warm); }
+.scn-tablist button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.svc-wf { list-style: none; margin: 0 auto; padding: 0; max-width: 820px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.svc-wf li { padding: 14px 0 14px 22px; border-bottom: 1px solid var(--line); font-size: 16px; position: relative; }
+.svc-wf li::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 2px; background: var(--ink); }
+.svc-secure { display: flex; align-items: center; justify-content: space-between; gap: 40px; background: #f8f9f9; border: 1px solid var(--line); border-radius: 18px; padding: 36px 44px; }
+.svc-secure h2 { margin: 0; font-size: clamp(22px, 2vw, 28px); }
+.svc-secure p { margin: 10px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; max-width: 62ch; }
+.svc-secure .btn { flex: none; }
+#opscenter .ops-mockup { margin-top: 0; }
+#opscenter .ops-mockup { box-shadow: 0 1px 2px rgba(28,29,34,0.06); border: 1px solid var(--line); }
+.svc-wf[hidden] { display: none; }
+.svc-head h2 .h2-soft { display: block; }
+.svc-head { max-width: 920px; }
+.page-head p { max-width: 60ch; }
+@media (max-width: 1000px) { .svc-offers { grid-template-columns: 1fr 1fr; } .svc-steps { grid-template-columns: 1fr 1fr; padding: 36px; } .svc-steps-head { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .svc { padding-top: 64px; } .svc-offers, .svc-steps, .svc-wf { grid-template-columns: 1fr; } .svc-steps { padding: 28px 22px; gap: 28px; } .svc-secure { flex-direction: column; align-items: flex-start; padding: 28px 22px; } }
+</style>
 </head>
 <body>
 
@@ -25,68 +72,39 @@
       </div>
     </nav>
     <div class="page-head">
-      <h1>Services</h1>
-      <p>Every Studio24 project is built with your team and handed over completely. Start small with a workshop or a pilot, and grow into a full function stack once it works.</p>
+      <h1>Built with your team, <strong class="h1-strong">handed over completely.</strong></h1>
+      <p>Start with a workshop or a pilot, and grow into a full function once it works.</p>
     </div>
   </section>
 </div>
 
-<section class="section" id="how">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>Every project covers three things, in this order.</h2>
-        <p class="section-sub" style="margin-top: 20px;">Most consultants build something and disappear, and most agencies build it and lock you in. Studio24 does neither.</p>
-      </div>
-    </div>
-
-    <div class="pillars">
-      <div class="pillar">
-        <div class="pillar-num">1</div>
-        <h3>Build</h3>
-        <p>Each project goes from kickoff to a working automation, with a tight scope and fast delivery.</p>
-        <ul>
-          <li>Discovery workshop</li>
-          <li>Requirements interviews</li>
-          <li>Tool selection &amp; setup</li>
-          <li>Build, test, deploy</li>
-        </ul>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">2</div>
-        <h3>Hand over</h3>
-        <p>Your team owns the result and gets the documentation, training and methods to extend it on its own.</p>
-        <ul>
-          <li>Runbook &amp; SOPs</li>
-          <li>Team training sessions</li>
-          <li>Update playbook</li>
-          <li>Tool access &amp; admin transfer</li>
-        </ul>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">3</div>
-        <h3>Stay (optional)</h3>
-        <p>Teams that want ongoing support can add monitoring, further iterations or a fractional ops lead.</p>
-        <ul>
-          <li>Monthly health checks</li>
-          <li>New workflow add-ons</li>
-          <li>Fractional AI ops lead</li>
-          <li>Cancel anytime</li>
-        </ul>
-      </div>
-    </div>
+<section class="svc" id="offers"><div class="wrap">
+  <div class="svc-head">
+    <h2>Pick the smallest thing that proves it. <span class="h2-soft">Then grow from there.</span></h2>
   </div>
-</section>
+  <div class="svc-offers">
+    <div class="svc-offer"><span class="bn" style="--h:0"><i aria-hidden="true"></i>1</span><h3>Team Build Day</h3><p class="svc-meta">1 to 2 days, on-site or remote</p><p>Your team builds one or two working automations in a hands-on day and leaves with the skills to build more.</p></div>
+    <div class="svc-offer"><span class="bn" style="--h:1"><i aria-hidden="true"></i>2</span><h3>Pilot Sprint</h3><p class="svc-meta">2 to 3 weeks, fixed price</p><p>One workflow is scoped, built, tested and handed over, so you can see the value before you commit to more.</p></div>
+    <div class="svc-offer"><span class="bn" style="--h:2"><i aria-hidden="true"></i>3</span><h3>Function Stack</h3><p class="svc-meta">6 to 8 weeks, 30 days of support</p><p>Three to five connected workflows automate a whole function, such as marketing, sales or admin.</p></div>
+    <div class="svc-offer"><span class="bn" style="--h:3"><i aria-hidden="true"></i>4</span><h3>Operator Platform</h3><p class="svc-meta">10 to 14 weeks, 60 days of support</p><p>Marketing, sales and admin work as one system, with guardrails, training for every team and the option to run on your own servers.</p></div>
+  </div>
+  <p class="svc-note">Pricing depends on your setup and comes in a short proposal after the intro call.</p>
+</div></section>
 
-<section class="section" id="opscenter">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>Every project ships with an Agent Ops Center.</h2>
-        <p class="section-sub" style="margin-top: 20px;">It is a single dashboard where your team can view, manage and update every agent built for you. Nothing is hidden and nothing runs from a spreadsheet, so your team is in control from day one.</p>
-      </div>
-    </div>
+<section class="svc" id="how"><div class="wrap">
+  <div class="svc-steps">
+    <div class="svc-steps-head"><h2>Every project works the same way.</h2></div>
+    <div class="find-item"><span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Build</h3><p>Each workflow is scoped, built, tested and deployed in the tools you already use.</p></div>
+    <div class="find-item"><span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l3 3 7-7"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9"/></svg></span><h3>Hand over</h3><p>Your team gets the runbook, the training and admin access, so it owns everything.</p></div>
+    <div class="find-item"><span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Stay, if you want</h3><p>Monitoring, new workflows or a fractional AI ops lead can be added at any time.</p></div>
+  </div>
+</div></section>
 
+<section class="svc" id="opscenter"><div class="wrap">
+  <div class="svc-head">
+    <h2>Every project comes with an Agent Ops Center. <span class="h2-soft">One place for every agent.</span></h2>
+    <p>Your team can see every run, pause an agent or change its prompt without writing code.</p>
+  </div>
     <div class="ops-mockup">
       <div class="ops-chrome">
         <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
@@ -166,333 +184,60 @@
       </div>
     </div>
 
-    <div class="ops-features">
-      <div class="ops-feat">
-        <div class="ops-feat-num">1</div>
-        <h4>See everything in one place</h4>
-        <p>You see every agent, every run and all token spend, so there is no more guessing about what is running.</p>
-      </div>
-      <div class="ops-feat">
-        <div class="ops-feat-num">2</div>
-        <h4>Pause, edit, redeploy</h4>
-        <p>Your team can adjust prompts, swap models, or pause agents without writing code.</p>
-      </div>
-      <div class="ops-feat">
-        <div class="ops-feat-num">3</div>
-        <h4>Custom dashboards</h4>
-        <p>Your team can pull data from its existing stack (HubSpot, Notion, Airtable, n8n) into one operator view.</p>
-      </div>
-    </div>
+</div></section>
+
+<section class="svc" id="workflows"><div class="wrap">
+  <div class="svc-head">
+    <h2>30 workflows to start from. <span class="h2-soft">Most projects combine three to five.</span></h2>
   </div>
-</section>
+  <div class="svc-tabs"><div class="scn-tablist" role="tablist" aria-label="Workflows by function">
+    <button role="tab" id="wft-0" aria-controls="wfp-0" aria-selected="true" tabindex="0">Marketing</button>
+    <button role="tab" id="wft-1" aria-controls="wfp-1" aria-selected="false" tabindex="-1">Sales</button>
+    <button role="tab" id="wft-2" aria-controls="wfp-2" aria-selected="false" tabindex="-1">Admin and ops</button>
+  </div></div>
+  <ul class="svc-wf" role="tabpanel" id="wfp-0" aria-labelledby="wft-0"><li>Content engine</li><li>SEO agent</li><li>Newsletter pipeline</li><li>Competitive intel</li><li>Ad creative generator</li><li>Webinar and event ops</li><li>Brand voice checker</li><li>Repurposing agent</li><li>Customer review miner</li><li>Inbound lead scorer</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-1" aria-labelledby="wft-1" hidden><li>Prospect research</li><li>Cold outreach sequences</li><li>Meeting prep brief</li><li>Meeting debrief</li><li>Proposal builder</li><li>Pipeline hygiene</li><li>Deal coach</li><li>Inbox triage</li><li>RFP and security questionnaires</li><li>Win and loss analysis</li></ul>
+  <ul class="svc-wf" role="tabpanel" id="wfp-2" aria-labelledby="wft-2" hidden><li>Inbox drafter</li><li>Invoice and receipt intake</li><li>Document Q&amp;A</li><li>Onboarding orchestrator</li><li>Scheduling agent</li><li>Daily news brief</li><li>Internal helpdesk</li><li>Compliance and policy checks</li><li>Vendor and supplier emails</li><li>Meeting notes router</li></ul>
+</div></section>
 
-<section class="section" id="offers">
-  <div class="wrap">
-    <div class="section-head section-head-wide">
-      <div>
-        <h2 class="h2-oneline">Pick the smallest thing that proves it.</h2>
-        <p class="section-sub" style="margin-top: 20px;">Start with a workshop or a pilot, and expand once it works. Pricing is scoped to your setup and shared in a short proposal after the intro call.</p>
-      </div>
+<section class="svc" id="secure"><div class="wrap">
+  <div class="svc-secure">
+    <div>
+      <h2>Working with sensitive data?</h2>
+      <p>Automations can run on your own servers or in your private cloud, with access rules, audit logs and human approval steps, in line with GDPR and the Swiss FADP.</p>
     </div>
-
-    <div class="tiers tiers-four">
-      <div class="tier">
-        <div class="tier-tag">Workshop</div>
-        <div class="tier-name">Tier 00</div>
-        <h3>Team Build Day</h3>
-        <div class="tier-meta">1-2 days, 1 team, hands-on</div>
-        <ul>
-          <li>One team builds real AI agents with expert guidance</li>
-          <li>Pre-workshop scoping call to pick use cases</li>
-          <li>Live build of 1-2 working automations</li>
-          <li>Team leaves with skills, not just slides</li>
-          <li>Optional: on-site or remote anywhere</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Run a workshop →</a>
-      </div>
-      <div class="tier">
-        <div class="tier-tag">Entry</div>
-        <div class="tier-name">Tier 01</div>
-        <h3>Pilot Sprint</h3>
-        <div class="tier-meta">2-3 weeks, 1 workflow</div>
-        <ul>
-          <li>One automation, scoped end-to-end</li>
-          <li>Kickoff + 2 requirements interviews</li>
-          <li>Build, test, deploy</li>
-          <li>Light runbook + 1 training session</li>
-          <li>Fixed price, fixed scope</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Start small →</a>
-      </div>
-
-      <div class="tier featured">
-        <div class="tier-tag">Most popular</div>
-        <div class="tier-name">Tier 02</div>
-        <h3>Function Stack</h3>
-        <div class="tier-meta">6-8 weeks, 1 full function</div>
-        <ul>
-          <li>Full function automated (Marketing, Sales, or Admin)</li>
-          <li>3-5 connected workflows</li>
-          <li>Discovery workshop + stakeholder interviews</li>
-          <li>Full handover: runbook, SOPs, training</li>
-          <li>Update playbook for your team</li>
-          <li>30-day post-launch support</li>
-        </ul>
-        <a href="#contact" class="btn">Get in touch →</a>
-      </div>
-
-      <div class="tier">
-        <div class="tier-tag">Premium</div>
-        <div class="tier-name">Tier 03</div>
-        <h3>Operator Platform</h3>
-        <div class="tier-meta">10-14 weeks, full growth stack</div>
-        <ul>
-          <li>Marketing + Sales + Admin integrated</li>
-          <li>Custom guardrails &amp; governance</li>
-          <li>Local deployment option (sensitive data)</li>
-          <li>Multi-team rollout &amp; training</li>
-          <li>Quarterly business review</li>
-          <li>60-day post-launch support</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost">Go big →</a>
-      </div>
-    </div>
-
-    <p class="retainer-note"><strong>Retainers are optional.</strong> By default, your team owns everything after the handover. Ongoing support to maintain, evolve or embed the work can be added to any tier and discussed in the intro call.</p>
+    <a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" class="btn btn-ghost" target="_blank" rel="noopener">Discuss your setup</a>
   </div>
-</section>
+</div></section>
 
-<section class="section" id="workflows">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>30 workflows that can be built for you or with you.</h2>
-        <p class="section-sub" style="margin-top: 20px;">Think of this as a starting library rather than a menu. Most projects combine 3 to 5 of these into one connected system, and each one can be a workshop deliverable, a pilot or part of a full function stack.</p>
-      </div>
-    </div>
-
-    <div class="wf-tabs">
-      <div class="wf-block">
-        <div class="wf-header">
-          <div class="wf-label">Marketing</div>
-        </div>
-        <ol class="wf-list">
-          <li><span class="wf-num">01</span><span class="wf-name">Content engine</span><span class="wf-desc">Idea → draft → visual → publish across LinkedIn, blog, social</span></li>
-          <li><span class="wf-num">02</span><span class="wf-name">SEO agent</span><span class="wf-desc">Keyword research, briefs, and on-page audits on autopilot</span></li>
-          <li><span class="wf-num">03</span><span class="wf-name">Newsletter pipeline</span><span class="wf-desc">Source → curate → draft → schedule for weekly sends</span></li>
-          <li><span class="wf-num">04</span><span class="wf-name">Competitive intel</span><span class="wf-desc">Daily monitoring of competitor moves, pricing, hiring, content</span></li>
-          <li><span class="wf-num">05</span><span class="wf-name">Ad creative generator</span><span class="wf-desc">Variant generation, performance scoring, auto-rotation</span></li>
-          <li><span class="wf-num">06</span><span class="wf-name">Webinar &amp; event ops</span><span class="wf-desc">Registration triage, follow-up sequences, segment routing</span></li>
-          <li><span class="wf-num">07</span><span class="wf-name">Brand voice guardian</span><span class="wf-desc">QA every external piece against your tone of voice rules</span></li>
-          <li><span class="wf-num">08</span><span class="wf-name">Repurposing agent</span><span class="wf-desc">One long-form asset → 10 channel-native variants</span></li>
-          <li><span class="wf-num">09</span><span class="wf-name">Customer review miner</span><span class="wf-desc">Extract insights from reviews and tickets for positioning</span></li>
-          <li><span class="wf-num">10</span><span class="wf-name">Inbound lead scorer</span><span class="wf-desc">Score and route form fills based on ICP fit signals</span></li>
-        </ol>
-      </div>
-
-      <div class="wf-block">
-        <div class="wf-header">
-          <div class="wf-label">Sales</div>
-        </div>
-        <ol class="wf-list">
-          <li><span class="wf-num">01</span><span class="wf-name">Prospect research agent</span><span class="wf-desc">Full ICP scoring with company, signals, contacts</span></li>
-          <li><span class="wf-num">02</span><span class="wf-name">Cold outreach sequencer</span><span class="wf-desc">Personalized multi-touch cadences in your voice</span></li>
-          <li><span class="wf-num">03</span><span class="wf-name">Meeting prep brief</span><span class="wf-desc">Auto-generated pre-call doc from CRM + web + history</span></li>
-          <li><span class="wf-num">04</span><span class="wf-name">Meeting debrief</span><span class="wf-desc">Transcript → next steps, CRM updates, follow-up draft</span></li>
-          <li><span class="wf-num">05</span><span class="wf-name">Proposal builder</span><span class="wf-desc">Scoped quote and proposal from discovery notes</span></li>
-          <li><span class="wf-num">06</span><span class="wf-name">Pipeline hygiene</span><span class="wf-desc">Stale deal flagging, stage QA, auto-cleanup</span></li>
-          <li><span class="wf-num">07</span><span class="wf-name">Deal coach</span><span class="wf-desc">Risk scoring per deal with recommended next action</span></li>
-          <li><span class="wf-num">08</span><span class="wf-name">Inbox triage for AEs</span><span class="wf-desc">Sort, prioritize, draft replies on incoming sales mail</span></li>
-          <li><span class="wf-num">09</span><span class="wf-name">RFP &amp; security questionnaire</span><span class="wf-desc">Draft answers from your knowledge base in minutes</span></li>
-          <li><span class="wf-num">10</span><span class="wf-name">Win/loss analyzer</span><span class="wf-desc">Pattern detection across closed deals for sales enablement</span></li>
-        </ol>
-      </div>
-
-      <div class="wf-block">
-        <div class="wf-header">
-          <div class="wf-label">Admin &amp; ops</div>
-        </div>
-        <ol class="wf-list">
-          <li><span class="wf-num">01</span><span class="wf-name">Inbox drafter</span><span class="wf-desc">Auto-drafts replies for repetitive email categories</span></li>
-          <li><span class="wf-num">02</span><span class="wf-name">Invoice &amp; receipt intake</span><span class="wf-desc">Extract, categorize, push to accounting tool</span></li>
-          <li><span class="wf-num">03</span><span class="wf-name">Document Q&amp;A</span><span class="wf-desc">Chat over contracts, policies, internal docs</span></li>
-          <li><span class="wf-num">04</span><span class="wf-name">Onboarding orchestrator</span><span class="wf-desc">New-hire or new-customer task sequencing across tools</span></li>
-          <li><span class="wf-num">05</span><span class="wf-name">Scheduling agent</span><span class="wf-desc">Coordinate meetings, hold blocks, send confirmations</span></li>
-          <li><span class="wf-num">06</span><span class="wf-name">Daily news brief</span><span class="wf-desc">Curated industry digest delivered to Slack or email</span></li>
-          <li><span class="wf-num">07</span><span class="wf-name">Internal helpdesk</span><span class="wf-desc">HR, IT, ops FAQ bot trained on your docs</span></li>
-          <li><span class="wf-num">08</span><span class="wf-name">Compliance &amp; policy QA</span><span class="wf-desc">Flag documents that break your internal policies</span></li>
-          <li><span class="wf-num">09</span><span class="wf-name">Vendor &amp; supplier comms</span><span class="wf-desc">Auto-handle quotes, order confirmations, delivery follow-ups</span></li>
-          <li><span class="wf-num">10</span><span class="wf-name">Meeting notes router</span><span class="wf-desc">Transcribe, summarize, and push action items to the right tool</span></li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="beyond-wrap">
-      <div class="beyond-head">
-        <h3>Projects often go beyond repetitive workflows.</h3>
-        <p>The workflows above run continuously, and three more categories often round out a full project.</p>
-      </div>
-
-      <div class="beyond-grid">
-        <div class="beyond-card">
-          <div class="beyond-tag">Always-on</div>
-          <h4>Custom dashboards</h4>
-          <p class="beyond-lead">These are read-only operator views built on top of your existing tech stack.</p>
-          <ul>
-            <li>Pull live data from HubSpot, Notion, Airtable, Slack, ERP, or any tool with an API</li>
-            <li>Unified pipeline view, ops dashboard, exec snapshot, custom KPIs</li>
-            <li>Built to your team's logic, not a generic BI template</li>
-            <li>Different from the Agent Ops Center: this views your business data, not your agents</li>
-          </ul>
-        </div>
-
-        <div class="beyond-card">
-          <div class="beyond-tag">Project-based</div>
-          <h4>Project-based agents</h4>
-          <p class="beyond-lead">These are one-time or occasional builds that turn a week of manual work into a few hours.</p>
-          <ul>
-            <li>Bespoke scraping or data collection (e.g. directory builds, market mapping)</li>
-            <li>Quarterly research deliverables for your clients</li>
-            <li>Migration agents, audit agents, one-off enrichment runs</li>
-            <li>Built once, re-runnable when needed, scoped tight</li>
-          </ul>
-        </div>
-
-        <div class="beyond-card">
-          <div class="beyond-tag">Foundational</div>
-          <h4>Build your brain</h4>
-          <p class="beyond-lead">This is a structured knowledge base that your team and your agents can both query. <a href="/brain/">Read the guide</a></p>
-          <ul>
-            <li>Obsidian or GitHub-based second brain, structured for retrieval</li>
-            <li>Captures playbooks, SOPs, decisions, and tribal knowledge in one place</li>
-            <li>Becomes the source of truth that every agent reads from</li>
-            <li>Owned by your team, version-controlled, no vendor lock-in</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+<section class="svc svc-close" id="contact"><div class="wrap">
+  <div class="svc-head">
+    <h2>Not sure where to start? <span class="h2-soft">Let's find the right first step.</span></h2>
   </div>
-</section>
+  <a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" class="btn" target="_blank" rel="noopener">Book intro call</a>
+</div></section>
 
-<section class="section" id="industries">
-  <div class="wrap">
-    <div class="universal">
-      <div>
-        <h2>Built for revenue growth and for lean teams that are stretched thin.</h2>
-        <p>Most B2B teams aren't short on ideas, they're short on hours, people and budget, and automations close that gap. The same playbook applies whether you're scaling pipeline, cutting admin load or competing with teams twice your size.</p>
-        <a href="#contact" class="btn">Find your fit →</a>
-      </div>
-      <ul class="universal-list">
-        <li>
-          <strong>SaaS &amp; tech</strong>
-          Pipeline acceleration, content velocity, CS workflow automation.
-        </li>
-        <li>
-          <strong>Agency &amp; services</strong>
-          Margin protection through admin offload, scoped delivery, repeatable ops.
-        </li>
-        <li>
-          <strong>Distribution &amp; manufacturing</strong>
-          Order intake, RFQ handling, inbox and ERP-adjacent automation.
-        </li>
-        <li>
-          <strong>Professional services</strong>
-          Document Q&amp;A, proposal generation, internal knowledge agents.
-        </li>
-        <li>
-          <strong>E-commerce &amp; D2C ops</strong>
-          Catalog, support triage, supplier comms, review intelligence.
-        </li>
-        <li>
-          <strong>Lean &amp; founder-led teams</strong>
-          Force multipliers for ops, GTM, and back-office without new headcount.
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="secure">
-  <div class="wrap">
-    <div class="secure">
-      <div>
-        <h2>Healthcare, legal and finance get the same rigor, on your terms.</h2>
-        <p>For regulated and data-sensitive firms, automations can run locally or in your private cloud, with guardrails designed around your compliance posture. Nothing leaves your perimeter unless you decide it should.</p>
-        <a href="#contact" class="btn" style="background: var(--accent); color: var(--ink);">Discuss your setup →</a>
-      </div>
-      <ul class="secure-list">
-        <li>
-          <strong>Local-first</strong>
-          On-prem or private cloud deployment for sensitive data flows.
-        </li>
-        <li>
-          <strong>Custom guardrails</strong>
-          Role-based access, audit logs, human-in-the-loop checkpoints.
-        </li>
-        <li>
-          <strong>Compliance-aware</strong>
-          GDPR, HIPAA-aligned patterns, Swiss FADP, sector-specific frameworks.
-        </li>
-        <li>
-          <strong>No black box</strong>
-          Open models or self-hosted options mean you see every prompt and every decision.
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="process">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>How a project actually runs.</h2>
-        <p class="section-sub" style="margin-top: 20px;">Projects follow a predictable rhythm with clear handoffs, so there are no surprises in week six.</p>
-      </div>
-    </div>
-
-    <div class="process-steps process-six">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>Intro call</h4>
-        <p>A 30-minute scoping conversation gives you an honest read on fit, on the right tier and on whether automation is the right answer at all.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>Kickoff</h4>
-        <p>A workshop maps the workflow, agrees on the outcomes and sets the success metric.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>Requirements</h4>
-        <p>Interviews with operators and stakeholders bring the edge cases to the surface before any code is written.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4>Build &amp; ship</h4>
-        <p>The build happens in iterations with weekly demos and is then deployed to your environment.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <h4>Testing &amp; QA</h4>
-        <p>Structured testing covers the edge cases and the guardrails, followed by a review with your team.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">6</div>
-        <h4>Iterations</h4>
-        <p>Prompts, logic and tools are refined on real-world runs before the final handover.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-section" id="contact">
-  <div class="wrap">
-    <h2>A 30-minute call, with no deck and no pitch.</h2>
-    <p>Share what's broken or slow and you'll get an honest read on whether automation is the right move and which tier fits. If it isn't a fit, you'll hear that plainly.</p>
-    <a href="https://calendar.app.google/sTxfERhohHuc6Zmz6" class="btn" target="_blank" rel="noopener" style="font-size: 16px; padding: 16px 32px;">Book an intro call →</a>
-  </div>
-</section>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('#workflows [role=tab]'));
+  function pick(t) {
+    tabs.forEach(function (b) {
+      var on = b === t;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); e.preventDefault();
+    });
+  });
+})();
+</script>
 
 <footer>
   <div class="wrap">
@@ -509,7 +254,7 @@
         <a href="/services/#offers">Pilot Sprint</a>
         <a href="/services/#offers">Function Stack</a>
         <a href="/services/#offers">Operator Platform</a>
-        <a href="/services/#offers">Retainer add-on</a>
+        <a href="/services/#how">Retainer add-on</a>
       </div>
       <div>
         <h5>Resources</h5>
