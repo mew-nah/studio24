@@ -6,7 +6,7 @@
 <title>Studio24 - AI automation for B2B teams</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..900&family=Inter:wght@300..700&family=Departure+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..900&family=Inter:wght@300..700&family=Departure+Mono&family=Mynerve&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -42,6 +42,16 @@
         </div>
       </div>
     </div>
+    <!-- A crumpled note that peeks in from the right edge; it opens Gabi's why -->
+    <button type="button" class="note" id="noteOpen" aria-haspopup="dialog" aria-controls="whyDialog">
+      <span class="note-paper" aria-hidden="true">
+        <span class="note-title">Why I started Studio24</span>
+        <span class="note-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </span>
+      <span class="note-tag">Read my why
+        <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M3 10 C22 4 40 10 52 30 M52 30 L50 19 M52 30 L42 26"/></svg>
+      </span>
+    </button>
   </section>
 </div>
 
@@ -250,6 +260,22 @@
   </div>
 </footer>
 
+
+<dialog class="why" id="whyDialog" aria-labelledby="whyTitle">
+  <article class="why-paper">
+    <button type="button" class="why-close" id="whyClose" aria-label="Close">Close</button>
+    <h2 id="whyTitle">Why I started Studio24</h2>
+    <p>My mission is to compress time. I don&#x27;t want to squeeze more work into the same day; I want to get more done in less of it.</p><p>Every goal has an input and an output, and the one thing that never changes is time. It sets the limits for everything else.</p><p class="pull">Our time is limited.</p><p>I think about that more than I&#x27;d like to admit. The years go by fast, my parents and my dog are getting older, and the world changes faster every year. So I keep asking myself what would happen if I could do far more within the time I have. I would spend more of it on what matters, like my family, my hobbies, learning, and looking after my body and mind, and still get more done, because I&#x27;m ambitious and there is so much I want to do in this life.</p><p>Since university I&#x27;ve wished I could duplicate myself and do many things at once. Looking at my life today, not much has changed. I work a full-time job, I&#x27;m growing a side business, I&#x27;m learning to build an app, and I study for a master&#x27;s in computer science on weekends. I still want to travel the world, spend time with the people I love, play far too many games, sleep more, watch every film on my list and keep making things. I think it runs in the family, because I see the same drive in my dad.</p><p>Someone once told me to specialise in one thing and get really good at it. That advice scares me more than anything, because it&#x27;s the opposite of how I want to live. The entrepreneurs I admire seem to have figured out something about using time that most of us haven&#x27;t.</p><p>So I&#x27;m starting small, by solving everyday tasks and goals with AI, and building a larger system on top of them step by step. I don&#x27;t know exactly what it will look like yet, but I know it will be many pieces working together.</p><p>That&#x27;s what Studio24 is for. AI gives us a real chance to win back our time, and I want to help people spend it on the things that matter to them. To me, that is the hopeful version of what AI can do for all of us.</p><p class="sig">Gabi</p>
+  </article>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('whyDialog');
+  document.getElementById('noteOpen').addEventListener('click', function () { d.showModal(); });
+  document.getElementById('whyClose').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });   // click outside the paper closes it
+})();
+</script>
 <script src="/brand/hero-clock.js" defer></script>
 </body>
 </html>
