@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..900&family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261210g">
+<link rel="stylesheet" href="/assets/site.css?v=20261210h">
 <style>
 /* Brain page, in the main site design (2026-12-10): shared shell from /assets/site.css.
    Titles in Urbanist 450 sentence case, body in Inter. Code and folder trees use the system monospace font, so no extra font loads. */
@@ -395,6 +395,38 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
   .flow-cols { grid-template-columns: 1fr; gap: 32px; margin-top: 24px; }
   .flow-head { justify-content: flex-start; }
 }
+
+/* centred title with a soft second half, and scenario tabs (Gabi 2026-12-10) */
+.sec-center { text-align: center; margin-left: auto; margin-right: auto; }
+.sec-center .lede { margin: 14px auto 0; max-width: 52ch; }
+.h2-soft { color: #9a9ca2; }
+.scn-tabs { display: flex; justify-content: center; margin: 0 0 32px; }
+.scn-tablist { display: inline-flex; gap: 4px; padding: 5px; background: #fff; border: 1px solid var(--line); border-radius: 12px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.scn-tablist::-webkit-scrollbar { display: none; }
+.scn-tablist button { font: inherit; font-size: 14px; font-weight: 400; color: var(--ink-soft); background: none; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; white-space: nowrap; }
+.scn-tablist button:hover { color: var(--ink); background: var(--bg-warm, #eff1f2); }
+.scn-tablist button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.scn-panel[hidden] { display: none; }
+.mail .out-lab { font-size: 12px; color: var(--ink-mute); }
+.mail ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.mail ol li { padding-left: 2px; }
+
+/* small "Optional" tag above a fact (Gabi 2026-12-10) */
+.opt-tag { align-self: flex-start; font-size: 11.5px; line-height: 1; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 100px; padding: 4px 9px; margin: -16px 0 8px; }
+.find-4 .find-item:not(:has(.opt-tag)) .find-icon { margin-bottom: 41px; }
+
+/* thinking steps sit straight on the chat, without a box; the email looks like an email (Gabi 2026-12-10) */
+.think { background: none; border: 0; padding: 2px 4px 0; border-radius: 0; }
+.email { padding: 0; gap: 0; overflow: hidden; }
+.email-head { display: grid; border-bottom: 1px solid var(--line); }
+.email-row { display: flex; gap: 12px; padding: 9px 16px; font-size: 13.5px; color: var(--ink); }
+.email-row + .email-row { border-top: 1px solid var(--line); }
+.email-row b { font-weight: 400; color: var(--ink-mute); min-width: 54px; }
+.off .email-row { color: var(--ink-mute); }
+.email-body { display: grid; gap: 10px; padding: 14px 16px 6px; }
+.email-foot { padding: 8px 16px 14px; display: flex; }
+.email-send { font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 100px; background: var(--ink); color: #fff; }
+.off .email-send { background: var(--stone); }
 </style>
 </head>
 <body>
@@ -454,11 +486,13 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
     </div>
     <div class="find-item">
       <span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 3-4 3-8.5 5.5"/></svg></span>
+      <span class="opt-tag">Optional</span>
       <h3>Versioned in git</h3>
       <p>Plain files in git, so every change is tracked and nothing is locked in.</p>
     </div>
     <div class="find-item">
       <span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 0 1-12 4.9M5 12a7 7 0 0 1 12-4.9"/><path d="M17 3.5v3.6h-3.6M7 20.5v-3.6h3.6"/></svg></span>
+      <span class="opt-tag">Optional</span>
       <h3>Keeps itself up to date</h3>
       <p>Skills and weekly reviews update it while you work.</p>
     </div>
@@ -466,48 +500,151 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
 </div></section>
 
 <section id="benefits"><div class="wrap">
-  <div class="sec-head">
-    <div>
-      <h2 class="one-line">The context does the work, so your prompts don't have to.</h2>
-      <p class="lede">Once the brain exists, every session and every agent starts already knowing your business. That changes what a lazy one-liner can produce.</p>
-    </div>
+  <div class="sec-head sec-center">
+    <h2 class="one-line">The context does the work, <span class="h2-soft">so your prompts don't have to.</span></h2>
+    <p class="lede">Once the brain exists, every prompt carries the intent of your business, so fewer instructions get you better output.</p>
   </div>
 
-  <div class="flow" id="flow" role="group" aria-label="The same prompt sent with and without a brain">
-    <div class="flow-prompt">
-      <div class="composer">
-        <span class="composer-text">write follow up to acme, short<span class="caret" aria-hidden="true"></span></span>
-        <span class="composer-send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span>
+  <div class="scn" id="flow">
+    <div class="scn-tabs"><div class="scn-tablist" role="tablist" aria-label="Scenarios"><button type="button" role="tab" id="tab-email" aria-controls="scn-email" aria-selected="true">Email</button><button type="button" role="tab" id="tab-slides" aria-controls="scn-slides" aria-selected="false" tabindex="-1">Slides</button><button type="button" role="tab" id="tab-workflows" aria-controls="scn-workflows" aria-selected="false" tabindex="-1">Workflows</button><button type="button" role="tab" id="tab-research" aria-controls="scn-research" aria-selected="false" tabindex="-1">Research</button><button type="button" role="tab" id="tab-analytics" aria-controls="scn-analytics" aria-selected="false" tabindex="-1">Analytics</button></div></div>
+    <div class="flow scn-panel" id="scn-email" role="tabpanel" aria-labelledby="tab-email">
+      <div class="flow-prompt">
+        <div class="composer">
+          <span class="composer-text">write follow up to acme, short<span class="caret" aria-hidden="true"></span></span>
+          <span class="composer-send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span>
+        </div>
+        <p class="flow-note">The same one-line prompt, sent twice.</p>
       </div>
-      <p class="flow-note">The same one-line prompt, sent twice.</p>
+      <svg class="flow-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V18 C50 34 25 30 25 46 V60"/><path d="M50 0 V18 C50 34 75 30 75 46 V60"/></svg>
+      <div class="flow-cols">
+        <div class="flow-col off">
+          <div class="flow-head"><span class="brain-ic off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg><span class="brain-x" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></span><span><strong>Without a brain</strong><small>Context loaded: none</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No context found for Acme.</span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Assuming a generic sales follow-up.</span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Name unknown, so using a placeholder.</span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Tone unknown, so using a formal default.</span></li></ol></div>
+            <div class="mail email" style="--i:4"><div class="email-head"><span class="email-row"><b>To</b>[contact]</span><span class="email-row"><b>Subject</b>Following up on our meeting</span></div><div class="email-body"><p>Hi [Name],</p><p>Thank you for taking the time to meet with me today. I wanted to follow up on our conversation and see if you had any questions about our solution.</p><p>Please let me know a good time to reconnect.</p><p>Best regards,<br>[Your name]</p></div><div class="email-foot"><span class="email-send">Send</span></div></div>
+          </div>
+          <p class="verdict">It is full of placeholders and generic claims in the wrong tone, so you either rewrite it or write a 10-line prompt first.</p>
+        </div>
+        <div class="flow-col on">
+          <div class="flow-head"><span class="brain-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg></span><span><strong>With a brain</strong><small>Context loaded: 5 sources</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>CLAUDE.md</code> <em>to find what to load</em></span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>messaging/voice.md</code> <em>tone and manner</em></span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Checking the CRM <em>Acme account, contact Lena</em></span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Reading the meeting notes <em>19 Nov call</em></span></li><li style="--i:4"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>playbooks/pilot.md</code> <em>pilot terms</em></span></li><li style="--i:5"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>decisions/pilot-pricing.md</code> <em>no setup fee, already decided</em></span></li></ol></div>
+            <div class="mail email" style="--i:6"><div class="email-head"><span class="email-row"><b>To</b>Lena, Acme</span><span class="email-row"><b>Subject</b>Your pilot at the three Zurich sites</span></div><div class="email-body"><p>Hi Lena,</p><p>Thanks for walking me through the audit backlog. As agreed, the pilot starts with your three Zurich sites and runs two weeks, no setup fee.</p><p>I'll send the DPA by Thursday so legal can start in parallel.</p><p>Gabi</p></div><div class="email-foot"><span class="email-send">Send</span></div></div>
+          </div>
+          <p class="verdict good">It is specific, in your voice and consistent with what you already decided, so it is ready to send after a quick look.</p>
+        </div>
+      </div>
     </div>
-    <svg class="flow-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V18 C50 34 25 30 25 46 V60"/><path d="M50 0 V18 C50 34 75 30 75 46 V60"/></svg>
-    <div class="flow-cols">
-      <div class="flow-col off">
-        <div class="flow-head"><span class="brain-ic off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg><span class="brain-x" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></span><span><strong>Without a brain</strong><small>Context loaded: none</small></span></div>
-        <div class="chat">
-          <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No context found for Acme.</span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Assuming a generic sales follow-up.</span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Name unknown, so using a placeholder.</span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Tone unknown, so using a formal default.</span></li></ol></div>
-          <div class="mail" style="--i:4">
-            <p>Hi [Name],</p>
-            <p>Thank you for taking the time to meet with me today. I wanted to follow up on our conversation and see if you had any questions about our solution.</p>
-            <p>Please let me know a good time to reconnect.</p>
-            <p>Best regards,<br>[Your name]</p>
-          </div>
+    <div class="flow scn-panel" id="scn-slides" role="tabpanel" aria-labelledby="tab-slides" hidden>
+      <div class="flow-prompt">
+        <div class="composer">
+          <span class="composer-text">make a pitch deck for acme, 6 slides<span class="caret" aria-hidden="true"></span></span>
+          <span class="composer-send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span>
         </div>
-        <p class="verdict">It is full of placeholders and generic claims in the wrong tone, so you either rewrite it or write a 10-line prompt first.</p>
+        <p class="flow-note">The same one-line prompt, sent twice.</p>
       </div>
-      <div class="flow-col on">
-        <div class="flow-head"><span class="brain-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg></span><span><strong>With a brain</strong><small>Context loaded: 5 sources</small></span></div>
-        <div class="chat">
-          <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>CLAUDE.md</code> <em>to find what to load</em></span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>messaging/voice.md</code> <em>tone and manner</em></span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Checking the CRM <em>Acme account, contact Lena</em></span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Reading the meeting notes <em>19 Nov call</em></span></li><li style="--i:4"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>playbooks/pilot.md</code> <em>pilot terms</em></span></li><li style="--i:5"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>decisions/pilot-pricing.md</code> <em>no setup fee, already decided</em></span></li></ol></div>
-          <div class="mail" style="--i:6">
-            <p>Hi Lena,</p>
-            <p>Thanks for walking me through the audit backlog. As agreed, the pilot starts with your three Zurich sites and runs two weeks, no setup fee.</p>
-            <p>I'll send the DPA by Thursday so legal can start in parallel.</p>
-            <p>Gabi</p>
+      <svg class="flow-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V18 C50 34 25 30 25 46 V60"/><path d="M50 0 V18 C50 34 75 30 75 46 V60"/></svg>
+      <div class="flow-cols">
+        <div class="flow-col off">
+          <div class="flow-head"><span class="brain-ic off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg><span class="brain-x" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></span><span><strong>Without a brain</strong><small>Context loaded: none</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No context found for Acme.</span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Assuming a generic company pitch.</span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Using a standard pitch template.</span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No brand found, so using default colours and fonts.</span></li></ol></div>
+            <div class="mail" style="--i:4"><p class="out-lab">6 slides</p><ol><li>Our company</li><li>The problem</li><li>Our solution</li><li>Market size</li><li>Our team</li><li>Contact us</li></ol></div>
           </div>
+          <p class="verdict">It is a template with nothing about Acme in it, so every slide still has to be written by you.</p>
         </div>
-        <p class="verdict good">It is specific, in your voice and consistent with what you already decided, so it is ready to send after a quick look.</p>
+        <div class="flow-col on">
+          <div class="flow-head"><span class="brain-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg></span><span><strong>With a brain</strong><small>Context loaded: 5 sources</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>CLAUDE.md</code> <em>to find what to load</em></span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>brand/design.md</code> <em>fonts, colours and logo</em></span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Checking the CRM <em>Acme, audit backlog, three Zurich sites</em></span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Reading the meeting notes <em>19 Nov call</em></span></li><li style="--i:4"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>playbooks/pilot.md</code> <em>pilot terms</em></span></li><li style="--i:5"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>proof/case-studies.md</code> <em>a similar client</em></span></li></ol></div>
+            <div class="mail" style="--i:6"><p class="out-lab">6 slides, in your brand</p><ol><li>Your audit backlog, in numbers</li><li>What we heard on 19 Nov</li><li>A two-week pilot at your three Zurich sites</li><li>How a similar client cleared their backlog</li><li>Timeline, with no setup fee</li><li>Next step: the DPA by Thursday</li></ol></div>
+          </div>
+          <p class="verdict good">Every slide is about Acme and uses what was said in the meeting, so you only polish it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="flow scn-panel" id="scn-workflows" role="tabpanel" aria-labelledby="tab-workflows" hidden>
+      <div class="flow-prompt">
+        <div class="composer">
+          <span class="composer-text">build a workflow that follows up after every sales call<span class="caret" aria-hidden="true"></span></span>
+          <span class="composer-send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span>
+        </div>
+        <p class="flow-note">The same one-line prompt, sent twice.</p>
+      </div>
+      <svg class="flow-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V18 C50 34 25 30 25 46 V60"/><path d="M50 0 V18 C50 34 75 30 75 46 V60"/></svg>
+      <div class="flow-cols">
+        <div class="flow-col off">
+          <div class="flow-head"><span class="brain-ic off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg><span class="brain-x" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></span><span><strong>Without a brain</strong><small>Context loaded: none</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No connected tools found.</span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Assuming email is the only channel.</span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Guessing the trigger and the timing.</span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No approval step defined.</span></li></ol></div>
+            <div class="mail" style="--i:4"><p class="out-lab">Workflow draft</p><ol><li>Trigger: [choose your CRM event]</li><li>Wait [X] days</li><li>Send a template email to [contact]</li><li>If no reply, repeat</li></ol></div>
+          </div>
+          <p class="verdict">You still have to connect every tool, write the template and decide the rules yourself.</p>
+        </div>
+        <div class="flow-col on">
+          <div class="flow-head"><span class="brain-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg></span><span><strong>With a brain</strong><small>Context loaded: 4 sources</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>CLAUDE.md</code> <em>to find what to load</em></span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>.mcp.json</code> <em>calendar, CRM and meeting notes are connected</em></span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>playbooks/follow-up.md</code> <em>timing and rules</em></span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>messaging/voice.md</code> <em>tone and manner</em></span></li><li style="--i:4"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>decisions/approvals.md</code> <em>drafts need your OK before sending</em></span></li></ol></div>
+            <div class="mail" style="--i:5"><p class="out-lab">Workflow, ready to run</p><ol><li>Trigger: a sales call ends in your calendar</li><li>Pull the meeting notes and the CRM record</li><li>Draft the follow-up in your voice, using the playbook</li><li>Send the draft to you for approval</li><li>On approval, send it and log it in the CRM</li></ol></div>
+          </div>
+          <p class="verdict good">It uses your tools and your rules, so it runs the same day instead of after a week of setup.</p>
+        </div>
+      </div>
+    </div>
+    <div class="flow scn-panel" id="scn-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+      <div class="flow-prompt">
+        <div class="composer">
+          <span class="composer-text">research acme's competitors<span class="caret" aria-hidden="true"></span></span>
+          <span class="composer-send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span>
+        </div>
+        <p class="flow-note">The same one-line prompt, sent twice.</p>
+      </div>
+      <svg class="flow-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V18 C50 34 25 30 25 46 V60"/><path d="M50 0 V18 C50 34 75 30 75 46 V60"/></svg>
+      <div class="flow-cols">
+        <div class="flow-col off">
+          <div class="flow-head"><span class="brain-ic off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg><span class="brain-x" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></span><span><strong>Without a brain</strong><small>Context loaded: none</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No context found for Acme.</span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Guessing which market Acme is in.</span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.6 1.6 2.3 3.4 2.3 5.5S9.6 11.9 8 13.5M8 2.5C6.4 4.1 5.7 5.9 5.7 8s.7 3.9 2.3 5.5"/></svg></span><span>Searching the web broadly.</span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No way to tell what matters to you.</span></li></ol></div>
+            <div class="mail" style="--i:4"><p>Here are 15 companies that may compete with Acme, with a short summary of each website and some general market statistics.</p><p>Let me know if you want me to go deeper on any of them.</p></div>
+          </div>
+          <p class="verdict">It is broad and unfocused, so you spend an hour filtering it before it is useful.</p>
+        </div>
+        <div class="flow-col on">
+          <div class="flow-head"><span class="brain-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg></span><span><strong>With a brain</strong><small>Context loaded: 4 sources</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>CLAUDE.md</code> <em>to find what to load</em></span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Checking the CRM <em>Acme, audit software, Zurich</em></span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>research/competitors.md</code> <em>the four you already track</em></span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>positioning.md</code> <em>how you are different</em></span></li><li style="--i:4"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.6 1.6 2.3 3.4 2.3 5.5S9.6 11.9 8 13.5M8 2.5C6.4 4.1 5.7 5.9 5.7 8s.7 3.9 2.3 5.5"/></svg></span><span>Searching the web <em>only those four, last 90 days</em></span></li></ol></div>
+            <div class="mail" style="--i:5"><p>Acme's four main competitors, compared on pricing, pilot terms and audit features.</p><p>Two have changed their pricing since your last review. None offers a pilot without a setup fee, which is where your offer stands out.</p></div>
+          </div>
+          <p class="verdict good">It is focused on what matters to your deal, so it goes straight into your call prep.</p>
+        </div>
+      </div>
+    </div>
+    <div class="flow scn-panel" id="scn-analytics" role="tabpanel" aria-labelledby="tab-analytics" hidden>
+      <div class="flow-prompt">
+        <div class="composer">
+          <span class="composer-text">how did the pilots do this quarter<span class="caret" aria-hidden="true"></span></span>
+          <span class="composer-send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></span>
+        </div>
+        <p class="flow-note">The same one-line prompt, sent twice.</p>
+      </div>
+      <svg class="flow-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V18 C50 34 25 30 25 46 V60"/><path d="M50 0 V18 C50 34 75 30 75 46 V60"/></svg>
+      <div class="flow-cols">
+        <div class="flow-col off">
+          <div class="flow-head"><span class="brain-ic off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg><span class="brain-x" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></span><span><strong>Without a brain</strong><small>Context loaded: none</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No data source connected.</span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Assuming "pilot" means a product trial.</span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>No definition of success found.</span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.4.2-.6.5-.6.9M8 10.8v.1"/></svg></span><span>Asking you for a spreadsheet.</span></li></ol></div>
+            <div class="mail" style="--i:4"><p>I don't have access to your data. If you paste a spreadsheet of your pilots, I can calculate conversion rates and make a chart.</p></div>
+          </div>
+          <p class="verdict">There is nothing to use yet, and you still have to find, export and explain the data.</p>
+        </div>
+        <div class="flow-col on">
+          <div class="flow-head"><span class="brain-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 5v13"/></svg></span><span><strong>With a brain</strong><small>Context loaded: 4 sources</small></span></div>
+          <div class="chat">
+            <div class="think"><span class="think-lab">Thinking</span><ol><li style="--i:0"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>CLAUDE.md</code> <em>to find what to load</em></span></li><li style="--i:1"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>metrics/definitions.md</code> <em>what counts as a converted pilot</em></span></li><li style="--i:2"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3"/></svg></span><span>Checking the CRM <em>pilots started this quarter</em></span></li><li style="--i:3"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading <code>decisions/pilot-pricing.md</code> <em>what changed and when</em></span></li><li style="--i:4"><span class="st-ic"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h5l3 3v9H4z"/><path d="M9 2v3h3"/></svg></span><span>Reading the weekly reviews <em>notes on stalled deals</em></span></li></ol></div>
+            <div class="mail" style="--i:5"><p>7 pilots this quarter and 4 converted, up from 2 of 6 last quarter. The jump lines up with dropping the setup fee.</p><p>Two pilots stalled at legal review, and in both the DPA went out after week one.</p></div>
+          </div>
+          <p class="verdict good">It uses your definitions and your own data, so the answer is ready for the team meeting.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -645,34 +782,39 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
 })();
 </script>
 <script>
-/* glow trails the cursor in the box, as on the home page */
+/* scenario tabs; the thinking steps of the open tab appear one by one */
 (function () {
-  document.querySelectorAll('.find-box').forEach(function (box) {
-    var tx = 0, ty = 0, x = 0, y = 0, running = false, started = false;
-    function step() {
-      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
-      box.style.setProperty('--mx', x.toFixed(1) + 'px'); box.style.setProperty('--my', y.toFixed(1) + 'px');
-      if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) requestAnimationFrame(step); else running = false;
-    }
-    box.addEventListener('pointermove', function (e) {
-      var r = box.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
-      if (!started) { x = tx; y = ty; started = true; }
-      if (!running) { running = true; requestAnimationFrame(step); }
+  var root = document.getElementById('flow'); if (!root) return;
+  var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
+  var seen = false;
+  function play(panel) {
+    if (still) return;
+    panel.classList.remove('play'); panel.classList.add('armed'); void panel.offsetWidth; panel.classList.add('play');
+  }
+  function open(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; panel.hidden = !on;
+      if (on && seen) play(panel);
     });
-    box.addEventListener('pointerleave', function () { started = false; });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { open(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      e.preventDefault(); open(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
   });
-})();
-</script>
-<script>
-/* reveal the thinking steps when the flowchart comes into view */
-(function () {
-  var flow = document.getElementById('flow'); if (!flow || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  flow.classList.add('armed');
+  if (still) return;
+  root.querySelectorAll('.scn-panel').forEach(function (p) { p.classList.add('armed'); });
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { flow.classList.add('play'); io.disconnect(); } });
-  }, { threshold: 0.35 });
-  io.observe(flow);
+    es.forEach(function (e) {
+      if (e.isIntersecting) { seen = true; play(root.querySelector('.scn-panel:not([hidden])')); io.disconnect(); }
+    });
+  }, { threshold: 0.3 });
+  io.observe(root);
 })();
 </script>
 </body>

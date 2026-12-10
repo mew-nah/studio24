@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..900&family=Inter:wght@300..700&family=Mynerve&family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261210g">
+<link rel="stylesheet" href="/assets/site.css?v=20261210h">
 </head>
 <body>
 
@@ -172,25 +172,5 @@
 })();
 </script>
 <script src="/brand/hero-clock.js" defer></script>
-<script>
-/* find box: the neon glow trails the cursor with a short delay */
-(function () {
-  var box = document.querySelector('.find-box'); if (!box) return;
-  var tx = 0, ty = 0, x = 0, y = 0, running = false, started = false;
-  function step() {
-    x += (tx - x) * 0.09; y += (ty - y) * 0.09;
-    box.style.setProperty('--mx', x.toFixed(1) + 'px');
-    box.style.setProperty('--my', y.toFixed(1) + 'px');
-    if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) requestAnimationFrame(step); else running = false;
-  }
-  box.addEventListener('pointermove', function (e) {
-    var r = box.getBoundingClientRect();
-    tx = e.clientX - r.left; ty = e.clientY - r.top;
-    if (!started) { x = tx; y = ty; started = true; }
-    if (!running) { running = true; requestAnimationFrame(step); }
-  });
-  box.addEventListener('pointerleave', function () { started = false; });
-})();
-</script>
 </body>
 </html>
