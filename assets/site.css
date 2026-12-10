@@ -1311,3 +1311,18 @@
   .note:hover .env-flap, .note:focus-visible .env-flap { transform: rotateX(155deg); z-index: 0; }
   .note:hover .env-letter, .note:focus-visible .env-letter { transform: translateY(-30%); z-index: 1; }
   .note.opening .env-letter { transform: translateY(-62%); }
+
+  /* a wider letter in two columns, smaller type and tighter lines, so it reads without scrolling (Gabi 2026-12-10) */
+  dialog.why { max-width: min(980px, 94vw); }
+  .why-paper { padding: 40px 48px 34px; max-height: 92vh; }
+  .why-paper p { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
+  .why-paper .pull { font-size: 18px; margin: 14px 0; }
+  .why-paper .sig { font-size: 20px; margin-top: 10px; }
+  .why-paper h2 { margin-bottom: 16px; }
+  @media (min-width: 860px) {
+    .why-paper { column-count: 2; column-gap: 56px; }
+    .why-paper h2, .why-close { column-span: all; }
+    .why-paper { max-height: none; overflow: visible; column-fill: balance; }
+  }
+  .why-paper:focus, .why-paper:focus-visible, dialog.why:focus { outline: none; }
+  .why-paper .sig { display: block; width: max-content; }
