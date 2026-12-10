@@ -113,12 +113,24 @@
 .ai-by { display: block; font-size: 12.5px; color: var(--ink-mute); margin-bottom: 6px; }
 .ai-by b { font-weight: 500; color: var(--ink-soft); }
 .ai-input { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 12px 16px; font-size: 14px; color: var(--ink-mute); }
-.ai-input span { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+
 .svc-secure3 .svc-steps-head h2 { max-width: 10em; }
 .svc-secure3 .svc-steps-head p { margin: 12px 0 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
 @media (max-width: 1000px) { .svc-offers { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .cp, .ai { grid-template-columns: 1fr; } .cp-side, .ai-side { display: none; } .cp-grid { grid-template-columns: 1fr; } .cp-row { grid-template-columns: 1fr; gap: 2px; } .cp-top { flex-direction: column; align-items: flex-start; } .cp-search { width: 100%; flex: none; } .ai-main { padding: 14px 16px 16px; } }
 @media (max-width: 640px) { .svc-offers { grid-template-columns: 1fr; } .svc-slim { align-items: flex-start; } }
+
+/* company AI v2: model picker inside the input, knowledge and skills in the sidebar (Gabi 2026-12-10) */
+.ai-side h6 { margin: 16px 10px 4px; font-size: 11.5px; font-weight: 500; color: var(--ink-mute); }
+.ai-side .ai-new { margin-bottom: 0; }
+.ai { min-height: 440px; }
+.ai-top { justify-content: flex-end; }
+.ai-input { gap: 10px; padding: 8px 8px 8px 16px; position: relative; }
+.ai-input .ai-ph { flex: 1; }
+.ai-input .ai-btn { font-family: var(--sans); font-size: 13px; font-weight: 500; background: var(--bg-warm); border: 1px solid var(--line); border-radius: 100px; padding: 6px 12px; }
+.ai-input .ai-list { top: auto; bottom: calc(100% + 8px); left: auto; right: 0; }
+.ai-send { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
+.cp-side a { line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -178,17 +190,17 @@
     <p>It comes with the Team and Company workspaces, on your own address.</p>
   </div>
   <div class="mock" role="img" aria-label="Preview of the Cockpit Center: a company hub with a search bar for the brain, today's brief, quick links to tools and this week's scheduled routines.">
-    <div class="mock-bar"><span></span><span></span><span></span><b>ops.yourcompany.ch</b></div>
+    <div class="mock-bar"><span></span><span></span><span></span><b>ops.yourcompany.com</b></div>
     <div class="cp">
       <aside class="cp-side">
         <div class="cp-logo">Your company</div>
-        <a class="on">Home</a><a>Brain</a><a>Workflows</a><a>Company AI</a><a>Team</a>
+        <a class="on">Productivity Hub</a><a>Library</a><a>Tools</a><a>Presentations and collaterals</a><a>Company AI</a>
       </aside>
       <div class="cp-main">
         <div class="cp-top"><h4>Good morning, Lena</h4><div class="cp-search">Ask the brain anything</div></div>
         <div class="cp-grid">
           <div class="cp-card cp-brief"><h5>Today</h5>
-            <ul><li>Acme pilot review at 10:00. The prep notes are ready.</li><li>Two proposals are waiting for your approval.</li><li>The weekly report went out to the team at 8:00.</li></ul>
+            <ul><li>Client pilot review at 10:00. The prep notes are ready.</li><li>Two proposals are waiting for your approval.</li><li>The weekly report went out to the team at 8:00.</li></ul>
           </div>
           <div class="cp-card"><h5>Your tools</h5>
             <div class="cp-tools"><span>CRM</span><span>Inbox</span><span>Drive</span><span>Calendar</span><span>Brain</span><span>Company AI</span></div>
@@ -211,29 +223,35 @@
     <p>Part of the Company workspace. Pick a model for each task, including models that run on your own machines.</p>
   </div>
   <div class="mock">
-    <div class="mock-bar"><span></span><span></span><span></span><b>ai.yourcompany.ch</b></div>
+    <div class="mock-bar"><span></span><span></span><span></span><b>ai.yourcompany.com</b></div>
     <div class="ai">
       <aside class="ai-side">
         <div class="ai-new">New chat</div>
-        <a class="on">Acme pilot terms</a><a>Q3 board summary</a><a>Onboarding checklist</a><a>Tender answers</a>
+        <h6>Chats</h6>
+        <a class="on">Pilot terms</a><a>Q3 board summary</a><a>Tender answers</a>
+        <h6>Knowledge</h6>
+        <a>Company brain</a><a>Policies</a><a>Playbooks</a>
+        <h6>Skills</h6>
+        <a>Write in our voice</a><a>Build a proposal</a><a>Meeting debrief</a>
       </aside>
       <div class="ai-main">
-        <div class="ai-top">
-          <div class="ai-pick">
-            <button type="button" class="ai-btn" aria-haspopup="listbox" aria-expanded="false"><span class="ai-cur">Claude</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <ul class="ai-list" role="listbox" aria-label="Choose a model" hidden><li role="option" aria-selected="true" data-m="Claude"><b>Claude</b><span>Cloud</span></li><li role="option" aria-selected="false" data-m="GPT"><b>GPT</b><span>Cloud</span></li><li role="option" aria-selected="false" data-m="Gemini"><b>Gemini</b><span>Cloud</span></li><li role="option" aria-selected="false" data-m="Mistral"><b>Mistral</b><span>Hosted in the EU</span></li><li role="option" aria-selected="false" data-m="Llama"><b>Llama</b><span>Runs locally</span></li><li role="option" aria-selected="false" data-m="Qwen"><b>Qwen</b><span>Runs locally</span></li></ul>
-          </div>
-          <span class="ai-brain">Connected to your brain</span>
-        </div>
+        <div class="ai-top"><span class="ai-brain">Connected to your brain</span></div>
         <div class="ai-chat">
-          <div class="ai-msg ai-you">What did we agree with Acme on the pilot?</div>
-          <div class="ai-msg ai-bot"><span class="ai-by">Answered by <b class="ai-cur">Claude</b>, from decisions/pilot-pricing and the 19 Nov meeting notes</span>The pilot covers Acme's three Zurich sites, runs for two weeks and has no setup fee. The DPA is due on Thursday so their legal team can start in parallel.</div>
+          <div class="ai-msg ai-you">What did we agree with the client on the pilot?</div>
+          <div class="ai-msg ai-bot"><span class="ai-by">Answered by <b class="ai-cur">Claude</b>, from decisions/pilot-pricing and the 19 Nov meeting notes</span>The pilot covers the client's three Zurich sites, runs for two weeks and has no setup fee. The DPA is due on Thursday so their legal team can start in parallel.</div>
         </div>
-        <div class="ai-input">Ask anything about your company<span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+        <div class="ai-input">
+          <span class="ai-ph">Ask anything about your company</span>
+          <div class="ai-pick">
+            <button type="button" class="ai-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose a model"><span class="ai-cur">Claude</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+            <ul class="ai-list" role="listbox" aria-label="Choose a model" hidden><li role="option" aria-selected="true" data-m="Claude"><b>Claude</b><span>Anthropic</span></li><li role="option" aria-selected="false" data-m="OpenAI"><b>OpenAI</b><span>GPT models</span></li><li role="option" aria-selected="false" data-m="Gemini"><b>Gemini</b><span>Google</span></li><li role="option" aria-selected="false" data-m="Perplexity"><b>Perplexity</b><span>Searches the web</span></li><li role="option" aria-selected="false" data-m="DeepSeek"><b>DeepSeek</b><span>Open model</span></li><li role="option" aria-selected="false" data-m="Mistral"><b>Mistral</b><span>Hosted in the EU</span></li><li role="option" aria-selected="false" data-m="Llama"><b>Llama</b><span>Runs locally</span></li></ul>
+          </div>
+          <span class="ai-send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+        </div>
       </div>
     </div>
   </div>
-  <p class="svc-note">Click the model name to switch models.</p>
+  <p class="svc-note">Click the model in the input field to switch models.</p>
 </div></section>
 
 <section class="svc" id="workflows"><div class="wrap">
