@@ -334,6 +334,16 @@ p { margin: 0; }
 a { text-decoration-color: var(--accent-soft, #f3f8a8); }
 footer a { text-decoration: none; }
 @media (max-width: 900px) { .brain-cols { grid-template-columns: minmax(0,1fr); } .brain-media { order: 2; } }
+
+/* At a glance: the same box as "What you can find on Studio24" on the home page (Gabi 2026-12-10) */
+main section.brain-facts { padding: 24px 0 8px; }
+.find-box.find-4 { grid-template-columns: repeat(4, 1fr); gap: 40px; padding: 40px 44px; }
+.find-box.find-4 .find-item { margin: 0; padding: 0; }
+.find-4 .find-icon { margin-bottom: 28px; }
+.find-4 .find-item h3 { font-family: var(--body); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+.find-4 .find-item p { margin: 0; color: var(--ink-mute); font-size: 14px; }
+@media (max-width: 980px) { .find-box.find-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .find-box.find-4 { grid-template-columns: 1fr; gap: 28px; padding: 28px 24px; } .find-4 .find-icon { margin-bottom: 16px; } }
 </style>
 </head>
 <body>
@@ -354,12 +364,6 @@ footer a { text-decoration: none; }
       <div class="card-copy">
         <h1>Build your brain in <strong class="h1-strong">an afternoon.</strong></h1>
         <p>Markdown for how you think, live integrations for what is true, and skills that keep both up to date while you work.</p>
-        <div class="meta">
-          <span class="chip">About 4 hours to set up</span>
-          <span class="chip">Claude Code and MCP</span>
-          <span class="chip">Versioned in git</span>
-          <span class="chip">Keeps itself up to date</span>
-        </div>
         <div class="card-cta">
           <a class="btn" href="#request">Request the guide</a>
           <a class="btn btn-ghost" href="#benefits">See the benefits</a>
@@ -384,6 +388,31 @@ footer a { text-decoration: none; }
 </div>
 
 <main>
+
+<section class="brain-facts" aria-label="At a glance"><div class="wrap">
+  <div class="find-box find-4">
+    <div class="find-item">
+      <span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4.6v1.6M12 17.8v1.6M4.6 12h1.6M17.8 12h1.6"/><path d="M12 12V8.5M12 12l2.6 1.6"/></svg></span>
+      <h3>About 4 hours to set up</h3>
+      <p>One afternoon, from an empty folder to a brain your agents can use.</p>
+    </div>
+    <div class="find-item">
+      <span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 10l2.5 2-2.5 2M12.5 14.5h4"/></svg></span>
+      <h3>Claude Code and MCP</h3>
+      <p>Claude Code reads the brain, and MCP connects your live tools and records.</p>
+    </div>
+    <div class="find-item">
+      <span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 3-4 3-8.5 5.5"/></svg></span>
+      <h3>Versioned in git</h3>
+      <p>Plain files in git, so every change is tracked and nothing is locked in.</p>
+    </div>
+    <div class="find-item">
+      <span class="find-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 0 1-12 4.9M5 12a7 7 0 0 1 12-4.9"/><path d="M17 3.5v3.6h-3.6M7 20.5v-3.6h3.6"/></svg></span>
+      <h3>Keeps itself up to date</h3>
+      <p>Skills and weekly reviews update it while you work.</p>
+    </div>
+  </div>
+</div></section>
 
 <section id="benefits"><div class="wrap">
   <div class="sec-head">
@@ -555,6 +584,25 @@ footer a { text-decoration: none; }
         else { btn.disabled = false; say('That did not go through. Please try again in a minute.', true); }
       })
       .catch(function () { btn.disabled = false; say('That did not go through. Check your connection and try again.', true); });
+  });
+})();
+</script>
+<script>
+/* glow trails the cursor in the box, as on the home page */
+(function () {
+  document.querySelectorAll('.find-box').forEach(function (box) {
+    var tx = 0, ty = 0, x = 0, y = 0, running = false, started = false;
+    function step() {
+      x += (tx - x) * 0.09; y += (ty - y) * 0.09;
+      box.style.setProperty('--mx', x.toFixed(1) + 'px'); box.style.setProperty('--my', y.toFixed(1) + 'px');
+      if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) requestAnimationFrame(step); else running = false;
+    }
+    box.addEventListener('pointermove', function (e) {
+      var r = box.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (!started) { x = tx; y = ty; started = true; }
+      if (!running) { running = true; requestAnimationFrame(step); }
+    });
+    box.addEventListener('pointerleave', function () { started = false; });
   });
 })();
 </script>
