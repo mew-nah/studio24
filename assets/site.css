@@ -1433,3 +1433,8 @@
   .profile-col ul li { padding: 0; border: 0; }
   .profile-col ul li::before { content: none; }
   @media (max-width: 860px) { .profile-cols { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; } .profile-col { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* Work above Education, stacked, both lined up with the Profile label (Gabi 2026-12-10) */
+  .profile-cols { grid-template-columns: 1fr; gap: 28px; }
+  .profile-col ul a { color: inherit; text-decoration: underline; text-decoration-color: var(--stone); text-underline-offset: 3px; }
+  .profile-col ul a:hover { text-decoration-color: var(--ink); }
