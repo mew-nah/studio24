@@ -131,6 +131,8 @@
 .ai-input .ai-list { top: auto; bottom: calc(100% + 8px); left: auto; right: 0; }
 .ai-send { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
 .cp-side a { line-height: 1.3; }
+
+.ai-msg.ai-bot { max-width: 48ch; }
 </style>
 </head>
 <body>
@@ -251,7 +253,7 @@
       </div>
     </div>
   </div>
-  <p class="svc-note">Click the model in the input field to switch models.</p>
+  <p class="svc-note">Click a model to switch.</p>
 </div></section>
 
 <section class="svc" id="workflows"><div class="wrap">
@@ -323,12 +325,13 @@
     function choose() {
       [].forEach.call(list.querySelectorAll('li'), function (o) { o.setAttribute('aria-selected', o === li ? 'true' : 'false'); });
       [].forEach.call(document.querySelectorAll('.ai-cur'), function (c) { c.textContent = li.getAttribute('data-m'); });
-      close(); btn.focus();
+      if (!window.matchMedia('(min-width: 761px)').matches) close();
     }
     li.addEventListener('click', choose);
     li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } if (e.key === 'Escape') { close(); btn.focus(); } });
   });
-  document.addEventListener('click', close);
+  // open by default on wider screens, so the model list is visible straight away (Gabi 2026-12-10)
+  if (window.matchMedia('(min-width: 761px)').matches) { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
 })();
 </script>
 
