@@ -344,6 +344,11 @@ main section.brain-facts { padding: 24px 0 8px; }
 .find-4 .find-item p { margin: 0; color: var(--ink-mute); font-size: 14px; }
 @media (max-width: 980px) { .find-box.find-4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .find-box.find-4 { grid-template-columns: 1fr; gap: 28px; padding: 28px 24px; } .find-4 .find-icon { margin-bottom: 16px; } }
+
+/* this title stays on one line on wide screens (Gabi 2026-12-10) */
+.sec-head:has(.one-line) { max-width: none; }
+h2.one-line { white-space: nowrap; font-size: clamp(26px, 2.6vw, 38px); }
+@media (max-width: 1000px) { h2.one-line { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -417,7 +422,7 @@ main section.brain-facts { padding: 24px 0 8px; }
 <section id="benefits"><div class="wrap">
   <div class="sec-head">
     <div>
-      <h2>The context does the work, so your prompts don't have to.</h2>
+      <h2 class="one-line">The context does the work, so your prompts don't have to.</h2>
       <p class="lede">Once the brain exists, every session and every agent starts already knowing your business. That changes what a lazy one-liner can produce.</p>
     </div>
   </div>
