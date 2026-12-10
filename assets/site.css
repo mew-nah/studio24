@@ -1337,3 +1337,7 @@
   .me-list li:last-child { border-bottom: 0; }
   .me-list li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px rgba(28,29,34,0.3); }
   @media (max-width: 860px) { .me-grid { grid-template-columns: 1fr; gap: 20px; } }
+  /* the envelope sits lower, just above where the grey starts fading into white (Gabi 2026-12-10) */
+  @media (min-width: 901px) { .note { top: calc(70% - 120px); } }
+  /* tucked further behind the edge until you hover (Gabi 2026-12-10) */
+  @media (min-width: 901px) { .env { right: -168px; } .note:hover .env, .note:focus-visible .env { transform: translateX(-118px) rotate(-3deg); } }
