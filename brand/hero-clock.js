@@ -1,5 +1,5 @@
 /* Studio24 hero clock: a 24-hour clock around Gabi's portrait.
-   The hour ticks round and the passed part of the photo turns into pixels with ASCII characters;
+   The hour ticks round and the passed part of the photo shows the pixel and ASCII version;
    the next lap turns it back to the original. Settings chosen by Gabi in the clock playground (2026-12-10). */
 (function () {
   var CFG = { pixel: 8, ascii: 8, strength: 0.6, ring: 0.53, cx: 49, cy: 46, steps: 12, secondsPerDay: 3, nowColor: '#eaf527' };
@@ -10,29 +10,11 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NS = 'http://www.w3.org/2000/svg', marks = [], pos = 0, clearing = false, pause = 0, timer = null;
 
-  function pixelCanvas(W, H) {
-    var cols = Math.max(2, Math.round(base.naturalWidth / CFG.pixel)), rows = Math.max(2, Math.round(base.naturalHeight / CFG.pixel));
-    var sm = document.createElement('canvas'); sm.width = cols; sm.height = rows; sm.getContext('2d').drawImage(base, 0, 0, cols, rows);
-    return sm;
-  }
-  // pixel squares from the photo, with an ASCII character drawn on each cell; the light backdrop stays empty
+  // The pixel and ASCII version of the photo is a ready-made image (brand/gabi-portrait-ascii.png, 8 px pixels,
+  // 8 px characters), rendered once from the photo. It used to be drawn in a canvas on each visit, but iPhone
+  // Safari returned the photo as blank there, which filled the whole area with "@" characters.
   function makeEffect() {
-    var scale = 2, W = base.naturalWidth * scale, H = base.naturalHeight * scale, cw = CFG.ascii * scale, ch = Math.round(CFG.ascii * 1.5) * scale;
-    var big = document.createElement('canvas'); big.width = W; big.height = H;
-    var bc = big.getContext('2d');
-    bc.fillStyle = '#e6e7e6'; bc.fillRect(0, 0, W, H);
-    bc.imageSmoothingEnabled = false; bc.drawImage(pixelCanvas(), 0, 0, W, H); bc.imageSmoothingEnabled = true;
-    var cols = Math.ceil(W / cw), rows = Math.ceil(H / ch);
-    var sm = document.createElement('canvas'); sm.width = cols; sm.height = rows;
-    var sc = sm.getContext('2d'); sc.drawImage(base, 0, 0, cols, rows);
-    var px = sc.getImageData(0, 0, cols, rows).data, CHARS = ' .,:;-=+*#%@';
-    bc.fillStyle = 'rgba(28,29,34,0.9)'; bc.font = '600 ' + ch + 'px "Departure Mono", Menlo, monospace'; bc.textBaseline = 'top';
-    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
-      var i = (y * cols + x) * 4, lum = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
-      var t = Math.max(0, Math.min(1, (0.84 - lum) / 0.62)), c = CHARS[Math.round(t * (CHARS.length - 1))];
-      if (c !== ' ') bc.fillText(c, x * cw, y * ch);
-    }
-    passImg.src = big.toDataURL('image/png');
+    passImg.src = '/brand/gabi-portrait-ascii.png';
     passImg.style.opacity = 0.35 + 0.65 * CFG.strength;
   }
 
